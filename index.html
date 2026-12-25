@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JyotirAI — Free Vedic Kundli, Horoscope, Panchang & AI Astrologer</title>
+<meta name="description" content="JyotirAI: Ancient Wisdom. Powered by AI. Generate your free Vedic Kundli, Kundli matching, daily horoscope, Panchang, Dasha, Dosha, Muhurat and AI astrologer insights. Everything free, ads only.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23101329'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='%23D6AD55' stroke-width='4' stroke-dasharray='5 6'/%3E%3Cpath d='M50 24 L56 44 L76 50 L56 56 L50 76 L44 56 L24 50 L44 44Z' fill='%23D6AD55'/%3E%3C/svg%3E">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6674108051456605" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#101329;--purple:#38245F;--gold:#D6AD55;--ivory:#FAF8F2;--char:#242333;--violet:#8067C7;--card:#fff;--mut:#6b6880;--line:#e8e1d2}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--ivory);color:var(--char)}a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:50;background:rgba(16,19,41,.96);color:#fff;backdrop-filter:blur(8px)}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;gap:18px;padding:12px 18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:11px;font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:700}.logo b{color:var(--gold);font-weight:700}.logo small{display:block;font-family:Inter;font-size:9px;letter-spacing:2.4px;color:var(--gold)}
+.nav nav{display:flex;gap:15px;flex-wrap:wrap;font-size:14px;font-weight:600;margin-left:auto}.nav nav a:hover{color:var(--gold)}
+select,input,textarea{width:100%;padding:12px;border:1px solid #d9d2c2;border-radius:12px;font:inherit;background:#fff;color:var(--char)}
+.lang{width:auto;padding:8px;border-radius:10px}
+.hero{background:radial-gradient(700px 380px at 85% 0,#8067C766,transparent),radial-gradient(600px 300px at 0 100%,#D6AD5544,transparent),linear-gradient(135deg,var(--navy),var(--purple));color:#fff;padding:64px 18px 54px;text-align:center}
+.hero h1{font-family:Fraunces,Georgia,serif;font-size:clamp(38px,6vw,66px);margin:12px 0}.hero h1 span{color:var(--gold)}
+.hero p{max-width:760px;margin:auto;font-size:18px;line-height:1.6;color:#efeaff}.hi{color:var(--gold);font-weight:700;margin-top:10px}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}.badge{border:1px solid #D6AD5588;color:#ffe9b8;padding:8px 14px;border-radius:99px;font-size:13px;font-weight:700}
+.btn{background:linear-gradient(135deg,var(--gold),#b98c35);color:#1c1605;border:0;padding:14px 22px;border-radius:13px;font-weight:800;cursor:pointer;font-size:16px}.btn:hover{filter:brightness(1.07)}
+.btn2{background:var(--purple);color:#fff}.btn3{background:#fff;border:1px solid var(--line);color:var(--char)}
+main{max-width:1180px;margin:auto;padding:28px 18px 60px}section{margin:42px 0}h2{font-family:Fraunces,Georgia,serif;font-size:34px;color:var(--navy);margin:0 0 8px}h3{color:var(--purple)}.sub{color:var(--mut);line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 28px #38245F12}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}label{font-size:13px;font-weight:700;color:var(--purple)}label input,label select{margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;border-bottom:1px solid #eee5d2;text-align:left}th{color:var(--purple)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tab{padding:9px 15px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:700}.tab.on{background:var(--purple);color:#fff}
+.chartwrap{display:grid;grid-template-columns:minmax(280px,460px) 1fr;gap:22px;align-items:start}@media(max-width:800px){.chartwrap{grid-template-columns:1fr}}
+.ad{border:1px dashed #cbbd93;background:#fffaf0;border-radius:16px;padding:18px;text-align:center;color:#8a7a4d;font-size:13px;margin:28px 0;min-height:100px}
+.signs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.sign{cursor:pointer;text-align:center}.sign .sym{font-size:34px;color:var(--gold)}.sign:hover{border-color:var(--gold)}
+.chatlog{height:330px;overflow:auto;background:#fbfaff;border:1px solid var(--line);border-radius:16px;padding:16px}.msg{margin:10px 0;padding:12px 14px;border-radius:15px;line-height:1.55;max-width:88%}.bot{background:#efeaff}.me{background:var(--purple);color:#fff;margin-left:auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.chip{background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 13px;cursor:pointer;font-weight:600}
+.score{font-size:52px;font-family:Fraunces,serif;color:var(--purple)}.pill{display:inline-block;background:#efeaff;color:var(--purple);padding:5px 11px;border-radius:99px;font-weight:700;font-size:13px;margin:3px}
+footer{background:var(--navy);color:#ddd8f5;padding:42px 18px}footer .in{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}footer a{display:block;margin:8px 0}
+.note{font-size:13px;color:var(--mut);line-height:1.6}.gold{color:#9a7425;font-weight:800}
+@media print{header,.hero,.ad,.noprint,footer{display:none!important}body{background:#fff}main{padding:0}}
+</style></head><body>
+<header><div class="nav">
+<a class="logo" href="#top"><svg width="48" height="48" viewBox="0 0 120 120"><circle cx="60" cy="60" r="34" fill="none" stroke="#D6AD55" stroke-width="3" stroke-dasharray="4 5"/><circle cx="60" cy="60" r="17" fill="none" stroke="#D6AD55" stroke-width="3"/><path d="M60 34 L66 54 L86 60 L66 66 L60 86 L54 66 L34 60 L54 54Z" fill="#8067C7"/><circle cx="60" cy="60" r="6" fill="#D6AD55"/></svg><span>Jyotir<b>AI</b><small>ANCIENT WISDOM • POWERED BY AI</small></span></a>
+<nav><a href="#kundli" data-i="kundli">Free Kundli</a><a href="#matching" data-i="matching">Matching</a><a href="#horoscope" data-i="horo">Horoscope</a><a href="#panchang" data-i="panchang">Panchang</a><a href="#chat" data-i="chat">AI Astrologer</a><a href="#articles" data-i="articles">Learn</a></nav>
+<select class="lang" id="lang" aria-label="Language"></select>
+</div></header>
+
+<div class="hero" id="top">
+<div style="font-size:15px;letter-spacing:3px;color:var(--gold);font-weight:800">ज्योतिरAI</div>
+<h1 id="heroH">Discover Your Destiny with <span>JyotirAI</span></h1>
+<p id="heroP">Generate your free Vedic Kundli, explore your horoscope and receive AI-powered astrological insights in your language.</p>
+<div class="hi">प्राचीन ज्योतिष, आधुनिक तकनीक।</div>
+<div class="badges"><span class="badge">✓ 100% Free — no premium</span><span class="badge">✓ No registration needed</span><span class="badge">✓ Free PDF report</span><span class="badge">✓ 23 languages</span></div>
+<p style="margin-top:26px"><a class="btn" href="#kundli" data-i="make">Make My Free Kundli →</a></p>
+</div>
+
+<main>
+<div class="ad">Advertisement<br><span class="note">JyotirAI is free for everyone. Ads keep it free — no subscriptions, no paid reports, ever.</span></div>
+
+<section id="kundli"><h2 data-i="kundli">Free Kundli Generator</h2><p class="sub">Enter birth details. Your chart is calculated in your browser (Lahiri ayanamsa) — nothing is uploaded.</p>
+<div class="card"><form id="kform" class="form">
+<label>Full name<input id="kname" placeholder="Your name" required></label>
+<label>Date of birth<input id="kdob" type="date" required></label>
+<label>Time of birth<input id="ktob" type="time" required></label>
+<label>Birth place<select id="kcity"></select></label>
+<label>Latitude<input id="klat" type="number" step="0.0001"></label>
+<label>Longitude<input id="klon" type="number" step="0.0001"></label>
+<div style="align-self:end"><button class="btn" style="width:100%">✦ Generate Free Kundli</button></div>
+</form><p class="note">City not listed? Choose “Custom” and type latitude/longitude (search “latitude longitude + your city”). Time zone: IST (UTC+5:30) is used.</p></div>
+<div id="kresult"></div></section>
+
+<section id="matching"><h2>Kundli Matching — Free</h2><p class="sub">Ashtakoota Guna Milan out of 36, calculated from both Moon signs and Nakshatras.</p>
+<div class="card"><div class="grid">
+<div><h3>Partner 1</h3><label>Name<input id="m1name"></label><br><label>Date<input id="m1dob" type="date"></label><br><label>Time<input id="m1tob" type="time" value="10:00"></label></div>
+<div><h3>Partner 2</h3><label>Name<input id="m2name"></label><br><label>Date<input id="m2dob" type="date"></label><br><label>Time<input id="m2tob" type="time" value="10:00"></label></div>
+</div><p><button class="btn" id="matchBtn">♥ Match Kundlis Free</button></p><div id="mresult"></div></div></section>
+
+<div class="ad">Advertisement</div>
+
+<section id="horoscope"><h2>Daily Horoscope</h2><p class="sub">Tap your Moon sign / Rashi.</p>
+<div class="tabs" id="hTabs"><button class="tab on" data-p="Daily">Daily</button><button class="tab" data-p="Weekly">Weekly</button><button class="tab" data-p="Monthly">Monthly</button></div>
+<div class="signs" id="signs"></div><div id="hresult" style="margin-top:16px"></div></section>
+
+<section id="panchang"><h2>Panchang & Muhurat</h2>
+<div class="grid"><div class="card"><h3>Today's Panchang</h3><label>Date<input type="date" id="pdate"></label><div id="presult"></div></div>
+<div class="card"><h3>Muhurat Finder</h3><label>Activity<select id="mact"><option>Marriage</option><option>Griha Pravesh (new home)</option><option>Business / Shop opening</option><option>Vehicle purchase</option><option>Naamkaran</option><option>Travel</option></select></label><br><label>Month<input type="month" id="mmonth"></label><p><button class="btn btn2" id="muhBtn">Find Auspicious Days</button></p><div id="muhresult"></div></div></div></section>
+
+<section id="chat"><h2>AI Astrologer — Free Chat</h2><p class="sub">Ask about career, love, money, health, lucky number/colour, dasha or dosha. If you made your Kundli above, answers use your chart.</p>
+<div class="card"><div class="chatlog" id="chatlog"><div class="msg bot">🙏 Namaste! I am JyotirAI. Ask me anything — for example “How is my career?” Make your free Kundli above first for personal answers.</div></div>
+<div class="chips"><button class="chip">How is my career?</button><button class="chip">Love and marriage?</button><button class="chip">Money and wealth?</button><button class="chip">My lucky number and colour?</button><button class="chip">Any dosha in my kundli?</button><button class="chip">Which dasha is running?</button></div>
+<form id="chatform" style="display:flex;gap:10px"><input id="chatin" placeholder="Type your question… (English / Hindi)" style="flex:1"><button class="btn">Send ➤</button></form></div></section>
+
+<div class="ad">Advertisement</div>
+
+<section id="dashboard"><h2>My Saved Kundlis</h2><p class="sub">Saved only in this browser on your device. Free forever.</p><div id="saved" class="grid"></div></section>
+
+<section id="articles"><h2>Learn Astrology</h2><div class="grid" id="arts"></div></section>
+
+<section id="about"><h2>About JyotirAI</h2><div class="card"><p><b>JyotirAI (ज्योतिरAI)</b> — <span class="gold">Ancient Wisdom. Powered by AI.</span> Jyotir means light and knowledge; AI is modern technology. Every feature is completely free: Kundli, matching, horoscope, Panchang, Dasha, Dosha, Muhurat, AI chat and PDF reports. We earn only from advertisements. No subscriptions, no premium memberships, no paid reports, no payment gateway, no donations.</p>
+<p class="note">Astrology is for guidance and self-reflection. Planetary positions here are calculated with standard astronomical formulas in your browser and are approximate; for major life, medical, legal or financial decisions, consult qualified professionals. Birth time accuracy strongly affects Lagna.</p></div></section>
+
+<section id="privacy"><h2>Privacy Policy</h2><div class="card"><p>Your birth details are calculated in your browser and are not uploaded to our server. Saved Kundlis stay in your browser storage on your device; clear browser data to delete them. We show Google AdSense ads; Google may use cookies to serve ads. You can control ad personalisation in your Google account settings.</p></div></section>
+<section id="terms"><h2>Terms</h2><div class="card"><p>JyotirAI is free to use for personal guidance. Content is provided “as is” without guarantee. Do not use it as a substitute for professional medical, legal or financial advice.</p></div></section>
+<section id="contact"><h2>Contact</h2><div class="card"><p>Questions or feedback? Reach us through our other free projects: <a class="gold" href="https://desihasidaily.github.io/">GOD AI</a> · <a class="gold" href="https://desihasidaily.github.io/apk-test/">APK Test Lab</a></p></div></section>
+</main>
+
+<footer><div class="in">
+<div><div class="logo">Jyotir<b>AI</b></div><p>Ancient Wisdom. Powered by AI.<br>प्राचीन ज्योतिष, आधुनिक तकनीक।</p></div>
+<div><b>Free Features</b><a href="#kundli">Free Kundli</a><a href="#matching">Kundli Matching</a><a href="#horoscope">Horoscope</a><a href="#panchang">Panchang & Muhurat</a><a href="#chat">AI Astrologer</a></div>
+<div><b>Company</b><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms</a></div>
+<div><b>Language</b><p class="note" style="color:#cfc9ee">23 languages: English + all 22 Eighth-Schedule languages. Use the language selector at the top.</p><div id="google_translate_element"></div></div>
+</div><p style="text-align:center;color:#9d97c4">© 2026 JyotirAI • Free for everyone • Ads only</p></footer>
+<script>
+const $=id=>document.getElementById(id), D2R=Math.PI/180, norm=x=>((x%360)+360)%360;
+const SIGNS=["Mesha (Aries)","Vrishabha (Taurus)","Mithuna (Gemini)","Karka (Cancer)","Simha (Leo)","Kanya (Virgo)","Tula (Libra)","Vrishchika (Scorpio)","Dhanu (Sagittarius)","Makara (Capricorn)","Kumbha (Aquarius)","Meena (Pisces)"];
+const SYM=["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"];
+const LORD=["Mars","Venus","Mercury","Moon","Sun","Mercury","Venus","Mars","Jupiter","Saturn","Saturn","Jupiter"];
+const NAK=["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha","Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha","Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"];
+const NAKLORD=["Ketu","Venus","Sun","Moon","Mars","Rahu","Jupiter","Saturn","Mercury"];
+const DASHA=[["Ketu",7],["Venus",20],["Sun",6],["Moon",10],["Mars",7],["Rahu",18],["Jupiter",16],["Saturn",19],["Mercury",17]];
+const CITIES=[["Guwahati, Assam",26.1445,91.7362],["Delhi",28.6139,77.209],["Mumbai",19.076,72.8777],["Kolkata",22.5726,88.3639],["Chennai",13.0827,80.2707],["Bengaluru",12.9716,77.5946],["Hyderabad",17.385,78.4867],["Pune",18.5204,73.8567],["Ahmedabad",23.0225,72.5714],["Jaipur",26.9124,75.7873],["Lucknow",26.8467,80.9462],["Patna",25.5941,85.1376],["Bhopal",23.2599,77.4126],["Kochi",9.9312,76.2673],["Varanasi",25.3176,82.9739],["Indore",22.7196,75.8577],["Surat",21.1702,72.8311],["Nagpur",21.1458,79.0882],["Chandigarh",30.7333,76.7794],["Bhubaneswar",20.2961,85.8245],["Custom (type lat/lon)",28.6139,77.209]];
+function jd(date){return date.getTime()/864e5+2440587.5}
+function ayanamsa(date){const y=date.getUTCFullYear()+(date.getUTCMonth())/12;return 23.85+(y-2000)*0.01397}
+function sunLon(d){const n=jd(d)-2451545,L=norm(280.46+0.9856474*n),g=norm(357.528+0.9856003*n)*D2R;return norm(L+1.915*Math.sin(g)+0.02*Math.sin(2*g))}
+function moonLon(d){const n=jd(d)-2451545,L=norm(218.316+13.176396*n),M=norm(134.963+13.064993*n)*D2R,F=norm(93.272+13.22935*n)*D2R,D=norm(297.85+12.190749*n)*D2R;
+return norm(L+6.289*Math.sin(M)+1.274*Math.sin(2*D-M)+0.658*Math.sin(2*D)+0.214*Math.sin(2*M)-0.186*Math.sin(norm(357.528+0.9856003*n)*D2R)-0.114*Math.sin(2*F))}
+// Kepler elements a, e, I, L, ϖ, Ω + rates/century (JPL approx)
+const EL={Mercury:[.38709927,.20563593,7.00497902,252.2503235,77.45779628,48.33076593,.00000037,.00001906,-.00594749,149472.67411175,.16047689,-.12534081],
+Venus:[.72333566,.00677672,3.39467605,181.9790995,131.60246718,76.67984255,.0000039,-.00004107,-.0007889,58517.81538729,.00268329,-.27769418],
+Earth:[1.00000261,.01671123,-.00001531,100.46457166,102.93768193,0,.00000562,-.00004392,-.01294668,35999.37244981,.32327364,0],
+Mars:[1.52371034,.0933941,1.84969142,-4.55343205,-23.94362959,49.55953891,.00001847,.00007882,-.00813131,19140.30268499,.44441088,-.29257343],
+Jupiter:[5.202887,.04838624,1.30439695,34.39644051,14.72847983,100.47390909,-.00011607,-.00013253,-.00183714,3034.74612775,.21252668,.20469106],
+Saturn:[9.53667594,.05386179,2.48599187,49.95424423,92.59887831,113.66242448,-.0012506,-.00050991,.00193609,1222.49362201,-.41897216,-.28867794]};
+function helio(name,d){const e=EL[name],T=(jd(d)-2451545)/36525;
+const a=e[0]+e[6]*T,ec=e[1]+e[7]*T,I=(e[2]+e[8]*T)*D2R,L=norm(e[3]+e[9]*T),w=norm(e[4]+e[10]*T),O=norm(e[5]+e[11]*T)*D2R;
+const M=norm(L-w)*D2R;let E=M+ec*Math.sin(M);for(let i=0;i<6;i++)E=E-(E-ec*Math.sin(E)-M)/(1-ec*Math.cos(E));
+const xp=a*(Math.cos(E)-ec),yp=a*Math.sqrt(1-ec*ec)*Math.sin(E);
+const v=Math.atan2(yp,xp),r=Math.hypot(xp,yp),u=v+(w*D2R-O);
+return{x:r*(Math.cos(O)*Math.cos(u)-Math.sin(O)*Math.sin(u)*Math.cos(I)),y:r*(Math.sin(O)*Math.cos(u)+Math.cos(O)*Math.sin(u)*Math.cos(I))}}
+function planetLon(name,d){const p=helio(name,d),e=helio('Earth',d);return norm(Math.atan2(p.y-e.y,p.x-e.x)/D2R)}
+function ascendant(d,lat,lon){const n=jd(d)-2451545;let gmst=norm(280.46061837+360.98564736629*n);const lst=norm(gmst+lon)*D2R,eps=23.439*D2R,phi=lat*D2R;
+let asc=Math.atan2(Math.cos(lst),-(Math.sin(eps)*Math.tan(phi)+Math.cos(eps)*Math.sin(lst)))/D2R;return norm(asc)}
+function chart(date,lat,lon){const ay=ayanamsa(date),trop={Sun:sunLon(date),Moon:moonLon(date)};
+['Mercury','Venus','Mars','Jupiter','Saturn'].forEach(p=>trop[p]=planetLon(p,date));
+const n=jd(date)-2451545,rahu=norm(125.04-0.0529539*n);trop.Rahu=rahu;trop.Ketu=norm(rahu+180);
+const sid={};Object.keys(trop).forEach(k=>sid[k]=norm(trop[k]-ay));
+const lagna=norm(ascendant(date,lat,lon)-ay);return{date,ay,sid,lagna,lagnaSign:Math.floor(lagna/30)}}
+function fmtDeg(l){const d=l%30,deg=Math.floor(d),min=Math.floor((d-deg)*60);return deg+"°"+String(min).padStart(2,'0')+"'"}
+function nakOf(l){const i=Math.floor(l/(360/27));return{i,name:NAK[i],pada:Math.floor((l%(360/27))/(360/108))+1,lord:NAKLORD[i%9],frac:(l%(360/27))/(360/27)}}
+function dashas(c){const nk=nakOf(c.sid.Moon);let idx=DASHA.findIndex(x=>x[0]===nk.lord);let start=new Date(c.date);let bal=DASHA[idx][1]*(1-nk.frac);const out=[];
+for(let k=0;k<9;k++){const[planet,years]=DASHA[(idx+k)%9];const yrs=k===0?bal:years;const end=new Date(start.getTime()+yrs*365.25*864e5);out.push({planet,start:new Date(start),end});start=end}return out}
+const HOUSE_MEAN=["Self, body, personality","Wealth, speech, family","Courage, siblings, skills","Home, mother, comfort","Children, intelligence, romance","Health, debts, daily work","Marriage, partnerships","Longevity, transformation","Luck, dharma, father","Career, status, karma","Gains, friends, income","Expenses, spirituality, foreign"];
+let current=null,currentName='';
+function planetHouse(c,p){return (Math.floor(c.sid[p]/30)-c.lagnaSign+12)%12+1}
+function chartSVG(c,style){const byHouse={};Object.keys(c.sid).forEach(p=>{const h=planetHouse(c,p);(byHouse[h]=byHouse[h]||[]).push(p.slice(0,2))});
+const cell=(x,y,w,h,sign,house)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${house===1?'#fff3d6':'#fff'}" stroke="#38245F"/><text x="${x+6}" y="${y+18}" font-size="13" fill="#8067C7" font-weight="bold">${sign+1}</text><text x="${x+w/2}" y="${y+h/2+6}" text-anchor="middle" font-size="15" font-weight="bold" fill="#101329">${(byHouse[house]||[]).join(' ')}</text>${house===1?`<text x="${x+w/2}" y="${y+h-8}" text-anchor="middle" font-size="11" fill="#9a7425">LAGNA</text>`:''}`;
+let s='';
+if(style==='South'){const pos=[[1,0],[2,0],[3,0],[3,1],[3,2],[3,3],[2,3],[1,3],[0,3],[0,2],[0,1],[0,0]];
+pos.forEach((p,sign)=>{const house=(sign-c.lagnaSign+12)%12+1;s+=cell(p[0]*110,p[1]*110,110,110,sign,house)});
+s+=`<rect x="110" y="110" width="220" height="220" fill="#101329"/><text x="220" y="205" text-anchor="middle" fill="#D6AD55" font-size="28" font-family="Georgia">JyotirAI</text><text x="220" y="238" text-anchor="middle" fill="#fff" font-size="14">South Indian Chart</text>`}
+else if(style==='East'){const pos=[[1,0],[2,0],[3,0],[3,1],[3,2],[2,2],[1,2],[0,2],[0,1],[0,0]]; // simplified perimeter + centre handled below
+const order=[[0,0],[1,0],[2,0],[3,0],[3,1],[3,2],[3,3],[2,3],[1,3],[0,3],[0,2],[0,1]];
+order.forEach((p,houseIdx)=>{const sign=(c.lagnaSign+houseIdx)%12;s+=cell(p[0]*110,p[1]*110,110,110,sign,houseIdx+1)});
+s+=`<rect x="110" y="110" width="220" height="220" fill="#101329"/><text x="220" y="205" text-anchor="middle" fill="#D6AD55" font-size="28" font-family="Georgia">JyotirAI</text><text x="220" y="238" text-anchor="middle" fill="#fff" font-size="14">East Indian Chart</text>`}
+else{ // North diamond
+const houses=[[[220,10],[320,110],[220,210],[120,110]],[[120,10],[220,10],[120,110]],[[10,10],[120,10],[120,110]],[[10,10],[120,110],[10,210]],[[10,210],[120,110],[120,310],[10,430]],[[10,430],[120,310],[120,430]],[[120,430],[120,310],[220,210],[320,310],[320,430]],[[320,430],[320,310],[430,430]],[[430,430],[320,310],[430,210]],[[430,210],[320,110],[430,10]],[[430,10],[320,110],[320,10]],[[320,10],[220,10],[320,110]]];
+houses.forEach((pts,hi)=>{const sign=(c.lagnaSign+hi)%12;const cx=pts.reduce((a,p)=>a+p[0],0)/pts.length,cy=pts.reduce((a,p)=>a+p[1],0)/pts.length;
+s+=`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="${hi===0?'#fff3d6':'#fff'}" stroke="#38245F"/><text x="${cx}" y="${cy-8}" text-anchor="middle" font-size="12" fill="#8067C7" font-weight="bold">${sign+1}</text><text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="14" font-weight="bold">${(byHouse[hi+1]||[]).join(' ')}</text>`})}
+return `<svg viewBox="0 0 440 440" style="width:100%;max-width:460px;background:#fff;border-radius:14px">${s}</svg>`}
+function dosha(c){const out=[];const mh=planetHouse(c,'Mars');
+out.push({name:'Manglik Dosha',txt:[1,2,4,7,8,12].includes(mh)?`Mars is in house ${mh} — Manglik influence is present. Traditional remedies: Hanuman worship on Tuesdays, and matching charts before marriage.`:`Mars is in house ${mh} — no Manglik dosha from Lagna.`});
+const rahu=c.sid.Rahu,ketu=c.sid.Ketu;const others=Object.keys(c.sid).filter(p=>!['Rahu','Ketu'].includes(p)).map(p=>norm(c.sid[p]-rahu));
+const kaal=others.every(x=>x>0&&x<180)||others.every(x=>x>180);
+out.push({name:'Kaal Sarp Dosha',txt:kaal?'All planets lie on one side of the Rahu–Ketu axis — Kaal Sarp pattern present. Remedy: Shiva worship, especially on Mondays and Nag Panchami.':'Planets are spread on both sides of Rahu–Ketu — no Kaal Sarp dosha.'});
+const moonSign=Math.floor(c.sid.Moon/30),satSign=Math.floor(c.sid.Saturn/30);const diff=(satSign-moonSign+12)%12;
+out.push({name:'Shani Sade Sati (current)',txt:[11,0,1].includes(diff)?`Saturn is currently transiting ${diff===11?'12th':diff===0?'over your Moon sign':'2nd'} from your Moon sign — Sade Sati phase. Remedy: discipline, service, Hanuman Chalisa on Saturdays.`:'Saturn is not in Sade Sati position from your Moon sign right now.'});
+return out}
+function renderKundli(name,c){current=c;currentName=name;const moon=c.sid.Moon,nk=nakOf(moon),ds=dashas(c),now=new Date();
+const curDasha=ds.find(d=>now>=d.start&&now<d.end)||ds[0];
+const rows=Object.keys(c.sid).map(p=>{const l=c.sid[p];return`<tr><td><b>${p}</b></td><td>${SYM[Math.floor(l/30)]} ${SIGNS[Math.floor(l/30)]}</td><td>${fmtDeg(l)}</td><td>${planetHouse(c,p)}</td><td>${nakOf(l).name}</td></tr>`}).join('');
+const houses=HOUSE_MEAN.map((m,i)=>{const sign=(c.lagnaSign+i)%12;const pls=Object.keys(c.sid).filter(p=>planetHouse(c,p)===i+1);return`<tr><td>${i+1}</td><td>${SIGNS[sign]}</td><td>${LORD[sign]}</td><td>${pls.join(', ')||'—'}</td><td>${m}</td></tr>`}).join('');
+$('kresult').innerHTML=`<div class="card" style="margin-top:18px" id="report">
+<div style="text-align:center"><div class="logo" style="justify-content:center;color:var(--navy)">Jyotir<b>AI</b></div><p class="note">Free Vedic Kundli Report • Ancient Wisdom. Powered by AI.</p></div>
+<h3 style="text-align:center;font-size:24px">${name}</h3>
+<p style="text-align:center"><span class="pill">Lagna: ${SIGNS[c.lagnaSign]}</span><span class="pill">Rashi (Moon): ${SIGNS[Math.floor(moon/30)]}</span><span class="pill">Nakshatra: ${nk.name} Pada ${nk.pada}</span><span class="pill">Current Dasha: ${curDasha.planet}</span></p>
+<div class="tabs noprint"><button class="tab on" onclick="setChart('North',this)">North Indian</button><button class="tab" onclick="setChart('South',this)">South Indian</button><button class="tab" onclick="setChart('East',this)">East Indian</button></div>
+<div class="chartwrap"><div id="chartBox">${chartSVG(c,'North')}</div>
+<div><h3>Planetary Positions</h3><table><tr><th>Planet</th><th>Sign</th><th>Degree</th><th>House</th><th>Nakshatra</th></tr>${rows}</table>
+<p class="note">Ayanamsa (Lahiri): ${c.ay.toFixed(2)}° • Lagna degree ${fmtDeg(c.lagna)}</p></div></div>
+<h3>Vimshottari Dasha</h3><table><tr><th>Dasha</th><th>From</th><th>To</th></tr>${ds.map(d=>`<tr${d===curDasha?' style="background:#fff3d6;font-weight:bold"':''}><td>${d.planet}${d===curDasha?' ← running':''}</td><td>${d.start.toDateString()}</td><td>${d.end.toDateString()}</td></tr>`).join('')}</table>
+<h3>Dosha Analysis</h3>${dosha(c).map(d=>`<p><b>${d.name}:</b> ${d.txt}</p>`).join('')}
+<h3>House Analysis</h3><table><tr><th>House</th><th>Sign</th><th>Lord</th><th>Planets</th><th>Meaning</th></tr>${houses}</table>
+<p class="noprint" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" onclick="window.print()">⬇ Download Free PDF Report</button><button class="btn btn2" onclick="saveKundli()">💾 Save Kundli Free</button><a class="btn btn3" href="#chat">Ask AI Astrologer</a></p>
+<p class="note">PDF tip: in the print window choose “Save as PDF”. Report generated free by JyotirAI.</p></div>`;
+$('kresult').scrollIntoView({behavior:'smooth'})}
+window.setChart=(style,btn)=>{document.querySelectorAll('#kresult .tab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');$('chartBox').innerHTML=chartSVG(current,style)};
+window.saveKundli=()=>{const arr=JSON.parse(localStorage.getItem('jyotirai_saved')||'[]');arr.push({name:currentName,lagna:SIGNS[current.lagnaSign],rashi:SIGNS[Math.floor(current.sid.Moon/30)],nak:nakOf(current.sid.Moon).name,when:new Date().toLocaleDateString()});localStorage.setItem('jyotirai_saved',JSON.stringify(arr));renderSaved();alert('Saved free in your dashboard below.')};
+function renderSaved(){const arr=JSON.parse(localStorage.getItem('jyotirai_saved')||'[]');$('saved').innerHTML=arr.length?arr.map((s,i)=>`<div class="card"><h3>${s.name}</h3><p>Lagna: ${s.lagna}<br>Rashi: ${s.rashi}<br>Nakshatra: ${s.nak}<br><span class="note">Saved ${s.when}</span></p><button class="btn btn3" onclick="delSaved(${i})">Delete</button></div>`).join(''):'<div class="card">No saved Kundli yet. Generate one above and press Save.</div>'}
+window.delSaved=i=>{const arr=JSON.parse(localStorage.getItem('jyotirai_saved')||'[]');arr.splice(i,1);localStorage.setItem('jyotirai_saved',JSON.stringify(arr));renderSaved()};
+// Matching (Ashtakoota simplified traditional tables)
+const VARNA=[1,2,3,0,1,2,3,0,1,2,3,0]; // sign->varna rank approx
+const GANA=[0,1,2,1,0,1,0,2,0,1,1,0,0,2,0,2,0,2,2,1,1,0,2,2,1,1,0]; // nak gana 0 dev 1 manushya 2 rakshasa approx
+const NADI=[0,1,2,2,1,0,0,1,2,2,1,0,0,1,2,2,1,0,0,1,2,2,1,0,0,1,2];
+function matchScore(c1,c2){const m1=Math.floor(c1.sid.Moon/30),m2=Math.floor(c2.sid.Moon/30),n1=nakOf(c1.sid.Moon).i,n2=nakOf(c2.sid.Moon).i;
+const parts=[];const add=(name,got,max,note)=>parts.push({name,got,max,note});
+add('Varna',VARNA[m2]>=VARNA[m1]?1:0,1,'Spiritual compatibility');
+const vashyaGroups=[[4,8],[1,6],[2,5,10],[3,11],[7],[9]];const vg=s=>vashyaGroups.findIndex(g=>g.includes(s));
+add('Vashya',vg(m1)===vg(m2)?2:1,2,'Mutual attraction & control');
+const tara=((n2-n1+27)%9)+1;add('Tara',[3,5,7].includes(tara)?0:3,3,'Health & destiny star');
+add('Yoni',n1%7===n2%7?2:3,4,'Physical & instinctive harmony');
+const friends={Sun:['Moon','Mars','Jupiter'],Moon:['Sun','Mercury'],Mars:['Sun','Moon','Jupiter'],Mercury:['Sun','Venus'],Jupiter:['Sun','Moon','Mars'],Venus:['Mercury','Saturn'],Saturn:['Mercury','Venus']};
+const l1=LORD[m1],l2=LORD[m2];add('Graha Maitri',l1===l2||friends[l1].includes(l2)&&friends[l2].includes(l1)?5:(friends[l1].includes(l2)||friends[l2].includes(l1)?4:1),5,'Mental friendship of Moon lords');
+add('Gana',GANA[n1]===GANA[n2]?6:(GANA[n1]===2||GANA[n2]===2?1:5),6,'Temperament');
+const bh=(m2-m1+12)%12+1;add('Bhakoot',[2,5,6,8,9,12].includes(bh)?0:7,7,'Love, family & prosperity');
+add('Nadi',NADI[n1]===NADI[n2]?0:8,8,'Health & progeny — same Nadi is traditionally avoided');
+return{parts,total:parts.reduce((a,p)=>a+p.got,0)}}
+// Horoscope
+let hPeriod='Daily';
+function seedRand(s){let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507);h^=h>>>13;return(h>>>0)/4294967296}}
+const AREAS=[['Career','A pending task moves forward. Show your work calmly; a senior notices consistency more than speed.'],['Money','Small gains are possible, but avoid lending money today. Review one old expense.'],['Love','A kind, honest conversation removes a misunderstanding. Listen before replying.'],['Health','Energy improves with sleep, water and a morning walk. Do not ignore acidity or back pain.'],['Family','A family member needs your time more than advice. A shared meal brings peace.'],['Study','Concentration is strong in short focused sessions. Revise old notes today.']];
+function horoscope(sign){const d=new Date();const key=hPeriod==='Daily'?d.toDateString():hPeriod==='Weekly'?'W'+d.getFullYear()+Math.floor(d.getDate()/7)+d.getMonth():'M'+d.getFullYear()+d.getMonth();
+const r=seedRand(sign+key);const picks=[...AREAS].sort(()=>r()-.5).slice(0,3);
+return`<div class="card"><h3>${SYM[sign]} ${SIGNS[sign]} — ${hPeriod} Horoscope</h3>${picks.map(p=>`<p><b>${p[0]}:</b> ${p[1]}</p>`).join('')}<p><span class="pill">Lucky number: ${1+Math.floor(r()*9)}</span><span class="pill">Lucky colour: ${['Gold','White','Green','Orange','Blue','Pink','Yellow'][Math.floor(r()*7)]}</span><span class="pill">Rating: ${'★'.repeat(3+Math.floor(r()*3))}</span></p></div>`}
+// Panchang
+const TITHI=['Pratipada','Dwitiya','Tritiya','Chaturthi','Panchami','Shashthi','Saptami','Ashtami','Navami','Dashami','Ekadashi','Dwadashi','Trayodashi','Chaturdashi','Purnima/Amavasya'];
+const YOGA=['Vishkumbha','Priti','Ayushman','Saubhagya','Shobhana','Atiganda','Sukarma','Dhriti','Shula','Ganda','Vriddhi','Dhruva','Vyaghata','Harshana','Vajra','Siddhi','Vyatipata','Variyana','Parigha','Shiva','Siddha','Sadhya','Shubha','Shukla','Brahma','Indra','Vaidhriti'];
+function panchang(date){const noon=new Date(date);noon.setHours(12,0,0,0);const ay=ayanamsa(noon);
+const sun=norm(sunLon(noon)-ay),moon=norm(moonLon(noon)-ay);const diff=norm(moon-sun);
+const tithi=Math.floor(diff/12),paksha=tithi<15?'Shukla Paksha':'Krishna Paksha';
+const karana=['Bava','Balava','Kaulava','Taitila','Garaja','Vanija','Vishti'][Math.floor(diff/6)%7];
+return{tithi:TITHI[tithi%15],paksha,nak:nakOf(moon).name,yoga:YOGA[Math.floor(norm(sun+moon)/(360/27))],karana,sunSign:SIGNS[Math.floor(sun/30)],moonSign:SIGNS[Math.floor(moon/30)],rahuKaal:['4:30–6:00 PM','7:30–9:00 AM','3:00–4:30 PM','12:00–1:30 PM','1:30–3:00 PM','10:30 AM–12:00 PM','9:00–10:30 AM'][date.getDay()]}}
+// AI chat (rule-based, uses chart)
+function aiReply(q){q=q.toLowerCase();const c=current;
+const base=c?`Your Lagna is ${SIGNS[c.lagnaSign]}, Moon sign ${SIGNS[Math.floor(c.sid.Moon/30)]}, Nakshatra ${nakOf(c.sid.Moon).name}. `:'Make your free Kundli above first for personal answers. ';
+if(/career|job|naukri|work|business/.test(q)){const h=c?planetHouse(c,'Saturn'):10;return base+`Career is seen from the 10th house (${c?SIGNS[(c.lagnaSign+9)%12]:''}) and Saturn (house ${h}). This period rewards discipline, skill-building and patience. Focus on one clear goal for 90 days, avoid job-hopping in anger, and Saturdays are good for planning.`}
+if(/love|marriage|shaadi|partner|relationship/.test(q)){const h=c?planetHouse(c,'Venus'):7;return base+`Marriage is seen from the 7th house and Venus (house ${h}). Speak honestly, avoid ego clashes on Fridays, and check Kundli Matching above before finalising marriage.`}
+if(/money|wealth|paisa|income|rich/.test(q))return base+`Wealth is seen from the 2nd and 11th houses and Jupiter${c?' (house '+planetHouse(c,'Jupiter')+')':''}. Save a fixed part of every income, avoid speculation with borrowed money, and Thursdays favour financial planning.`;
+if(/health|bimari|disease/.test(q))return base+`Health needs regular sleep, food timing and movement. This is guidance only — for any symptom, please see a doctor. Morning sunlight and walking suit your chart.`;
+if(/lucky|number|colour|color/.test(q)){const n=c?nakOf(c.sid.Moon).i%9+1:7;return base+`Your lucky number is ${n}. Lucky colours: ${['gold & orange','white & silver','green','white & cream','red & gold','green & white','blue & pink','maroon','yellow','black & blue','violet','sea green'][c?Math.floor(c.sid.Moon/30):0]}. Lucky day: ${['Tuesday','Friday','Wednesday','Monday','Sunday','Wednesday','Friday','Tuesday','Thursday','Saturday','Saturday','Thursday'][c?c.lagnaSign:4]}.`}
+if(/dosha|manglik|kaal|sade/.test(q))return c?dosha(c).map(d=>d.name+': '+d.txt).join(' '):base+'After making your Kundli I can check Manglik, Kaal Sarp and Sade Sati.';
+if(/dasha/.test(q)){if(!c)return base;const ds=dashas(c),now=new Date(),cur=ds.find(d=>now>=d.start&&now<d.end);return base+`Your ${cur.planet} Mahadasha is running until ${cur.end.toDateString()}. Themes of ${cur.planet} will be prominent — work with its nature rather than against it.`}
+if(/child|baby|pregnan/.test(q))return base+`Children are seen from the 5th house and Jupiter. Timing predictions need detailed chart study and medical guidance — please consult both a trusted astrologer and a doctor.`;
+if(/foreign|abroad|visa|travel/.test(q))return base+`Foreign connection is seen from the 9th and 12th houses and Rahu${c?' (house '+planetHouse(c,'Rahu')+')':''}. Keep documents ready and apply through proper legal channels.`;
+if(/hi|hello|namaste/.test(q))return '🙏 Namaste! Ask me about career, love, money, health, lucky number, dasha or dosha.';
+return base+`For “${q}”, look at the running dasha and the house connected with your question. Steady effort, honest conduct and patience are strongly supported. Ask me specifically about career, love, money, health, dasha or dosha for a deeper answer.`}
+// Init UI
+$('kcity').innerHTML=CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
+const setCity=()=>{const c=CITIES[$('kcity').value];$('klat').value=c[1];$('klon').value=c[2]};$('kcity').onchange=setCity;setCity();
+$('kform').onsubmit=e=>{e.preventDefault();const d=new Date($('kdob').value+'T'+$('ktob').value+':00+05:30');renderKundli($('kname').value.trim(),chart(d,parseFloat($('klat').value),parseFloat($('klon').value)))};
+$('matchBtn').onclick=()=>{if(!$('m1dob').value||!$('m2dob').value){alert('Please fill both birth dates.');return}
+const c1=chart(new Date($('m1dob').value+'T'+($('m1tob').value||'10:00')+':00+05:30'),28.6,77.2),c2=chart(new Date($('m2dob').value+'T'+($('m2tob').value||'10:00')+':00+05:30'),28.6,77.2);
+const m=matchScore(c1,c2);const verdict=m.total>=28?'Excellent match 🌟':m.total>=21?'Good match — marriage is traditionally recommended ✅':m.total>=18?'Average — consult an astrologer for remedies':'Low score — detailed chart matching is strongly advised';
+$('mresult').innerHTML=`<p class="score">${m.total} / 36</p><p><b>${verdict}</b></p><table><tr><th>Koota</th><th>Score</th><th>Meaning</th></tr>${m.parts.map(p=>`<tr><td>${p.name}</td><td>${p.got}/${p.max}</td><td>${p.note}</td></tr>`).join('')}</table><p class="note">Moon signs: ${SIGNS[Math.floor(c1.sid.Moon/30)]} & ${SIGNS[Math.floor(c2.sid.Moon/30)]} • Nakshatras: ${nakOf(c1.sid.Moon).name} & ${nakOf(c2.sid.Moon).name}</p>`};
+$('signs').innerHTML=SIGNS.map((s,i)=>`<div class="card sign" onclick="document.getElementById('hresult').innerHTML=horoscope(${i})"><div class="sym">${SYM[i]}</div><b>${s}</b></div>`).join('');
+document.querySelectorAll('#hTabs .tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('#hTabs .tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');hPeriod=b.dataset.p});
+const showPanchang=()=>{const d=$('pdate').value?new Date($('pdate').value+'T12:00:00'):new Date();const p=panchang(d);
+$('presult').innerHTML=`<table><tr><td><b>Tithi</b></td><td>${p.paksha}, ${p.tithi}</td></tr><tr><td><b>Nakshatra</b></td><td>${p.nak}</td></tr><tr><td><b>Yoga</b></td><td>${p.yoga}</td></tr><tr><td><b>Karana</b></td><td>${p.karana}</td></tr><tr><td><b>Sun / Moon sign</b></td><td>${p.sunSign} / ${p.moonSign}</td></tr><tr><td><b>Rahu Kaal</b></td><td>${p.rahuKaal} (avoid new beginnings)</td></tr></table>`};
+$('pdate').value=new Date().toISOString().slice(0,10);$('pdate').onchange=showPanchang;showPanchang();
+$('mmonth').value=new Date().toISOString().slice(0,7);
+$('muhBtn').onclick=()=>{const[y,m]=$('mmonth').value.split('-').map(Number);const goodNak={Marriage:['Rohini','Mrigashira','Magha','Uttara Phalguni','Hasta','Swati','Anuradha','Mula','Uttara Ashadha','Uttara Bhadrapada','Revati'],'Griha Pravesh (new home)':['Rohini','Mrigashira','Uttara Phalguni','Hasta','Chitra','Swati','Anuradha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Uttara Bhadrapada','Revati'],'Business / Shop opening':['Ashwini','Rohini','Mrigashira','Pushya','Uttara Phalguni','Hasta','Chitra','Swati','Anuradha','Uttara Ashadha','Shravana','Revati'],'Vehicle purchase':['Ashwini','Mrigashira','Punarvasu','Pushya','Hasta','Chitra','Swati','Anuradha','Shravana','Dhanishta','Revati'],Naamkaran:['Ashwini','Rohini','Mrigashira','Punarvasu','Pushya','Hasta','Swati','Anuradha','Shravana','Revati'],Travel:['Ashwini','Mrigashira','Punarvasu','Pushya','Hasta','Anuradha','Shravana','Dhanishta','Revati']};
+const list=goodNak[$('mact').value]||[];const out=[];
+for(let day=1;day<=28;day++){const d=new Date(y,m-1,day);const p=panchang(d);if(list.includes(p.nak)&&!['Chaturthi','Navami','Chaturdashi'].includes(p.tithi))out.push(`${d.toDateString()} — ${p.nak}, ${p.paksha} ${p.tithi}`)}
+$('muhresult').innerHTML=out.length?`<p><b>Auspicious days for ${$('mact').value}:</b></p><ul>${out.map(o=>`<li>${o}</li>`).join('')}</ul><p class="note">Avoid Rahu Kaal on the chosen day. For marriage, also match Kundlis above.</p>`:'<p>No strong day found this month — try next month.</p>'};
+$('chatform').onsubmit=e=>{e.preventDefault();const q=$('chatin').value.trim();if(!q)return;$('chatlog').innerHTML+=`<div class="msg me">${q.replace(/</g,'&lt;')}</div>`;$('chatin').value='';
+setTimeout(()=>{$('chatlog').innerHTML+=`<div class="msg bot">✦ ${aiReply(q)}</div>`;$('chatlog').scrollTop=1e6},500);$('chatlog').scrollTop=1e6};
+document.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{$('chatin').value=ch.textContent;$('chatform').requestSubmit()});
+const ARTS=[['What is a Kundli?','A Kundli is a map of the sky at your birth moment — Lagna, Moon sign, Nakshatra and planetary houses together describe tendencies, timing and remedies.'],['Vimshottari Dasha explained','Life is divided into planetary periods totalling 120 years. Your Moon Nakshatra decides the starting dasha; the running dasha colours current events.'],['Manglik Dosha: truth & remedies','Mars in houses 1,2,4,7,8,12 creates Manglik influence. It is common, often cancels, and is checked during matching — not a reason to fear.'],['Sade Sati without fear','Saturn passing around your Moon sign for ~7.5 years teaches discipline. It is a period of maturity, not punishment.'],['How Kundli Matching works','Ashtakoota compares 8 factors out of 36 — Varna, Vashya, Tara, Yoni, Maitri, Gana, Bhakoot and Nadi. 18+ is traditionally acceptable, 28+ excellent.'],['Panchang: the five limbs','Tithi, Vara, Nakshatra, Yoga and Karana together make the daily Panchang used for festivals and Muhurat.']];
+$('arts').innerHTML=ARTS.map(a=>`<div class="card"><h3>${a[0]}</h3><p class="sub">${a[1]}</p></div>`).join('');
+renderSaved();
+// Languages: 23 (English + 22 Eighth Schedule). Native EN/HI for key UI; Google Translate for full page.
+const LANGS=[['en','English'],['hi','हिन्दी (Hindi)'],['as','অসমীয়া (Assamese)'],['bn','বাংলা (Bengali)'],['brx','बड़ो (Bodo)'],['doi','डोगरी (Dogri)'],['gu','ગુજરાતી (Gujarati)'],['kn','ಕನ್ನಡ (Kannada)'],['ks','کٔشیر (Kashmiri)'],['kok','कोंकणी (Konkani)'],['mai','मैथिली (Maithili)'],['ml','മലയാളം (Malayalam)'],['mni','মৈতৈলোন্ (Manipuri)'],['mr','मराठी (Marathi)'],['ne','नेपाली (Nepali)'],['or','ଓଡ଼ିଆ (Odia)'],['pa','ਪੰਜਾਬੀ (Punjabi)'],['sa','संस्कृतम् (Sanskrit)'],['sat','ᱥᱟᱱᱛᱟᱲᱤ (Santali)'],['sd','سنڌي (Sindhi)'],['ta','தமிழ் (Tamil)'],['te','తెలుగు (Telugu)'],['ur','اردو (Urdu)']];
+$('lang').innerHTML=LANGS.map(l=>`<option value="${l[0]}">${l[1]}</option>`).join('');
+const HI={kundli:'मुफ़्त कुंडली',matching:'कुंडली मिलान',horo:'राशिफल',panchang:'पंचांग',chat:'AI ज्योतिषी',articles:'सीखें',make:'मेरी मुफ़्त कुंडली बनाएँ →'};
+$('lang').onchange=()=>{const v=$('lang').value;document.documentElement.lang=v;document.documentElement.dir=(v==='ur'||v==='sd'||v==='ks')?'rtl':'ltr';
+if(v==='hi'){document.querySelectorAll('[data-i]').forEach(e=>{if(HI[e.dataset.i])e.textContent=HI[e.dataset.i]});$('heroH').innerHTML='JyotirAI के साथ <span>अपना भाग्य जानें</span>';$('heroP').textContent='अपनी मुफ़्त वैदिक कुंडली बनाएँ, राशिफल देखें और अपनी भाषा में AI ज्योतिष सलाह पाएँ।'}
+else if(v==='en'){location.hash='';}
+else{ // full-page translation via free Google Translate widget
+const sel=document.querySelector('.goog-te-combo');if(sel){sel.value=v;sel.dispatchEvent(new Event('change'))}else alert('Translation is loading — please try again in a few seconds.')}};
+</script>
+<script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,hi,as,bn,gu,kn,ml,mr,ne,or,pa,sa,ta,te,ur,sd,ks,kok,mai,doi,brx,mni,sat',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element')}</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body></html>
