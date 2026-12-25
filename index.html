@@ -14,6 +14,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(16,19,41,.96);color:#fff
 .nav nav{display:flex;gap:15px;flex-wrap:wrap;font-size:14px;font-weight:600;margin-left:auto}.nav nav a:hover{color:var(--gold)}
 select,input,textarea{width:100%;padding:12px;border:1px solid #d9d2c2;border-radius:12px;font:inherit;background:#fff;color:var(--char)}
 .lang{width:auto;padding:8px;border-radius:10px}
+.goog-te-banner-frame{display:none!important}body{top:0!important}.goog-te-gadget{font-size:0!important}.goog-te-gadget .goog-te-combo{font-size:14px!important;padding:8px;border-radius:10px}
 .hero{background:radial-gradient(700px 380px at 85% 0,#8067C766,transparent),radial-gradient(600px 300px at 0 100%,#D6AD5544,transparent),linear-gradient(135deg,var(--navy),var(--purple));color:#fff;padding:64px 18px 54px;text-align:center}
 .hero h1{font-family:Fraunces,Georgia,serif;font-size:clamp(38px,6vw,66px);margin:12px 0}.hero h1 span{color:var(--gold)}
 .hero p{max-width:760px;margin:auto;font-size:18px;line-height:1.6;color:#efeaff}.hi{color:var(--gold);font-weight:700;margin-top:10px}
@@ -38,7 +39,7 @@ footer{background:var(--navy);color:#ddd8f5;padding:42px 18px}footer .in{max-wid
 <header><div class="nav">
 <a class="logo" href="#top"><svg width="48" height="48" viewBox="0 0 120 120"><circle cx="60" cy="60" r="34" fill="none" stroke="#D6AD55" stroke-width="3" stroke-dasharray="4 5"/><circle cx="60" cy="60" r="17" fill="none" stroke="#D6AD55" stroke-width="3"/><path d="M60 34 L66 54 L86 60 L66 66 L60 86 L54 66 L34 60 L54 54Z" fill="#8067C7"/><circle cx="60" cy="60" r="6" fill="#D6AD55"/></svg><span>Jyotir<b>AI</b><small>ANCIENT WISDOM • POWERED BY AI</small></span></a>
 <nav><a href="#kundli" data-i="kundli">Free Kundli</a><a href="#matching" data-i="matching">Matching</a><a href="#horoscope" data-i="horo">Horoscope</a><a href="#panchang" data-i="panchang">Panchang</a><a href="#chat" data-i="chat">AI Astrologer</a><a href="#articles" data-i="articles">Learn</a></nav>
-<select class="lang" id="lang" aria-label="Language"></select>
+<select class="lang notranslate" id="lang" aria-label="Language"></select>
 </div></header>
 
 <div class="hero" id="top">
@@ -104,7 +105,7 @@ footer{background:var(--navy);color:#ddd8f5;padding:42px 18px}footer .in{max-wid
 <div><div class="logo">Jyotir<b>AI</b></div><p>Ancient Wisdom. Powered by AI.<br>प्राचीन ज्योतिष, आधुनिक तकनीक।</p></div>
 <div><b>Free Features</b><a href="#kundli">Free Kundli</a><a href="#matching">Kundli Matching</a><a href="#horoscope">Horoscope</a><a href="#panchang">Panchang & Muhurat</a><a href="#chat">AI Astrologer</a></div>
 <div><b>Company</b><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms</a></div>
-<div><b>Language</b><p class="note" style="color:#cfc9ee">23 languages: English + all 22 Eighth-Schedule languages. Use the language selector at the top.</p><div id="google_translate_element"></div></div>
+<div><b>Language</b><p class="note" style="color:#cfc9ee">23 languages: English + all 22 Eighth-Schedule languages. Pick your language at the top — the full page translates. (Language fix v2)</p><div id="google_translate_element"></div></div>
 </div><p style="text-align:center;color:#9d97c4">© 2026 JyotirAI • Free for everyone • Ads only</p></footer>
 <script>
 const $=id=>document.getElementById(id), D2R=Math.PI/180, norm=x=>((x%360)+360)%360;
@@ -263,16 +264,64 @@ document.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{$('chatin').value
 const ARTS=[['What is a Kundli?','A Kundli is a map of the sky at your birth moment — Lagna, Moon sign, Nakshatra and planetary houses together describe tendencies, timing and remedies.'],['Vimshottari Dasha explained','Life is divided into planetary periods totalling 120 years. Your Moon Nakshatra decides the starting dasha; the running dasha colours current events.'],['Manglik Dosha: truth & remedies','Mars in houses 1,2,4,7,8,12 creates Manglik influence. It is common, often cancels, and is checked during matching — not a reason to fear.'],['Sade Sati without fear','Saturn passing around your Moon sign for ~7.5 years teaches discipline. It is a period of maturity, not punishment.'],['How Kundli Matching works','Ashtakoota compares 8 factors out of 36 — Varna, Vashya, Tara, Yoni, Maitri, Gana, Bhakoot and Nadi. 18+ is traditionally acceptable, 28+ excellent.'],['Panchang: the five limbs','Tithi, Vara, Nakshatra, Yoga and Karana together make the daily Panchang used for festivals and Muhurat.']];
 $('arts').innerHTML=ARTS.map(a=>`<div class="card"><h3>${a[0]}</h3><p class="sub">${a[1]}</p></div>`).join('');
 renderSaved();
-// Languages: 23 (English + 22 Eighth Schedule). Native EN/HI for key UI; Google Translate for full page.
-const LANGS=[['en','English'],['hi','हिन्दी (Hindi)'],['as','অসমীয়া (Assamese)'],['bn','বাংলা (Bengali)'],['brx','बड़ो (Bodo)'],['doi','डोगरी (Dogri)'],['gu','ગુજરાતી (Gujarati)'],['kn','ಕನ್ನಡ (Kannada)'],['ks','کٔشیر (Kashmiri)'],['kok','कोंकणी (Konkani)'],['mai','मैथिली (Maithili)'],['ml','മലയാളം (Malayalam)'],['mni','মৈতৈলোন্ (Manipuri)'],['mr','मराठी (Marathi)'],['ne','नेपाली (Nepali)'],['or','ଓଡ଼ିଆ (Odia)'],['pa','ਪੰਜਾਬੀ (Punjabi)'],['sa','संस्कृतम् (Sanskrit)'],['sat','ᱥᱟᱱᱛᱟᱲᱤ (Santali)'],['sd','سنڌي (Sindhi)'],['ta','தமிழ் (Tamil)'],['te','తెలుగు (Telugu)'],['ur','اردو (Urdu)']];
+// Languages: 23 (English + 22 Eighth Schedule).
+// Full-page translation: Google Translate widget + googtrans cookie + reload
+// (the old code only fired a change event on the footer combo, which Google
+// ignores, so only native EN/HI appeared to work). Native fallback below
+// changes the main UI in every language even if Google is blocked/slow.
+// NOTE Google codes: Konkani = gom (not kok), Manipuri = mni-Mtei (not mni).
+const LANGS=[['en','English'],['hi','हिन्दी (Hindi)'],['as','অসমীয়া (Assamese)'],['bn','বাংলা (Bengali)'],['brx','बड़ो (Bodo)'],['doi','डोगरी (Dogri)'],['gu','ગુજરાતી (Gujarati)'],['kn','ಕನ್ನಡ (Kannada)'],['ks','کٔشیر (Kashmiri)'],['gom','कोंकणी (Konkani)'],['mai','मैथिली (Maithili)'],['ml','മലയാളം (Malayalam)'],['mni-Mtei','ꯃꯩꯇꯩꯂꯣꯟ (Manipuri)'],['mr','मराठी (Marathi)'],['ne','नेपाली (Nepali)'],['or','ଓଡ଼ିଆ (Odia)'],['pa','ਪੰਜਾਬੀ (Punjabi)'],['sa','संस्कृतम् (Sanskrit)'],['sat','ᱥᱟᱱᱛᱟᱲᱤ (Santali)'],['sd','سنڌي (Sindhi)'],['ta','தமிழ் (Tamil)'],['te','తెలుగు (Telugu)'],['ur','اردو (Urdu)']];
 $('lang').innerHTML=LANGS.map(l=>`<option value="${l[0]}">${l[1]}</option>`).join('');
-const HI={kundli:'मुफ़्त कुंडली',matching:'कुंडली मिलान',horo:'राशिफल',panchang:'पंचांग',chat:'AI ज्योतिषी',articles:'सीखें',make:'मेरी मुफ़्त कुंडली बनाएँ →'};
-$('lang').onchange=()=>{const v=$('lang').value;document.documentElement.lang=v;document.documentElement.dir=(v==='ur'||v==='sd'||v==='ks')?'rtl':'ltr';
-if(v==='hi'){document.querySelectorAll('[data-i]').forEach(e=>{if(HI[e.dataset.i])e.textContent=HI[e.dataset.i]});$('heroH').innerHTML='JyotirAI के साथ <span>अपना भाग्य जानें</span>';$('heroP').textContent='अपनी मुफ़्त वैदिक कुंडली बनाएँ, राशिफल देखें और अपनी भाषा में AI ज्योतिष सलाह पाएँ।'}
-else if(v==='en'){location.hash='';}
-else{ // full-page translation via free Google Translate widget
-const sel=document.querySelector('.goog-te-combo');if(sel){sel.value=v;sel.dispatchEvent(new Event('change'))}else alert('Translation is loading — please try again in a few seconds.')}};
+// [kundli, matching, horoscope, panchang, ai astrologer, learn, make button, hero title, hero text]
+const UI={
+en:['Free Kundli','Matching','Horoscope','Panchang','AI Astrologer','Learn','Make My Free Kundli →','Discover Your Destiny with <span>JyotirAI</span>','Generate your free Vedic Kundli, explore your horoscope and receive AI-powered astrological insights in your language.'],
+hi:['मुफ़्त कुंडली','कुंडली मिलान','राशिफल','पंचांग','AI ज्योतिषी','सीखें','मेरी मुफ़्त कुंडली बनाएँ →','JyotirAI के साथ <span>अपना भाग्य जानें</span>','अपनी मुफ़्त वैदिक कुंडली बनाएँ, राशिफल देखें और अपनी भाषा में AI ज्योतिष सलाह पाएँ।'],
+as:['বিনামূলীয়া কুণ্ডলী','কুণ্ডলী মিলন','ৰাশিফল','পঞ্চাঙ্গ','AI জ্যোতিষী','শিকক','মোৰ বিনামূলীয়া কুণ্ডলী বনাওক →','JyotirAI ৰ সৈতে <span>আপোনাৰ ভাগ্য জানক</span>','আপোনাৰ বিনামূলীয়া বৈদিক কুণ্ডলী বনাওক, ৰাশিফল চাওক আৰু আপোনাৰ ভাষাত AI জ্যোতিষ পৰামৰ্শ পাওক।'],
+bn:['ফ্রি কুণ্ডলী','কুণ্ডলী মিলন','রাশিফল','পঞ্চাঙ্গ','AI জ্যোতিষী','শিখুন','আমার ফ্রি কুণ্ডলী বানান →','JyotirAI-এর সাথে <span>আপনার ভাগ্য জানুন</span>','আপনার ফ্রি বৈদিক কুণ্ডলী বানান, রাশিফল দেখুন এবং আপনার ভাষায় AI জ্যোতিষ পরামর্শ পান।'],
+brx:['फ्रि कुण्डली','कुण्डली मेल','राशिफल','पञ्चाङ्ग','AI ज्योतिषी','सोलों','आंनि फ्रि कुण्डली बानाय →','JyotirAI जों <span>नोंथांनि भाग्य मिथि</span>','नोंथांनि फ्रि वैदिक कुण्डली बानाय, राशिफल नाय आरो नोंथांनि रावआव AI ज्योतिष बोसोन मोन।'],
+doi:['मुफ्त कुंडली','कुंडली मिलान','राशिफल','पंचांग','AI ज्योतिषी','सिक्खो','मेरी मुफ्त कुंडली बनाओ →','JyotirAI कन्नै <span>अपना भाग्य जानो</span>','अपनी मुफ्त वैदिक कुंडली बनाओ, राशिफल दिखो ते अपनी भाषा च AI ज्योतिष सलाह पाओ।'],
+gu:['ફ્રી કુંડળી','કુંડળી મિલન','રાશિફળ','પંચાંગ','AI જ્યોતિષી','શીખો','મારી ફ્રી કુંડળી બનાવો →','JyotirAI સાથે <span>તમારું ભાગ્ય જાણો</span>','તમારી ફ્રી વૈદિક કુંડળી બનાવો, રાશિફળ જુઓ અને તમારી ભાષામાં AI જ્યોતિષ સલાહ મેળવો.'],
+kn:['ಉಚಿತ ಕುಂಡಲಿ','ಕುಂಡಲಿ ಹೊಂದಾಣಿಕೆ','ರಾಶಿ ಭವಿಷ್ಯ','ಪಂಚಾಂಗ','AI ಜ್ಯೋತಿಷಿ','ಕಲಿಯಿರಿ','ನನ್ನ ಉಚಿತ ಕುಂಡಲಿ ಮಾಡಿ →','JyotirAI ಜೊತೆ <span>ನಿಮ್ಮ ಭಾಗ್ಯ ತಿಳಿಯಿರಿ</span>','ನಿಮ್ಮ ಉಚಿತ ವೈದಿಕ ಕುಂಡಲಿ ಮಾಡಿ, ರಾಶಿ ಭವಿಷ್ಯ ನೋಡಿ ಮತ್ತು ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ AI ಜ್ಯೋತಿಷ್ಯ ಸಲಹೆ ಪಡೆಯಿರಿ.'],
+ks:['مُفت کُنڈلی','کُنڈلی مِلان','راشی پھل','پنچانگ','AI جوتشی','سِکھِو','میٚنۍ مُفت کُنڈلی بنٲیِو →','JyotirAI سٟتۍ <span>پنُن تقدیر زانِو</span>','پنٕنۍ مُفت ویدک کُنڈلی بنٲیِو، راشی پھل وُچھِو تہٕ پنٕنۍ زَبانہِ منٛز AI جوتش مشورٕ حٲصِل کرِو۔'],
+gom:['फुकट कुंडली','कुंडली जुळणी','राशीफल','पंचांग','AI ज्योतिषी','शिकात','म्हजी फुकट कुंडली करात →','JyotirAI वांगडा <span>तुमचें नशीब जाणून घेयात</span>','तुमची फुकट वैदिक कुंडली करात, राशीफल पळयात आनी तुमच्या भाशेंत AI ज्योतिष सल्लो मेळयात.'],
+mai:['मुफ़्त कुंडली','कुंडली मिलान','राशिफल','पंचांग','AI ज्योतिषी','सीखू','हमर मुफ़्त कुंडली बनाउ →','JyotirAI संग <span>अपन भाग्य जानू</span>','अपन मुफ़्त वैदिक कुंडली बनाउ, राशिफल देखू आ अपन भाषा मे AI ज्योतिष सलाह पाउ।'],
+ml:['സൗജന്യ ജാതകം','ജാതക പൊരുത്തം','രാശിഫലം','പഞ്ചാംഗം','AI ജ്യോതിഷി','പഠിക്കുക','എന്റെ സൗജന്യ ജാതകം ഉണ്ടാക്കുക →','JyotirAI-യോടൊപ്പം <span>നിങ്ങളുടെ ഭാഗ്യം അറിയുക</span>','നിങ്ങളുടെ സൗജന്യ വൈദിക ജാതകം ഉണ്ടാക്കുക, രാശിഫലം കാണുക, നിങ്ങളുടെ ഭാഷയിൽ AI ജ്യോതിഷ ഉപദേശം നേടുക.'],
+'mni-Mtei':['ꯐ꯭ꯔꯤ ꯀꯨꯟꯗꯂꯤ','ꯀꯨꯟꯗꯂꯤ ꯃꯤꯂꯥꯟ','ꯔꯥꯁꯤꯐꯜ','ꯄꯟꯆꯥꯡ','AI ꯖ꯭ꯌꯣꯇꯤꯁꯤ','ꯇꯝꯕꯤꯌꯨ','ꯑꯩꯒꯤ ꯐ꯭ꯔꯤ ꯀꯨꯟꯗꯂꯤ ꯁꯦꯝꯕꯤꯌꯨ →','JyotirAI ꯒ ꯂꯣꯏꯅꯅ <span>ꯅꯍꯥꯛꯀꯤ ꯂꯥꯏꯕꯛ ꯈꯪꯕꯤꯌꯨ</span>','ꯅꯍꯥꯛꯀꯤ ꯐ꯭ꯔꯤ ꯚꯩꯗꯤꯛ ꯀꯨꯟꯗꯂꯤ ꯁꯦꯝꯕꯤꯌꯨ, ꯔꯥꯁꯤꯐꯜ ꯌꯦꯡꯕꯤꯌꯨ, ꯅꯍꯥꯛꯀꯤ ꯂꯣꯟꯗ AI ꯖ꯭ꯌꯣꯇꯤꯁ ꯄꯥꯎꯇꯥꯛ ꯐꯪꯕꯤꯌꯨ꯫'],
+mr:['मोफत कुंडली','कुंडली जुळणी','राशिभविष्य','पंचांग','AI ज्योतिषी','शिका','माझी मोफत कुंडली बनवा →','JyotirAI सोबत <span>तुमचे भाग्य जाणा</span>','तुमची मोफत वैदिक कुंडली बनवा, राशिभविष्य पहा आणि तुमच्या भाषेत AI ज्योतिष सल्ला मिळवा.'],
+ne:['निःशुल्क कुण्डली','कुण्डली मिलान','राशिफल','पञ्चाङ्ग','AI ज्योतिषी','सिक्नुहोस्','मेरो निःशुल्क कुण्डली बनाउनुहोस् →','JyotirAI सँग <span>आफ्नो भाग्य जान्नुहोस्</span>','आफ्नो निःशुल्क वैदिक कुण्डली बनाउनुहोस्, राशिफल हेर्नुहोस् र आफ्नो भाषामा AI ज्योतिष सल्लाह पाउनुहोस्।'],
+or:['ମାଗଣା କୁଣ୍ଡଳୀ','କୁଣ୍ଡଳୀ ମେଳ','ରାଶିଫଳ','ପଞ୍ଚାଙ୍ଗ','AI ଜ୍ୟୋତିଷୀ','ଶିଖନ୍ତୁ','ମୋର ମାଗଣା କୁଣ୍ଡଳୀ କରନ୍ତୁ →','JyotirAI ସହିତ <span>ଆପଣଙ୍କ ଭାଗ୍ୟ ଜାଣନ୍ତୁ</span>','ଆପଣଙ୍କ ମାଗଣା ବୈଦିକ କୁଣ୍ଡଳୀ କରନ୍ତୁ, ରାଶିଫଳ ଦେଖନ୍ତୁ ଏବଂ ଆପଣଙ୍କ ଭାଷାରେ AI ଜ୍ୟୋତିଷ ପରାମର୍ଶ ପାଆନ୍ତୁ।'],
+pa:['ਮੁਫ਼ਤ ਕੁੰਡਲੀ','ਕੁੰਡਲੀ ਮਿਲਾਨ','ਰਾਸ਼ੀਫਲ','ਪੰਚਾਂਗ','AI ਜੋਤਸ਼ੀ','ਸਿੱਖੋ','ਮੇਰੀ ਮੁਫ਼ਤ ਕੁੰਡਲੀ ਬਣਾਓ →','JyotirAI ਨਾਲ <span>ਆਪਣੀ ਕਿਸਮਤ ਜਾਣੋ</span>','ਆਪਣੀ ਮੁਫ਼ਤ ਵੈਦਿਕ ਕੁੰਡਲੀ ਬਣਾਓ, ਰਾਸ਼ੀਫਲ ਦੇਖੋ ਅਤੇ ਆਪਣੀ ਭਾਸ਼ਾ ਵਿੱਚ AI ਜੋਤਸ਼ ਸਲਾਹ ਪਾਓ।'],
+sa:['निःशुल्का कुण्डली','कुण्डलीमेलनम्','राशिफलम्','पञ्चाङ्गम्','AI ज्योतिषी','शिक्षताम्','मम निःशुल्कां कुण्डलीं रचतु →','JyotirAI सह <span>स्वभाग्यं जानातु</span>','स्वां निःशुल्कां वैदिककुण्डलीं रचतु, राशिफलं पश्यतु, स्वभाषायां AI ज्योतिषपरामर्शं प्राप्नोतु।'],
+sat:['ᱯᱷᱨᱤ ᱠᱩᱱᱰᱞᱤ','ᱠᱩᱱᱰᱞᱤ ᱢᱤᱞᱟᱱ','ᱨᱟᱥᱤᱯᱷᱚᱞ','ᱯᱚᱸᱪᱟᱝ','AI ᱡᱮᱭᱚᱛᱤᱥᱤ','ᱪᱮᱫᱚᱜ ᱢᱮ','ᱤᱧᱟᱜ ᱯᱷᱨᱤ ᱠᱩᱱᱰᱞᱤ ᱵᱮᱱᱟᱣ ᱢᱮ →','JyotirAI ᱥᱟᱶ <span>ᱟᱢᱟᱜ ᱵᱷᱟᱜᱮ ᱵᱟᱲᱟᱭ ᱢᱮ</span>','ᱟᱢᱟᱜ ᱯᱷᱨᱤ ᱵᱮᱭᱫᱤᱠ ᱠᱩᱱᱰᱞᱤ ᱵᱮᱱᱟᱣ ᱢᱮ, ᱨᱟᱥᱤᱯᱷᱚᱞ ᱧᱮᱞ ᱢᱮ ᱟᱨ ᱟᱢᱟᱜ ᱯᱟᱹᱨᱥᱤᱨᱮ AI ᱡᱮᱭᱚᱛᱤᱥ ᱥᱟᱞᱟᱦ ᱧᱟᱢ ᱢᱮ᱾'],
+sd:['مفت ڪنڊلي','ڪنڊلي ملان','راشي ڦل','پنچانگ','AI جوتشي','سکو','منهنجي مفت ڪنڊلي ٺاهيو →','JyotirAI سان <span>پنهنجي قسمت ڄاڻو</span>','پنهنجي مفت ويدڪ ڪنڊلي ٺاهيو، راشي ڦل ڏسو ۽ پنهنجي ٻوليءَ ۾ AI جوتش صلاح حاصل ڪريو۔'],
+ta:['இலவச ஜாதகம்','ஜாதக பொருத்தம்','ராசி பலன்','பஞ்சாங்கம்','AI ஜோதிடர்','கற்றுக்கொள்ளுங்கள்','என் இலவச ஜாதகத்தை உருவாக்குங்கள் →','JyotirAI உடன் <span>உங்கள் அதிர்ஷ்டத்தை அறியுங்கள்</span>','உங்கள் இலவச வேத ஜாதகத்தை உருவாக்குங்கள், ராசி பலனைப் பாருங்கள், உங்கள் மொழியில் AI ஜோதிட ஆலோசனை பெறுங்கள்.'],
+te:['ఉచిత జాతకం','జాతక పొంతన','రాశి ఫలితం','పంచాంగం','AI జ్యోతిష్యుడు','నేర్చుకోండి','నా ఉచిత జాతకం తయారుచేయండి →','JyotirAI తో <span>మీ అదృష్టం తెలుసుకోండి</span>','మీ ఉచిత వైదిక జాతకం తయారుచేయండి, రాశి ఫలితం చూడండి, మీ భాషలో AI జ్యోతిష్య సలహా పొందండి.'],
+ur:['مفت کنڈلی','کنڈلی ملان','راشی پھل','پنچانگ','AI جوتشی','سیکھیں','میری مفت کنڈلی بنائیں →','JyotirAI کے ساتھ <span>اپنی قسمت جانیں</span>','اپنی مفت ویدک کنڈلی بنائیں، راشی پھل دیکھیں اور اپنی زبان میں AI جوتش مشورہ پائیں۔']};
+const UIKEYS=['kundli','matching','horo','panchang','chat','articles','make'];
+function applyUI(v){const t=UI[v];if(!t)return;UIKEYS.forEach((k,i)=>document.querySelectorAll('[data-i="'+k+'"]').forEach(e=>e.textContent=t[i]));$('heroH').innerHTML=t[7];$('heroP').textContent=t[8];
+document.documentElement.lang=v;document.documentElement.dir=(v==='ur'||v==='sd'||v==='ks')?'rtl':'ltr';}
+function savedLang(){try{const m=document.cookie.match(/googtrans=\/en\/([^;]+)/);if(m)return decodeURIComponent(m[1])}catch(e){}
+try{return localStorage.getItem('jyotirLang')||'en'}catch(e){return 'en'}}
+function setGoogCookie(v){const exp=';expires='+new Date(Date.now()+31536e6).toUTCString();
+document.cookie='googtrans=/en/'+v+exp+';path=/';
+try{document.cookie='googtrans=/en/'+v+exp+';path=/;domain='+location.hostname}catch(e){}}
+function clearGoogCookie(){const past=';expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+document.cookie='googtrans='+past;
+try{document.cookie='googtrans='+past+';domain='+location.hostname}catch(e){}}
+// On load: restore selector + native UI. Google widget reads the cookie and
+// translates the whole page (including results generated later).
+const curLang=savedLang();
+if(UI[curLang]){$('lang').value=curLang;applyUI(curLang)}
+$('lang').onchange=()=>{const v=$('lang').value;
+try{localStorage.setItem('jyotirLang',v)}catch(e){}
+applyUI(v);
+const note=document.createElement('div');note.className='notranslate';
+note.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;background:#101329;color:#FAF8F2;border:2px solid #D6AD55;border-radius:14px;padding:12px 20px;font-weight:700;box-shadow:0 8px 30px rgba(0,0,0,.4)';
+note.textContent=v==='en'?'Switching to English…':'🌐 Translating the full page… please wait';
+document.body.appendChild(note);
+if(v==='en'){clearGoogCookie()}else{setGoogCookie(v)}
+setTimeout(()=>location.reload(),350)};
 </script>
-<script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,hi,as,bn,gu,kn,ml,mr,ne,or,pa,sa,ta,te,ur,sd,ks,kok,mai,doi,brx,mni,sat',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element')}</script>
+<script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,hi,as,bn,brx,doi,gu,kn,ks,gom,mai,ml,mni-Mtei,mr,ne,or,pa,sa,sat,sd,ta,te,ur',autoDisplay:false,layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element')}</script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body></html>
