@@ -416,7 +416,7 @@ return `<div class="dashabar" role="img" aria-label="Dasha timeline drawing">${d
 function scoreGauge(total){const pct=Math.max(0,Math.min(100,total/36*100));const ang=Math.PI*(1-pct/100);
 const x=170+130*Math.cos(ang),y=150-130*Math.sin(ang);const col=total>=28?'#27ae60':total>=21?'#d6ad55':total>=18?'#e67e22':'#c0392b';
 return `<div class="gauge"><svg viewBox="0 0 340 175" role="img" aria-label="Matching score ${total} out of 36"><path d="M40 150 A130 130 0 0 1 300 150" fill="none" stroke="#efeaff" stroke-width="26" stroke-linecap="round"/><path d="M40 150 A130 130 0 ${pct>50?1:0} 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="${col}" stroke-width="26" stroke-linecap="round"/><text x="170" y="132" text-anchor="middle" font-size="40" font-weight="bold" fill="#38245F">${total}/36</text><text x="42" y="172" font-size="13" fill="#6b6880">0</text><text x="150" y="172" font-size="13" fill="#6b6880">18 OK</text><text x="272" y="172" font-size="13" fill="#6b6880">36 best</text></svg></div>`}
-function renderDrawings(){
+renderDrawings();function renderDrawings(){
  const cx=190,cy=190,R=168,r2=104;let zw=`<svg viewBox="0 0 380 380" role="img" aria-label="Zodiac wheel drawing" style="max-width:380px;width:100%">`;
  for(let i=0;i<12;i++){const a1=(i*30-90)*D2R,a2=((i+1)*30-90)*D2R,am=((i+.5)*30-90)*D2R;
   zw+=`<path d="M${cx+R*Math.cos(a1)} ${cy+R*Math.sin(a1)} A${R} ${R} 0 0 1 ${cx+R*Math.cos(a2)} ${cy+R*Math.sin(a2)} L${cx+r2*Math.cos(a2)} ${cy+r2*Math.sin(a2)} A${r2} ${r2} 0 0 0 ${cx+r2*Math.cos(a1)} ${cy+r2*Math.sin(a1)} Z" fill="${i%2?'#efeaff':'#fff3d6'}" stroke="#38245F"/>`;
