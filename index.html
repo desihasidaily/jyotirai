@@ -5,7 +5,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23101329'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='%23D6AD55' stroke-width='4' stroke-dasharray='5 6'/%3E%3Cpath d='M50 24 L56 44 L76 50 L56 56 L50 76 L44 56 L24 50 L44 44Z' fill='%23D6AD55'/%3E%3C/svg%3E">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6674108051456605" crossorigin="anonymous"></script>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
+.mapbox{height:320px;border-radius:14px;border:2px solid var(--gold);margin:10px 0;z-index:1}.mapwrap{grid-column:1/-1}
+
 :root{--navy:#101329;--purple:#38245F;--gold:#D6AD55;--ivory:#FAF8F2;--char:#242333;--violet:#8067C7;--card:#fff;--mut:#6b6880;--line:#e8e1d2}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--ivory);color:var(--char)}a{color:inherit;text-decoration:none}
 header{position:sticky;top:0;z-index:50;background:rgba(16,19,41,.96);color:#fff;backdrop-filter:blur(8px)}
@@ -67,17 +70,15 @@ body.printing .print-target>*:not(.print-area){display:none!important}}
 <label>Gender<select id="kgender"><option>Male</option><option>Female</option><option>Other</option></select></label>
 <label>Date of birth<input id="kdob" type="date" required></label>
 <label>Time of birth<input id="ktob" type="time" required></label>
-<label>Birth place<select id="kcity"></select></label>
-<label>Latitude<input id="klat" type="number" step="0.0001"></label>
-<label>Longitude<input id="klon" type="number" step="0.0001"></label>
+<label>Country<select id="kcountry"></select></label><label>Birth city<select id="kcity"></select></label><label id="kcustomwrap" style="display:none">City name<input id="kcustomcity" placeholder="Type city name"></label><label>Time zone<select id="ktz"></select></label><label>Latitude<input id="klat" type="number" step="0.0001"></label><label>Longitude<input id="klon" type="number" step="0.0001"></label><div class="mapwrap"><button type="button" class="btn btn2" onclick="toggleMap('k')">📍 Pick birth place on map</button><span class="note"> Tap the map — latitude, longitude, city & country fill automatically.</span><div id="kmapwrap" style="display:none"><div id="kmap" class="mapbox"></div><p class="note" id="kmapnote">Tap anywhere on the map to set the exact place.</p></div></div>
 <div style="align-self:end"><button class="btn" style="width:100%">✦ Generate Free Kundli</button></div>
-</form><div class="pdfnote">⬇ PDF report: first press “Generate Free Kundli”. Your report will open below with a big gold <b>Download Free PDF Report</b> button at the top and bottom — no payment, no login.</div><p class="note">City not listed? Choose “Custom” and type latitude/longitude (search “latitude longitude + your city”). Time zone: IST (UTC+5:30) is used.</p></div>
+</form><div class="pdfnote">⬇ PDF report: first press “Generate Free Kundli”. Your report will open below with a big gold <b>Download Free PDF Report</b> button at the top and bottom — no payment, no login.</div><p class="note">Select country first, then city — time zone, latitude and longitude fill automatically. City not listed? Choose “Custom city”, type its name and latitude/longitude, or tap 📍 Pick on map. Born in another country? Select that country and its time zone (check daylight saving for the birth date).</p></div>
 <div id="kresult"></div></section>
 
 <section id="matching"><h2>Kundli Matching — Free</h2><p class="sub">Ashtakoota Guna Milan out of 36, calculated from both Moon signs and Nakshatras.</p>
 <div class="card noprint-form"><div class="grid">
-<div><h3>👨 Partner 1 — Boy / Male</h3><label>Name<input id="m1name" placeholder="Boy's name"></label><br><label>Gender<select id="m1gender"><option selected>Male</option><option>Female</option><option>Other</option></select></label><br><label>Date of birth<input id="m1dob" type="date"></label><br><label>Time of birth<input id="m1tob" type="time" value="10:00"></label><br><label>Birth place<select id="m1city"></select></label></div>
-<div><h3>👩 Partner 2 — Girl / Female</h3><label>Name<input id="m2name" placeholder="Girl's name"></label><br><label>Gender<select id="m2gender"><option>Male</option><option selected>Female</option><option>Other</option></select></label><br><label>Date of birth<input id="m2dob" type="date"></label><br><label>Time of birth<input id="m2tob" type="time" value="10:00"></label><br><label>Birth place<select id="m2city"></select></label></div>
+<div><h3>👨 Partner 1 — Boy / Male</h3><label>Name<input id="m1name" placeholder="Boy's name"></label><br><label>Gender<select id="m1gender"><option selected>Male</option><option>Female</option><option>Other</option></select></label><br><label>Date of birth<input id="m1dob" type="date"></label><br><label>Time of birth<input id="m1tob" type="time" value="10:00"></label><br><label>Country<select id="m1country"></select></label><br><label>Birth city<select id="m1city"></select></label><br><label id="m1customwrap" style="display:none">City name<input id="m1customcity" placeholder="Type city name"></label><br><label>Time zone<select id="m1tz"></select></label><br><label>Latitude<input id="m1lat" type="number" step="0.0001"></label><br><label>Longitude<input id="m1lon" type="number" step="0.0001"></label><br><div class="mapwrap"><button type="button" class="btn btn2" onclick="toggleMap('m1')">📍 Pick birth place on map</button><span class="note"> Tap the map — latitude, longitude, city & country fill automatically.</span><div id="m1mapwrap" style="display:none"><div id="m1map" class="mapbox"></div><p class="note" id="m1mapnote">Tap anywhere on the map to set the exact place.</p></div></div></div>
+<div><h3>👩 Partner 2 — Girl / Female</h3><label>Name<input id="m2name" placeholder="Girl's name"></label><br><label>Gender<select id="m2gender"><option>Male</option><option selected>Female</option><option>Other</option></select></label><br><label>Date of birth<input id="m2dob" type="date"></label><br><label>Time of birth<input id="m2tob" type="time" value="10:00"></label><br><label>Country<select id="m2country"></select></label><br><label>Birth city<select id="m2city"></select></label><br><label id="m2customwrap" style="display:none">City name<input id="m2customcity" placeholder="Type city name"></label><br><label>Time zone<select id="m2tz"></select></label><br><label>Latitude<input id="m2lat" type="number" step="0.0001"></label><br><label>Longitude<input id="m2lon" type="number" step="0.0001"></label><br><div class="mapwrap"><button type="button" class="btn btn2" onclick="toggleMap('m2')">📍 Pick birth place on map</button><span class="note"> Tap the map — latitude, longitude, city & country fill automatically.</span><div id="m2mapwrap" style="display:none"><div id="m2map" class="mapbox"></div><p class="note" id="m2mapnote">Tap anywhere on the map to set the exact place.</p></div></div></div>
 </div><p><button class="btn" id="matchBtn">♥ Match Kundlis Free</button></p>
 <div class="pdfnote">⬇ PDF report: after matching, a big gold <b>Download Matching PDF</b> button will appear with the result below — free, no login.</div>
 <div id="mresult"></div></div></section>
@@ -89,8 +90,8 @@ body.printing .print-target>*:not(.print-area){display:none!important}}
 <div class="signs" id="signs"></div><div id="hresult" style="margin-top:16px"></div></section>
 
 <section id="panchang"><h2>Panchang & Muhurat</h2>
-<div class="grid"><div class="card"><h3>Today's Panchang</h3><label>Date<input type="date" id="pdate"></label><br><label>Place<select id="pcity"></select></label><div id="presult"></div><p class="actionbar"><button class="btn" id="panchPdf">⬇ Download Panchang PDF</button></p></div>
-<div class="card"><h3>Muhurat Finder</h3><label>Activity<select id="mact"><option>Marriage</option><option>Griha Pravesh (new home)</option><option>Business / Shop opening</option><option>Vehicle purchase</option><option>Naamkaran</option><option>Travel</option></select></label><br><label>Month<input type="month" id="mmonth"></label><p><button class="btn btn2" id="muhBtn">Find Auspicious Days</button></p><div id="muhresult"></div></div></div></section>
+<div class="grid"><div class="card"><h3>Today's Panchang</h3><label>Date<input type="date" id="pdate"></label><br><label>Country<select id="pcountry"></select></label><br><label>City<select id="pcity"></select></label><br><label id="pcustomwrap" style="display:none">City name<input id="pcustomcity" placeholder="Type city name"></label><br><label>Time zone<select id="ptz"></select></label><br><label>Latitude<input id="plat" type="number" step="0.0001"></label><br><label>Longitude<input id="plon" type="number" step="0.0001"></label><br><div class="mapwrap"><button type="button" class="btn btn2" onclick="toggleMap('p')">📍 Pick place on map</button><span class="note"> Tap the map — latitude, longitude, city & country fill automatically.</span><div id="pmapwrap" style="display:none"><div id="pmap" class="mapbox"></div><p class="note" id="pmapnote">Tap anywhere on the map to set the exact place.</p></div></div><div id="presult"></div><p class="actionbar"><button class="btn" id="panchPdf">⬇ Download Panchang PDF</button></p></div>
+<div class="card"><h3>Muhurat Finder</h3><label>Activity<select id="mact"><option>Marriage</option><option>Griha Pravesh (new home)</option><option>Business / Shop opening</option><option>Vehicle purchase</option><option>Naamkaran</option><option>Travel</option></select></label><br><label>Month<input type="month" id="mmonth"></label><br><label>Country<select id="mucountry"></select></label><br><label>City<select id="mucity"></select></label><br><label id="mucustomwrap" style="display:none">City name<input id="mucustomcity" placeholder="Type city name"></label><br><label>Time zone<select id="mutz"></select></label><br><label>Latitude<input id="mulat" type="number" step="0.0001"></label><br><label>Longitude<input id="mulon" type="number" step="0.0001"></label><br><div class="mapwrap"><button type="button" class="btn btn2" onclick="toggleMap('mu')">📍 Pick place on map</button><span class="note"> Tap the map — latitude, longitude, city & country fill automatically.</span><div id="mumapwrap" style="display:none"><div id="mumap" class="mapbox"></div><p class="note" id="mumapnote">Tap anywhere on the map to set the exact place.</p></div></div><p><button class="btn btn2" id="muhBtn">Find Auspicious Days</button></p><div id="muhresult"></div></div></div></section>
 
 <section id="chat"><h2>AI Astrologer — Free Chat</h2><p class="sub">Ask about career, love, money, health, lucky number/colour, dasha or dosha. If you made your Kundli above, answers use your chart.</p>
 <div class="card"><div class="chatlog" id="chatlog"><div class="msg bot">🙏 Namaste! I am JyotirAI. Ask me anything — for example “How is my career?” Make your free Kundli above first for personal answers.</div></div>
@@ -123,9 +124,10 @@ body.printing .print-target>*:not(.print-area){display:none!important}}
 <div><div class="logo">Jyotir<b>AI</b></div><p>Ancient Wisdom. Powered by AI.<br>प्राचीन ज्योतिष, आधुनिक तकनीक।</p></div>
 <div><b>Free Features</b><a href="#kundli">Free Kundli</a><a href="#matching">Kundli Matching</a><a href="#horoscope">Horoscope</a><a href="#panchang">Panchang & Muhurat</a><a href="#chat">AI Astrologer</a></div>
 <div><b>Company</b><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms</a></div>
-<div><b>Language</b><p class="note" style="color:#cfc9ee">23 languages: English + all 22 Eighth-Schedule languages. Pick your language at the top — the full page translates. (Complete fill-up v3: Male/Female, birth place, PDF everywhere)</p><div id="google_translate_element"></div></div>
+<div><b>Language</b><p class="note" style="color:#cfc9ee">23 languages: English + all 22 Eighth-Schedule languages. Pick your language at the top — the full page translates. (Country + city + time zone + map picker v5: every label & option translates with language)</p><div id="google_translate_element"></div></div>
 </div><details style="max-width:1180px;margin:18px auto"><summary style="cursor:pointer;font-weight:800">Admin — Ad Settings (this device)</summary><p>Show advertisement boxes <button class="btn btn3" id="adToggle">On / Off</button></p><p class="note" style="color:#cfc9ee">Admin setting saved only in this browser. JyotirAI is free for users; revenue is advertisements only. No subscription, premium, paid report, payment gateway or donation.</p></details>
 <p style="text-align:center;color:#9d97c4">© 2026 JyotirAI • Free for everyone • Ads only</p></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const $=id=>document.getElementById(id), D2R=Math.PI/180, norm=x=>((x%360)+360)%360;
 const SIGNS=["Mesha (Aries)","Vrishabha (Taurus)","Mithuna (Gemini)","Karka (Cancer)","Simha (Leo)","Kanya (Virgo)","Tula (Libra)","Vrishchika (Scorpio)","Dhanu (Sagittarius)","Makara (Capricorn)","Kumbha (Aquarius)","Meena (Pisces)"];
@@ -134,7 +136,105 @@ const LORD=["Mars","Venus","Mercury","Moon","Sun","Mercury","Venus","Mars","Jupi
 const NAK=["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha","Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha","Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"];
 const NAKLORD=["Ketu","Venus","Sun","Moon","Mars","Rahu","Jupiter","Saturn","Mercury"];
 const DASHA=[["Ketu",7],["Venus",20],["Sun",6],["Moon",10],["Mars",7],["Rahu",18],["Jupiter",16],["Saturn",19],["Mercury",17]];
-const CITIES=[["Guwahati, Assam",26.1445,91.7362],["Delhi",28.6139,77.209],["Mumbai",19.076,72.8777],["Kolkata",22.5726,88.3639],["Chennai",13.0827,80.2707],["Bengaluru",12.9716,77.5946],["Hyderabad",17.385,78.4867],["Pune",18.5204,73.8567],["Ahmedabad",23.0225,72.5714],["Jaipur",26.9124,75.7873],["Lucknow",26.8467,80.9462],["Patna",25.5941,85.1376],["Bhopal",23.2599,77.4126],["Kochi",9.9312,76.2673],["Varanasi",25.3176,82.9739],["Indore",22.7196,75.8577],["Surat",21.1702,72.8311],["Nagpur",21.1458,79.0882],["Chandigarh",30.7333,76.7794],["Bhubaneswar",20.2961,85.8245],["Custom (type lat/lon)",28.6139,77.209]];
+const PLACES={
+"India":{tz:330,label:"IST (UTC+5:30)",cities:[["Guwahati, Assam",26.1445,91.7362],["Delhi",28.6139,77.209],["Mumbai",19.076,72.8777],["Kolkata",22.5726,88.3639],["Chennai",13.0827,80.2707],["Bengaluru",12.9716,77.5946],["Hyderabad",17.385,78.4867],["Pune",18.5204,73.8567],["Ahmedabad",23.0225,72.5714],["Jaipur",26.9124,75.7873],["Lucknow",26.8467,80.9462],["Patna",25.5941,85.1376],["Bhopal",23.2599,77.4126],["Kochi",9.9312,76.2673],["Varanasi",25.3176,82.9739],["Indore",22.7196,75.8577],["Surat",21.1702,72.8311],["Nagpur",21.1458,79.0882],["Chandigarh",30.7333,76.7794],["Bhubaneswar",20.2961,85.8245],["Siliguri",26.7271,88.3953],["Dibrugarh",27.4728,94.912],["Shillong",25.5788,91.8933],["Imphal",24.817,93.9368],["Agartala",23.8315,91.2868],["Aizawl",23.7271,92.7176],["Kohima",25.6751,94.1086],["Itanagar",27.0844,93.6053],["Gangtok",27.3314,88.6138]]},
+"Nepal":{tz:345,label:"NPT (UTC+5:45)",cities:[["Kathmandu",27.7172,85.324],["Pokhara",28.2096,83.9856],["Biratnagar",26.4525,87.2718]]},
+"Bangladesh":{tz:360,label:"BST (UTC+6)",cities:[["Dhaka",23.8103,90.4125],["Chattogram",22.3569,91.7832],["Khulna",22.8456,89.5403],["Sylhet",24.9045,91.8611]]},
+"Pakistan":{tz:300,label:"PKT (UTC+5)",cities:[["Karachi",24.8608,67.0011],["Lahore",31.5204,74.3587],["Islamabad",33.7294,73.0931]]},
+"Sri Lanka":{tz:330,label:"SLST (UTC+5:30)",cities:[["Colombo",6.9271,79.8612],["Kandy",7.2906,80.6337],["Jaffna",9.6615,80.0255]]},
+"Bhutan":{tz:360,label:"BTT (UTC+6)",cities:[["Thimphu",27.4728,89.6393],["Paro",27.4287,89.4164]]},
+"Myanmar":{tz:390,label:"MMT (UTC+6:30)",cities:[["Yangon",16.8409,96.1735],["Mandalay",21.9588,96.0891]]},
+"Thailand":{tz:420,label:"ICT (UTC+7)",cities:[["Bangkok",13.7563,100.5018],["Chiang Mai",18.7883,98.9853]]},
+"Singapore":{tz:480,label:"SGT (UTC+8)",cities:[["Singapore",1.3521,103.8198]]},
+"Malaysia":{tz:480,label:"MYT (UTC+8)",cities:[["Kuala Lumpur",3.139,101.6869],["Penang",5.4164,100.3327],["Johor Bahru",1.4927,103.7414]]},
+"Indonesia":{tz:420,label:"WIB (UTC+7)",cities:[["Jakarta",-6.2088,106.8456],["Surabaya",-7.2575,112.7521],["Denpasar, Bali",-8.6705,115.2126,480,"WITA (UTC+8)"]]},
+"United Arab Emirates":{tz:240,label:"GST (UTC+4)",cities:[["Dubai",25.2048,55.2708],["Abu Dhabi",24.4539,54.3773],["Sharjah",25.3463,55.4209]]},
+"Saudi Arabia":{tz:180,label:"AST (UTC+3)",cities:[["Riyadh",24.7136,46.6753],["Jeddah",21.4858,39.1925],["Dammam",26.4207,50.0888]]},
+"Qatar":{tz:180,label:"AST (UTC+3)",cities:[["Doha",25.2854,51.531]]},
+"Kuwait":{tz:180,label:"AST (UTC+3)",cities:[["Kuwait City",29.3759,47.9774]]},
+"Oman":{tz:240,label:"GST (UTC+4)",cities:[["Muscat",23.588,58.3829]]},
+"United Kingdom":{tz:0,label:"GMT (UTC+0) / BST (UTC+1 summer)",cities:[["London",51.5074,-0.1278],["Birmingham",52.4862,-1.8904],["Manchester",53.4808,-2.2426],["Leicester",52.6348,-1.1291],["Edinburgh",55.9533,-3.1883]]},
+"Ireland":{tz:0,label:"GMT (UTC+0) / IST (UTC+1 summer)",cities:[["Dublin",53.3498,-6.2603]]},
+"Germany":{tz:60,label:"CET (UTC+1) / CEST (UTC+2 summer)",cities:[["Berlin",52.52,13.405],["Munich",48.1351,11.582],["Frankfurt",50.1109,8.6821]]},
+"France":{tz:60,label:"CET (UTC+1) / CEST (UTC+2 summer)",cities:[["Paris",48.8566,2.3522]]},
+"Netherlands":{tz:60,label:"CET (UTC+1) / CEST (UTC+2 summer)",cities:[["Amsterdam",52.3676,4.9041]]},
+"Spain":{tz:60,label:"CET (UTC+1) / CEST (UTC+2 summer)",cities:[["Madrid",40.4168,-3.7038],["Barcelona",41.3874,2.1686]]},
+"Italy":{tz:60,label:"CET (UTC+1) / CEST (UTC+2 summer)",cities:[["Rome",41.9028,12.4964],["Milan",45.4642,9.19]]},
+"Switzerland":{tz:60,label:"CET (UTC+1) / CEST (UTC+2 summer)",cities:[["Zurich",47.3769,8.5417]]},
+"Sweden":{tz:60,label:"CET (UTC+1) / CEST (UTC+2 summer)",cities:[["Stockholm",59.3293,18.0686]]},
+"Norway":{tz:60,label:"CET (UTC+1) / CEST (UTC+2 summer)",cities:[["Oslo",59.9139,10.7522]]},
+"Canada":{tz:-300,label:"EST (UTC-5) / EDT (UTC-4 summer)",cities:[["Toronto",43.6532,-79.3832],["Vancouver",49.2827,-123.1207,-480,"PST (UTC-8) / PDT (UTC-7 summer)"],["Calgary",51.0447,-114.0719,-420,"MST (UTC-7) / MDT (UTC-6 summer)"],["Montreal",45.5019,-73.5674],["Winnipeg",49.8951,-97.1384,-360,"CST (UTC-6) / CDT (UTC-5 summer)"]]},
+"United States":{tz:-300,label:"EST (UTC-5) / EDT (UTC-4 summer)",cities:[["New York",40.7128,-74.006],["New Jersey (Edison)",40.5187,-74.4121],["Chicago",41.8781,-87.6298,-360,"CST (UTC-6) / CDT (UTC-5 summer)"],["Houston",29.7604,-95.3698,-360,"CST (UTC-6) / CDT (UTC-5 summer)"],["Dallas",32.7767,-96.797,-360,"CST (UTC-6) / CDT (UTC-5 summer)"],["Los Angeles",34.0522,-118.2437,-480,"PST (UTC-8) / PDT (UTC-7 summer)"],["San Francisco / Bay Area",37.7749,-122.4194,-480,"PST (UTC-8) / PDT (UTC-7 summer)"],["Seattle",47.6062,-122.3321,-480,"PST (UTC-8) / PDT (UTC-7 summer)"],["Atlanta",33.749,-84.388],["Denver",39.7392,-104.9903,-420,"MST (UTC-7) / MDT (UTC-6 summer)"]]},
+"Australia":{tz:600,label:"AEST (UTC+10) / AEDT (UTC+11 summer)",cities:[["Sydney",-33.8688,151.2093],["Melbourne",-37.8136,144.9631],["Brisbane",-27.4698,153.0251,600,"AEST (UTC+10)"],["Perth",-31.9505,115.8605,480,"AWST (UTC+8)"],["Adelaide",-34.9285,138.6007,570,"ACST (UTC+9:30) / ACDT (UTC+10:30 summer)"]]},
+"New Zealand":{tz:720,label:"NZST (UTC+12) / NZDT (UTC+13 summer)",cities:[["Auckland",-36.8485,174.7633],["Wellington",-41.2865,174.7762]]},
+"South Africa":{tz:120,label:"SAST (UTC+2)",cities:[["Johannesburg",-26.2041,28.0473],["Durban",-29.8587,31.0218],["Cape Town",-33.9249,18.4241]]},
+"Kenya":{tz:180,label:"EAT (UTC+3)",cities:[["Nairobi",-1.2921,36.8219]]},
+"Mauritius":{tz:240,label:"MUT (UTC+4)",cities:[["Port Louis",-20.1609,57.5012]]},
+"Fiji":{tz:720,label:"FJT (UTC+12)",cities:[["Suva",-18.1248,178.4501]]},
+"Trinidad and Tobago":{tz:-240,label:"AST (UTC-4)",cities:[["Port of Spain",10.6549,-61.5019]]},
+"Guyana":{tz:-240,label:"GYT (UTC-4)",cities:[["Georgetown",6.8013,-58.1551]]},
+"Japan":{tz:540,label:"JST (UTC+9)",cities:[["Tokyo",35.6762,139.6503]]},
+"South Korea":{tz:540,label:"KST (UTC+9)",cities:[["Seoul",37.5665,126.978]]},
+"China":{tz:480,label:"CST (UTC+8)",cities:[["Beijing",39.9042,116.4074],["Shanghai",31.2304,121.4737]]},
+"Hong Kong":{tz:480,label:"HKT (UTC+8)",cities:[["Hong Kong",22.3193,114.1694]]},
+"Israel":{tz:120,label:"IST (UTC+2) / IDT (UTC+3 summer)",cities:[["Tel Aviv",32.0853,34.7818]]},
+"Other / Custom country":{tz:330,label:"Select your time zone",cities:[]}
+};
+function tzLabel(off){const sign=off<0?'-':'+',a=Math.abs(off);return 'UTC'+sign+Math.floor(a/60)+(a%60?':'+String(a%60).padStart(2,'0'):'')}
+function tzOptions(sel){let h='';for(let o=-720;o<=840;o+=15){h+='<option value="'+o+'"'+(o===sel?' selected':'')+'>'+tzLabel(o)+'</option>'}return h}
+function localToUTC(dob,tob,off){const[a,b,c]=dob.split('-').map(Number),[hh,mm]=(tob||'12:00').split(':').map(Number);return new Date(Date.UTC(a,b-1,c,hh||0,mm||0)-off*60000)}
+function fillCities(pre){const co=$(pre+'country').value,cities=(PLACES[co]||{}).cities||[];
+ $(pre+'city').innerHTML=cities.map((c,i)=>'<option value="'+i+'">'+c[0]+'</option>').join('')+'<option value="custom">Custom city (type name + lat/lon, or pick on map)</option>';
+ $(pre+'city').value=cities.length?'0':'custom';applyCity(pre);
+ try{applyLabels(curLang)}catch(e){}}
+function applyCity(pre){const co=$(pre+'country').value,cities=(PLACES[co]||{}).cities||[],v=$(pre+'city').value;
+ const custom=v==='custom'||!cities.length||!cities[+v];
+ $(pre+'customwrap').style.display=custom?'':'none';
+ if(!custom){const c=cities[+v];$(pre+'lat').value=c[1];$(pre+'lon').value=c[2];
+  const off=c[3]!==undefined?c[3]:PLACES[co].tz;$(pre+'tz').innerHTML=tzOptions(off);$(pre+'tz').value=String(off);
+  $(pre+'tz').dataset.label=c[4]||PLACES[co].label}
+ else{const off=parseInt($(pre+'tz').value||'330');$(pre+'tz').innerHTML=tzOptions(isNaN(off)?330:off);$(pre+'tz').value=String(isNaN(off)?330:off);$(pre+'tz').dataset.label=''}
+ if(window._maps&&window._maps[pre]){const la=parseFloat($(pre+'lat').value),lo=parseFloat($(pre+'lon').value);
+  if(!isNaN(la)&&!isNaN(lo)){window._maps[pre].setView([la,lo],Math.max(window._maps[pre].getZoom(),6));
+   if(window._markers[pre])window._markers[pre].setLatLng([la,lo])}}}
+function initPlace(pre){$(pre+'country').innerHTML=Object.keys(PLACES).map(c=>'<option'+(c==='India'?' selected':'')+'>'+c+'</option>').join('');
+ $(pre+'country').value='India';$(pre+'tz').innerHTML=tzOptions(330);
+ $(pre+'country').onchange=()=>{fillCities(pre);if(pre==='p')showPanchang()};
+ $(pre+'city').onchange=()=>{applyCity(pre);if(pre==='p')showPanchang()};
+ if(pre==='p'){$(pre+'tz').onchange=()=>showPanchang()}
+ fillCities(pre)}
+function getPlace(pre){const co=$(pre+'country').value,cities=(PLACES[co]||{}).cities||[],v=$(pre+'city').value;
+ const custom=v==='custom'||!cities.length||!cities[+v];
+ const city=custom?($(pre+'customcity').value.trim()||'Custom city'):cities[+v][0];
+ const off=parseInt($(pre+'tz').value);const lbl=$(pre+'tz').dataset.label;
+ return{country:co,city,place:city+', '+co,lat:parseFloat($(pre+'lat').value),lon:parseFloat($(pre+'lon').value),
+  tzOffset:off,tzLabel:(lbl?lbl+' — ':'')+tzLabel(off)}}
+// Map picker (free OpenStreetMap + Leaflet)
+window._maps={};window._markers={};
+window.toggleMap=function(pre){const w=$(pre+'mapwrap');const open=w.style.display==='none';w.style.display=open?'':'none';
+ if(!open)return;
+ if(typeof L==='undefined'){$(pre+'mapnote').textContent='Map could not load (internet needed). Please type latitude/longitude manually.';return}
+ const la=parseFloat($(pre+'lat').value)||26.1445,lo=parseFloat($(pre+'lon').value)||91.7362;
+ if(!window._maps[pre]){const map=L.map(pre+'map').setView([la,lo],6);window._maps[pre]=map;
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors'}).addTo(map);
+  window._markers[pre]=L.marker([la,lo]).addTo(map);
+  map.on('click',async e=>{const{lat,lng}=e.latlng;window._markers[pre].setLatLng([lat,lng]);
+   $(pre+'lat').value=lat.toFixed(4);$(pre+'lon').value=lng.toFixed(4);
+   $(pre+'mapnote').textContent='📍 '+lat.toFixed(4)+', '+lng.toFixed(4)+' — finding city & country…';
+   try{const r=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+lat+'&lon='+lng);
+    const j=await r.json();const a=j.address||{};
+    const city=a.city||a.town||a.village||a.county||a.state||'Custom city';const country=a.country||'';
+    // select matching country if we have it, else Other/Custom; city becomes custom with found name
+    const match=Object.keys(PLACES).find(c=>c.toLowerCase()===String(country).toLowerCase());
+    $(pre+'country').value=match||'Other / Custom country';fillCities(pre);
+    $(pre+'city').value='custom';applyCity(pre);
+    $(pre+'customcity').value=city;$(pre+'lat').value=lat.toFixed(4);$(pre+'lon').value=lng.toFixed(4);
+    // rough time zone from longitude if custom country (user can correct in dropdown)
+    if(!match){const guess=Math.max(-720,Math.min(840,Math.round(lng/15)*60));$(pre+'tz').innerHTML=tzOptions(guess)}
+    $(pre+'mapnote').textContent='✅ Selected: '+city+(country?', '+country:'')+' ('+lat.toFixed(4)+', '+lng.toFixed(4)+'). Please check the time zone dropdown is correct for the birth date.';
+    if(pre==='p')showPanchang();
+   }catch(err){$(pre+'mapnote').textContent='📍 '+lat.toFixed(4)+', '+lng.toFixed(4)+' set. Type city name above and check time zone.'}})}
+ setTimeout(()=>{window._maps[pre].invalidateSize();window._maps[pre].setView([la,lo],window._maps[pre].getZoom())},80)};
 function jd(date){return date.getTime()/864e5+2440587.5}
 function ayanamsa(date){const y=date.getUTCFullYear()+(date.getUTCMonth())/12;return 23.85+(y-2000)*0.01397}
 function sunLon(d){const n=jd(d)-2451545,L=norm(280.46+0.9856474*n),g=norm(357.528+0.9856003*n)*D2R;return norm(L+1.915*Math.sin(g)+0.02*Math.sin(2*g))}
@@ -231,7 +331,7 @@ const houses=HOUSE_MEAN.map((m,i)=>{const sign=(c.lagnaSign+i)%12;const pls=Obje
 $('kresult').innerHTML=`<div class="card" style="margin-top:18px" id="report">
 <div style="text-align:center"><div class="logo" style="justify-content:center;color:var(--navy)">Jyotir<b>AI</b></div><p class="note">Free Vedic Kundli Report • Ancient Wisdom. Powered by AI.</p></div>
 <h3 style="text-align:center;font-size:24px">${esc(name)}</h3>
-<p style="text-align:center"><span class="pill">${esc(currentMeta.gender||'')}</span><span class="pill">Born: ${esc(currentMeta.dob||'')} ${esc(currentMeta.tob||'')}</span><span class="pill">Place: ${esc(currentMeta.place||'')}</span></p>
+<p style="text-align:center"><span class="pill">${esc(currentMeta.gender||'')}</span><span class="pill">Born: ${esc(currentMeta.dob||'')} ${esc(currentMeta.tob||'')}</span><span class="pill">Place: ${esc(currentMeta.place||'')}</span><span class="pill">Time zone: ${esc(currentMeta.tzLabel||'IST (UTC+5:30)')}</span></p>
 <p class="actionbar noprint"><button class="btn" onclick="kundliPDF()">⬇ Download Free PDF Report</button><button class="btn btn2" onclick="saveKundli()">💾 Save Kundli Free</button><button class="btn btn3" onclick="shareText('My free JyotirAI Kundli: Lagna ${SIGNS[c.lagnaSign]}, Rashi ${SIGNS[Math.floor(moon/30)]}')">Share</button></p>
 <p style="text-align:center"><span class="pill">Lagna: ${SIGNS[c.lagnaSign]}</span><span class="pill">Rashi (Moon): ${SIGNS[Math.floor(moon/30)]}</span><span class="pill">Nakshatra: ${nk.name} Pada ${nk.pada}</span><span class="pill">Current Dasha: ${curDasha.planet}</span></p>
 <div class="tabs noprint"><button class="tab on" onclick="setChart('North',this)">North Indian</button><button class="tab" onclick="setChart('South',this)">South Indian</button><button class="tab" onclick="setChart('East',this)">East Indian</button></div>
@@ -249,7 +349,7 @@ $('kresult').innerHTML=`<div class="card" style="margin-top:18px" id="report">
 $('kresult').scrollIntoView({behavior:'smooth'})}
 window.setChart=(style,btn)=>{document.querySelectorAll('#kresult .tab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');$('chartBox').innerHTML=chartSVG(current,style)};
 window.kundliPDF=()=>{const c=current,moon=c.sid.Moon,nk=nakOf(moon),ds=dashas(c);
-const lines=['Name: '+currentName,'Gender: '+(currentMeta.gender||'-'),'Date of birth: '+(currentMeta.dob||'-'),'Time of birth: '+(currentMeta.tob||'-'),'Birth place: '+(currentMeta.place||'-'),'',
+const lines=['Name: '+currentName,'Gender: '+(currentMeta.gender||'-'),'Date of birth: '+(currentMeta.dob||'-'),'Time of birth: '+(currentMeta.tob||'-'),'Birth place: '+(currentMeta.place||'-'),'Time zone: '+(currentMeta.tzLabel||'IST (UTC+5:30)'),'Latitude/Longitude: '+(currentMeta.lat??'-')+', '+(currentMeta.lon??'-'),'',
 'Lagna: '+SIGNS[c.lagnaSign],'Rashi (Moon sign): '+SIGNS[Math.floor(moon/30)],'Nakshatra: '+nk.name+' Pada '+nk.pada,'',
 'Planetary Positions:'];Object.keys(c.sid).forEach(p=>lines.push(p+': '+SIGNS[Math.floor(c.sid[p]/30)]+' '+fmtDeg(c.sid[p])+', House '+planetHouse(c,p)+', '+nakOf(c.sid[p]).name));
 lines.push('','Vimshottari Dasha:');ds.forEach(d=>lines.push(d.planet+': '+d.start.toDateString()+' to '+d.end.toDateString()));
@@ -259,7 +359,7 @@ lines.push('','Navamsa (D9): '+Object.keys(c.sid).map(p=>p+' '+SIGNS[Math.floor(
 downloadPDF('Free Vedic Kundli Report',lines,'JyotirAI-Kundli-'+(currentName||'report').replace(/[^a-z0-9]+/gi,'-')+'.pdf')};
 window.saveKundli=()=>{const arr=JSON.parse(localStorage.getItem('jyotirai_saved')||'[]');arr.push({name:currentName,meta:currentMeta,lagna:SIGNS[current.lagnaSign],rashi:SIGNS[Math.floor(current.sid.Moon/30)],nak:nakOf(current.sid.Moon).name,when:new Date().toLocaleDateString()});localStorage.setItem('jyotirai_saved',JSON.stringify(arr));renderSaved();alert('Saved free in My Saved Kundlis below. You can reopen and download its PDF anytime.')};
 function renderSaved(){const arr=JSON.parse(localStorage.getItem('jyotirai_saved')||'[]');$('saved').innerHTML=arr.length?arr.map((s,i)=>`<div class="card"><h3>${esc(s.name)}</h3><p>${esc(s.meta?.gender||'')} ${esc(s.meta?.dob||'')} ${esc(s.meta?.place||'')}<br>Lagna: ${s.lagna}<br>Rashi: ${s.rashi}<br>Nakshatra: ${s.nak}<br><span class="note">Saved ${s.when}</span></p><p class="actionbar">${s.meta?`<button class="btn" onclick="openSaved(${i})">Open Kundli</button><button class="btn btn2" onclick="openSaved(${i},true)">⬇ PDF</button>`:''}<button class="btn btn3" onclick="delSaved(${i})">Delete</button></p></div>`).join(''):'<div class="card">No saved Kundli yet. Generate one above and press Save.</div>'}
-window.openSaved=(i,pdf)=>{const s=JSON.parse(localStorage.getItem('jyotirai_saved')||'[]')[i];if(!s||!s.meta)return;const m=s.meta;const d=new Date(m.dob+'T'+m.tob+':00+05:30');renderKundli(s.name,chart(d,m.lat,m.lon),m);if(pdf)setTimeout(kundliPDF,300)};
+window.openSaved=(i,pdf)=>{const s=JSON.parse(localStorage.getItem('jyotirai_saved')||'[]')[i];if(!s||!s.meta)return;const m=s.meta;const d=localToUTC(m.dob,m.tob,m.tzOffset??330);renderKundli(s.name,chart(d,m.lat,m.lon),m);if(pdf)setTimeout(kundliPDF,300)};
 window.delSaved=i=>{const arr=JSON.parse(localStorage.getItem('jyotirai_saved')||'[]');arr.splice(i,1);localStorage.setItem('jyotirai_saved',JSON.stringify(arr));renderSaved()};
 // Matching (Ashtakoota simplified traditional tables)
 const VARNA=[1,2,3,0,1,2,3,0,1,2,3,0]; // sign->varna rank approx
@@ -292,11 +392,11 @@ downloadPDF(h.period+' Horoscope - '+SIGNS[h.sign],[...h.picks.map(p=>p[0]+': '+
 // Panchang
 const TITHI=['Pratipada','Dwitiya','Tritiya','Chaturthi','Panchami','Shashthi','Saptami','Ashtami','Navami','Dashami','Ekadashi','Dwadashi','Trayodashi','Chaturdashi','Purnima/Amavasya'];
 const YOGA=['Vishkumbha','Priti','Ayushman','Saubhagya','Shobhana','Atiganda','Sukarma','Dhriti','Shula','Ganda','Vriddhi','Dhruva','Vyaghata','Harshana','Vajra','Siddhi','Vyatipata','Variyana','Parigha','Shiva','Siddha','Sadhya','Shubha','Shukla','Brahma','Indra','Vaidhriti'];
-function panchang(date){const noon=new Date(date);noon.setHours(12,0,0,0);const ay=ayanamsa(noon);
+function panchang(date,weekday){const noon=new Date(date);const ay=ayanamsa(noon);
 const sun=norm(sunLon(noon)-ay),moon=norm(moonLon(noon)-ay);const diff=norm(moon-sun);
 const tithi=Math.floor(diff/12),paksha=tithi<15?'Shukla Paksha':'Krishna Paksha';
 const karana=['Bava','Balava','Kaulava','Taitila','Garaja','Vanija','Vishti'][Math.floor(diff/6)%7];
-return{tithi:TITHI[tithi%15],paksha,nak:nakOf(moon).name,yoga:YOGA[Math.floor(norm(sun+moon)/(360/27))],karana,sunSign:SIGNS[Math.floor(sun/30)],moonSign:SIGNS[Math.floor(moon/30)],rahuKaal:['4:30–6:00 PM','7:30–9:00 AM','3:00–4:30 PM','12:00–1:30 PM','1:30–3:00 PM','10:30 AM–12:00 PM','9:00–10:30 AM'][date.getDay()]}}
+return{tithi:TITHI[tithi%15],paksha,nak:nakOf(moon).name,yoga:YOGA[Math.floor(norm(sun+moon)/(360/27))],karana,sunSign:SIGNS[Math.floor(sun/30)],moonSign:SIGNS[Math.floor(moon/30)],rahuKaal:['4:30–6:00 PM','7:30–9:00 AM','3:00–4:30 PM','12:00–1:30 PM','1:30–3:00 PM','10:30 AM–12:00 PM','9:00–10:30 AM'][(weekday!==undefined?weekday:date.getUTCDay())]}}
 // AI chat (rule-based, uses chart)
 function aiReply(q){q=q.toLowerCase();const c=current;
 const base=c?`Your Lagna is ${SIGNS[c.lagnaSign]}, Moon sign ${SIGNS[Math.floor(c.sid.Moon/30)]}, Nakshatra ${nakOf(c.sid.Moon).name}. `:'Make your free Kundli above first for personal answers. ';
@@ -312,22 +412,22 @@ if(/foreign|abroad|visa|travel/.test(q))return base+`Foreign connection is seen 
 if(/hi|hello|namaste/.test(q))return '🙏 Namaste! Ask me about career, love, money, health, lucky number, dasha or dosha.';
 return base+`For “${q}”, look at the running dasha and the house connected with your question. Steady effort, honest conduct and patience are strongly supported. Ask me specifically about career, love, money, health, dasha or dosha for a deeper answer.`}
 // Init UI
-['kcity','m1city','m2city','pcity'].forEach(id=>{$(id).innerHTML=CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('')});
-const setCity=()=>{const c=CITIES[$('kcity').value];$('klat').value=c[1];$('klon').value=c[2]};$('kcity').onchange=setCity;setCity();
+['k','m1','m2','p','mu'].forEach(initPlace);
 $('kform').onsubmit=e=>{e.preventDefault();const lat=parseFloat($('klat').value),lon=parseFloat($('klon').value);
 if(new Date($('kdob').value)>new Date()){alert('Date of birth cannot be in the future.');return}
 if(!(lat>=-90&&lat<=90&&lon>=-180&&lon<=180)){alert('Please enter valid latitude (-90 to 90) and longitude (-180 to 180).');return}
-const d=new Date($('kdob').value+'T'+$('ktob').value+':00+05:30');
-renderKundli($('kname').value.trim(),chart(d,lat,lon),{gender:$('kgender').value,dob:$('kdob').value,tob:$('ktob').value,place:CITIES[$('kcity').value][0],lat,lon})};
+const pl=getPlace('k');const d=localToUTC($('kdob').value,$('ktob').value,pl.tzOffset);
+renderKundli($('kname').value.trim(),chart(d,lat,lon),{gender:$('kgender').value,dob:$('kdob').value,tob:$('ktob').value,place:pl.place,country:pl.country,city:pl.city,tzOffset:pl.tzOffset,tzLabel:pl.tzLabel,lat,lon})};
 $('matchBtn').onclick=()=>{if(!$('m1dob').value||!$('m2dob').value){alert('Please fill both birth dates.');return}
-const city1=CITIES[$('m1city').value],city2=CITIES[$('m2city').value];
-const p1={name:$('m1name').value.trim()||'Partner 1',gender:$('m1gender').value,dob:$('m1dob').value,tob:$('m1tob').value||'10:00',place:city1[0]};
-const p2={name:$('m2name').value.trim()||'Partner 2',gender:$('m2gender').value,dob:$('m2dob').value,tob:$('m2tob').value||'10:00',place:city2[0]};
-const c1=chart(new Date(p1.dob+'T'+p1.tob+':00+05:30'),city1[1],city1[2]),c2=chart(new Date(p2.dob+'T'+p2.tob+':00+05:30'),city2[1],city2[2]);
+const pl1=getPlace('m1'),pl2=getPlace('m2');
+if(!([pl1.lat,pl2.lat].every(x=>x>=-90&&x<=90)&&[pl1.lon,pl2.lon].every(x=>x>=-180&&x<=180))){alert('Please select birth city / map place for both partners (valid latitude/longitude).');return}
+const p1={name:$('m1name').value.trim()||'Partner 1',gender:$('m1gender').value,dob:$('m1dob').value,tob:$('m1tob').value||'10:00',place:pl1.place,tzLabel:pl1.tzLabel};
+const p2={name:$('m2name').value.trim()||'Partner 2',gender:$('m2gender').value,dob:$('m2dob').value,tob:$('m2tob').value||'10:00',place:pl2.place,tzLabel:pl2.tzLabel};
+const c1=chart(localToUTC(p1.dob,p1.tob,pl1.tzOffset),pl1.lat,pl1.lon),c2=chart(localToUTC(p2.dob,p2.tob,pl2.tzOffset),pl2.lat,pl2.lon);
 const m=matchScore(c1,c2);const verdict=m.total>=28?'Excellent match':m.total>=21?'Good match - marriage is traditionally recommended':m.total>=18?'Average - consult an astrologer for remedies':'Low score - detailed chart matching is strongly advised';
 const mang=c=>dosha(c)[0].txt;lastMatch={p1,p2,c1,c2,m,verdict};
 $('mresult').innerHTML=`<div id="matchReport"><h3 style="text-align:center">${esc(p1.name)} (${esc(p1.gender)}) ♥ ${esc(p2.name)} (${esc(p2.gender)})</h3>
-<p style="text-align:center"><span class="pill">${esc(p1.name)}: ${esc(p1.dob)} ${esc(p1.tob)}, ${esc(p1.place)}</span><span class="pill">${esc(p2.name)}: ${esc(p2.dob)} ${esc(p2.tob)}, ${esc(p2.place)}</span></p>
+<p style="text-align:center"><span class="pill">${esc(p1.name)}: ${esc(p1.dob)} ${esc(p1.tob)}, ${esc(p1.place)} (${esc(p1.tzLabel||'')})</span><span class="pill">${esc(p2.name)}: ${esc(p2.dob)} ${esc(p2.tob)}, ${esc(p2.place)} (${esc(p2.tzLabel||'')})</span></p>
 <p class="score" style="text-align:center">${m.total} / 36</p><p style="text-align:center"><b>${verdict}</b></p>
 <p class="actionbar noprint"><button class="btn" onclick="matchPDF()">⬇ Download Matching PDF</button><button class="btn btn2" onclick="shareText('JyotirAI Kundli Matching: ${m.total}/36 - ${verdict}')">Share Result</button><button class="btn btn3" onclick="printOnly('mresult')">Print</button></p>
 <table><tr><th>Koota</th><th>Score</th><th>Meaning</th></tr>${m.parts.map(p=>`<tr><td>${p.name}</td><td>${p.got}/${p.max}</td><td>${p.note}</td></tr>`).join('')}</table>
@@ -336,30 +436,30 @@ $('mresult').innerHTML=`<div id="matchReport"><h3 style="text-align:center">${es
 <h3>Remedies & Advice</h3><p>${m.total>=21?'Score is traditionally acceptable. Still check Manglik, health, family values and mutual consent before marriage.':'Do not decide only from this score. Traditional remedies include Vishnu/Hanuman worship, matching detailed charts with a trusted astrologer, and checking Nadi/Bhakoot cancellation rules.'}</p></div>`;
 $('mresult').scrollIntoView({behavior:'smooth'})};
 window.matchPDF=()=>{if(!lastMatch){alert('First match the Kundlis, then download the PDF.');return}const{p1,p2,c1,c2,m,verdict}=lastMatch;
-const lines=['Partner 1: '+p1.name+' ('+p1.gender+')','Born: '+p1.dob+' '+p1.tob+', '+p1.place,'Lagna: '+SIGNS[c1.lagnaSign]+', Moon: '+SIGNS[Math.floor(c1.sid.Moon/30)]+', Nakshatra: '+nakOf(c1.sid.Moon).name,'',
-'Partner 2: '+p2.name+' ('+p2.gender+')','Born: '+p2.dob+' '+p2.tob+', '+p2.place,'Lagna: '+SIGNS[c2.lagnaSign]+', Moon: '+SIGNS[Math.floor(c2.sid.Moon/30)]+', Nakshatra: '+nakOf(c2.sid.Moon).name,'',
+const lines=['Partner 1: '+p1.name+' ('+p1.gender+')','Born: '+p1.dob+' '+p1.tob+', '+p1.place+' ('+(p1.tzLabel||'')+')','Lagna: '+SIGNS[c1.lagnaSign]+', Moon: '+SIGNS[Math.floor(c1.sid.Moon/30)]+', Nakshatra: '+nakOf(c1.sid.Moon).name,'',
+'Partner 2: '+p2.name+' ('+p2.gender+')','Born: '+p2.dob+' '+p2.tob+', '+p2.place+' ('+(p2.tzLabel||'')+')','Lagna: '+SIGNS[c2.lagnaSign]+', Moon: '+SIGNS[Math.floor(c2.sid.Moon/30)]+', Nakshatra: '+nakOf(c2.sid.Moon).name,'',
 'Guna Milan Score: '+m.total+' / 36','Verdict: '+verdict,'','Ashtakoota Details:'];
 m.parts.forEach(p=>lines.push(p.name+': '+p.got+'/'+p.max+' - '+p.note));
 lines.push('','Manglik Check:',p1.name+': '+dosha(c1)[0].txt,p2.name+': '+dosha(c2)[0].txt);
 downloadPDF('Free Kundli Matching Report',lines,'JyotirAI-Matching-'+p1.name.replace(/[^a-z0-9]+/gi,'-')+'-'+p2.name.replace(/[^a-z0-9]+/gi,'-')+'.pdf')};
 $('signs').innerHTML=SIGNS.map((s,i)=>`<div class="card sign" onclick="document.getElementById('hresult').innerHTML=horoscope(${i})"><div class="sym">${SYM[i]}</div><b>${s}</b></div>`).join('');
 document.querySelectorAll('#hTabs .tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('#hTabs .tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');hPeriod=b.dataset.p;if(lastSign!==null)$('hresult').innerHTML=horoscope(lastSign)});
-const showPanchang=()=>{const d=$('pdate').value?new Date($('pdate').value+'T12:00:00'):new Date();const p=panchang(d);
-lastPanch={date:d,place:CITIES[$('pcity').value][0],p};
-const lat=CITIES[$('pcity').value][1],decl=-23.44*Math.cos((360/365*(Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)+10))*D2R);
+const showPanchang=()=>{const pl=getPlace('p');const d=$('pdate').value?localToUTC($('pdate').value,'12:00',pl.tzOffset):new Date();const p=panchang(d,$('pdate').value?new Date($('pdate').value+'T12:00:00Z').getUTCDay():undefined);
+lastPanch={date:d,place:pl.place,tzLabel:pl.tzLabel,p};
+const lat=pl.lat||28.6139,decl=-23.44*Math.cos((360/365*(Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)+10))*D2R);
 const cosH=Math.max(-1,Math.min(1,-Math.tan(lat*D2R)*Math.tan(decl*D2R)));const dayH=2*Math.acos(cosH)/D2R/15;
 const fmtT=h=>{const hh=Math.floor(h),mm=Math.round((h-hh)*60);return ((hh+11)%12+1)+':'+String(mm).padStart(2,'0')+' '+(hh>=12?'PM':'AM')};
 lastPanch.sunrise=fmtT(12-dayH/2);lastPanch.sunset=fmtT(12+dayH/2);
-$('presult').innerHTML=`<table><tr><td><b>Place</b></td><td>${esc(lastPanch.place)}</td></tr><tr><td><b>Sunrise / Sunset (approx)</b></td><td>${lastPanch.sunrise} / ${lastPanch.sunset}</td></tr><tr><td><b>Tithi</b></td><td>${p.paksha}, ${p.tithi}</td></tr><tr><td><b>Nakshatra</b></td><td>${p.nak}</td></tr><tr><td><b>Yoga</b></td><td>${p.yoga}</td></tr><tr><td><b>Karana</b></td><td>${p.karana}</td></tr><tr><td><b>Sun / Moon sign</b></td><td>${p.sunSign} / ${p.moonSign}</td></tr><tr><td><b>Rahu Kaal</b></td><td>${p.rahuKaal} (avoid new beginnings)</td></tr></table>`};
-$('pdate').value=new Date().toISOString().slice(0,10);$('pdate').onchange=showPanchang;$('pcity').onchange=showPanchang;showPanchang();
-$('panchPdf').onclick=()=>{if(!lastPanch)return;const p=lastPanch.p;downloadPDF('Daily Panchang',[ 'Date: '+lastPanch.date.toDateString(),'Place: '+lastPanch.place,'Sunrise: '+lastPanch.sunrise,'Sunset: '+lastPanch.sunset,'Tithi: '+p.paksha+', '+p.tithi,'Nakshatra: '+p.nak,'Yoga: '+p.yoga,'Karana: '+p.karana,'Sun sign: '+p.sunSign,'Moon sign: '+p.moonSign,'Rahu Kaal: '+p.rahuKaal],'JyotirAI-Panchang.pdf')};
+$('presult').innerHTML=`<table><tr><td><b>Place</b></td><td>${esc(lastPanch.place)} (${esc(lastPanch.tzLabel||'')})</td></tr><tr><td><b>Sunrise / Sunset (approx)</b></td><td>${lastPanch.sunrise} / ${lastPanch.sunset}</td></tr><tr><td><b>Tithi</b></td><td>${p.paksha}, ${p.tithi}</td></tr><tr><td><b>Nakshatra</b></td><td>${p.nak}</td></tr><tr><td><b>Yoga</b></td><td>${p.yoga}</td></tr><tr><td><b>Karana</b></td><td>${p.karana}</td></tr><tr><td><b>Sun / Moon sign</b></td><td>${p.sunSign} / ${p.moonSign}</td></tr><tr><td><b>Rahu Kaal</b></td><td>${p.rahuKaal} (avoid new beginnings)</td></tr></table>`};
+$('pdate').value=new Date().toISOString().slice(0,10);$('pdate').onchange=showPanchang;showPanchang();
+$('panchPdf').onclick=()=>{if(!lastPanch)return;const p=lastPanch.p;downloadPDF('Daily Panchang',[ 'Date: '+lastPanch.date.toDateString(),'Place: '+lastPanch.place+' ('+(lastPanch.tzLabel||'')+')','Sunrise: '+lastPanch.sunrise,'Sunset: '+lastPanch.sunset,'Tithi: '+p.paksha+', '+p.tithi,'Nakshatra: '+p.nak,'Yoga: '+p.yoga,'Karana: '+p.karana,'Sun sign: '+p.sunSign,'Moon sign: '+p.moonSign,'Rahu Kaal: '+p.rahuKaal],'JyotirAI-Panchang.pdf')};
 $('mmonth').value=new Date().toISOString().slice(0,7);
 $('muhBtn').onclick=()=>{const[y,m]=$('mmonth').value.split('-').map(Number);const goodNak={Marriage:['Rohini','Mrigashira','Magha','Uttara Phalguni','Hasta','Swati','Anuradha','Mula','Uttara Ashadha','Uttara Bhadrapada','Revati'],'Griha Pravesh (new home)':['Rohini','Mrigashira','Uttara Phalguni','Hasta','Chitra','Swati','Anuradha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Uttara Bhadrapada','Revati'],'Business / Shop opening':['Ashwini','Rohini','Mrigashira','Pushya','Uttara Phalguni','Hasta','Chitra','Swati','Anuradha','Uttara Ashadha','Shravana','Revati'],'Vehicle purchase':['Ashwini','Mrigashira','Punarvasu','Pushya','Hasta','Chitra','Swati','Anuradha','Shravana','Dhanishta','Revati'],Naamkaran:['Ashwini','Rohini','Mrigashira','Punarvasu','Pushya','Hasta','Swati','Anuradha','Shravana','Revati'],Travel:['Ashwini','Mrigashira','Punarvasu','Pushya','Hasta','Anuradha','Shravana','Dhanishta','Revati']};
 const list=goodNak[$('mact').value]||[];const out=[];
-for(let day=1;day<=28;day++){const d=new Date(y,m-1,day);const p=panchang(d);if(list.includes(p.nak)&&!['Chaturthi','Navami','Chaturdashi'].includes(p.tithi))out.push(`${d.toDateString()} — ${p.nak}, ${p.paksha} ${p.tithi}`)}
-lastMuh={activity:$('mact').value,out};
+const mpl=getPlace('mu');for(let day=1;day<=28;day++){const ds=y+'-'+String(m).padStart(2,'0')+'-'+String(day).padStart(2,'0');const d=localToUTC(ds,'12:00',mpl.tzOffset);const p=panchang(d,new Date(ds+'T12:00:00Z').getUTCDay());if(list.includes(p.nak)&&!['Chaturthi','Navami','Chaturdashi'].includes(p.tithi))out.push(`${d.toDateString()} — ${p.nak}, ${p.paksha} ${p.tithi}`)}
+lastMuh={activity:$('mact').value,out,place:mpl.place,tzLabel:mpl.tzLabel};
 $('muhresult').innerHTML=(out.length?`<p><b>Auspicious days for ${$('mact').value}:</b></p><ul>${out.map(o=>`<li>${o}</li>`).join('')}</ul><p class="note">Avoid Rahu Kaal on the chosen day. For marriage, also match Kundlis above.</p>`:'<p>No strong day found this month — try next month.</p>')+(out.length?'<p class="actionbar"><button class="btn" onclick="muhPDF()">⬇ Download Muhurat PDF</button></p>':'')};
-window.muhPDF=()=>{if(!lastMuh||!lastMuh.out.length){alert('First find auspicious days.');return}downloadPDF('Muhurat Finder - '+lastMuh.activity,lastMuh.out,'JyotirAI-Muhurat.pdf')};
+window.muhPDF=()=>{if(!lastMuh||!lastMuh.out.length){alert('First find auspicious days.');return}downloadPDF('Muhurat Finder - '+lastMuh.activity,['Place: '+(lastMuh.place||'-')+' ('+(lastMuh.tzLabel||'')+')','',...lastMuh.out],'JyotirAI-Muhurat.pdf')};
 $('chatform').onsubmit=e=>{e.preventDefault();const q=$('chatin').value.trim();if(!q)return;$('chatlog').innerHTML+=`<div class="msg me">${q.replace(/</g,'&lt;')}</div>`;$('chatin').value='';
 setTimeout(()=>{$('chatlog').innerHTML+=`<div class="msg bot">✦ ${aiReply(q)}</div>`;$('chatlog').scrollTop=1e6},500);$('chatlog').scrollTop=1e6};
 document.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{$('chatin').value=ch.textContent;$('chatform').requestSubmit()});
@@ -401,9 +501,40 @@ sd:['مفت ڪنڊلي','ڪنڊلي ملان','راشي ڦل','پنچانگ','AI
 ta:['இலவச ஜாதகம்','ஜாதக பொருத்தம்','ராசி பலன்','பஞ்சாங்கம்','AI ஜோதிடர்','கற்றுக்கொள்ளுங்கள்','என் இலவச ஜாதகத்தை உருவாக்குங்கள் →','JyotirAI உடன் <span>உங்கள் அதிர்ஷ்டத்தை அறியுங்கள்</span>','உங்கள் இலவச வேத ஜாதகத்தை உருவாக்குங்கள், ராசி பலனைப் பாருங்கள், உங்கள் மொழியில் AI ஜோதிட ஆலோசனை பெறுங்கள்.'],
 te:['ఉచిత జాతకం','జాతక పొంతన','రాశి ఫలితం','పంచాంగం','AI జ్యోతిష్యుడు','నేర్చుకోండి','నా ఉచిత జాతకం తయారుచేయండి →','JyotirAI తో <span>మీ అదృష్టం తెలుసుకోండి</span>','మీ ఉచిత వైదిక జాతకం తయారుచేయండి, రాశి ఫలితం చూడండి, మీ భాషలో AI జ్యోతిష్య సలహా పొందండి.'],
 ur:['مفت کنڈلی','کنڈلی ملان','راشی پھل','پنچانگ','AI جوتشی','سیکھیں','میری مفت کنڈلی بنائیں →','JyotirAI کے ساتھ <span>اپنی قسمت جانیں</span>','اپنی مفت ویدک کنڈلی بنائیں، راشی پھل دیکھیں اور اپنی زبان میں AI جوتش مشورہ پائیں۔']};
+
+// All form labels + options translate with the selected language (native
+// dictionary for core terms; Google Translate covers the rest of the page,
+// country/city proper names included). Devanagari-script languages share
+// close Hindi terms; Urdu-script languages share Urdu terms.
+const TERMS=['Country','Birth city','City','City name','Time zone','Latitude','Longitude','Full name','Name','Gender','Male','Female','Other','Date of birth','Time of birth','Date','Month','Activity','Marriage','Griha Pravesh (new home)','Business / Shop opening','Vehicle purchase','Naamkaran','Travel','Daily','Weekly','Monthly','Custom city','Generate Free Kundli','Match Kundlis Free','Find Auspicious Days','Pick birth place on map','Pick place on map','Download Matching PDF','Download Panchang PDF','My Saved Kundlis','Free Kundli Generator','Kundli Matching — Free','Daily Horoscope','Panchang & Muhurat','Muhurat Finder',"Today's Panchang",'AI Astrologer — Free Chat','Learn Astrology'];
+const LABELS={
+hi:['देश','जन्म शहर','शहर','शहर का नाम','समय क्षेत्र','अक्षांश','देशांतर','पूरा नाम','नाम','लिंग','पुरुष','महिला','अन्य','जन्म तिथि','जन्म समय','तिथि','महीना','कार्य','विवाह','गृह प्रवेश (नया घर)','व्यापार / दुकान उद्घाटन','वाहन खरीद','नामकरण','यात्रा','दैनिक','साप्ताहिक','मासिक','अपना शहर','मुफ़्त कुंडली बनाएँ','मुफ़्त कुंडली मिलान करें','शुभ दिन खोजें','नक्शे पर जन्म स्थान चुनें','नक्शे पर स्थान चुनें','मिलान PDF डाउनलोड करें','पंचांग PDF डाउनलोड करें','मेरी सहेजी कुंडलियाँ','मुफ़्त कुंडली निर्माता','कुंडली मिलान — मुफ़्त','दैनिक राशिफल','पंचांग और मुहूर्त','मुहूर्त खोजक','आज का पंचांग','AI ज्योतिषी — मुफ़्त चैट','ज्योतिष सीखें'],
+as:['দেশ','জন্ম চহৰ','চহৰ','চহৰৰ নাম','সময় মণ্ডল','অক্ষাংশ','দ্ৰাঘিমাংশ','সম্পূৰ্ণ নাম','নাম','লিংগ','পুৰুষ','মহিলা','অন্য','জন্ম তাৰিখ','জন্ম সময়','তাৰিখ','মাহ','কাৰ্য','বিবাহ','গৃহ প্ৰৱেশ (নতুন ঘৰ)','ব্যৱসায় / দোকান মুকলি','বাহন ক্ৰয়','নামকৰণ','যাত্ৰা','দৈনিক','সাপ্তাহিক','মাহেকীয়া','নিজৰ চহৰ','বিনামূলীয়া কুণ্ডলী বনাওক','বিনামূলীয়া কুণ্ডলী মিলাওক','শুভ দিন বিচাৰক','মানচিত্ৰত জন্ম স্থান বাছক','মানচিত্ৰত স্থান বাছক','মিলন PDF ডাউনলোড কৰক','পঞ্চাঙ্গ PDF ডাউনলোড কৰক','মোৰ সংৰক্ষিত কুণ্ডলী','বিনামূলীয়া কুণ্ডলী নিৰ্মাতা','কুণ্ডলী মিলন — বিনামূলীয়া','দৈনিক ৰাশিফল','পঞ্চাঙ্গ আৰু মুহূৰ্ত','মুহূৰ্ত বিচাৰক','আজিৰ পঞ্চাঙ্গ','AI জ্যোতিষী — বিনামূলীয়া চেট','জ্যোতিষ শিকক'],
+bn:['দেশ','জন্ম শহর','শহর','শহরের নাম','সময় অঞ্চল','অক্ষাংশ','দ্রাঘিমাংশ','পুরো নাম','নাম','লিঙ্গ','পুরুষ','মহিলা','অন্য','জন্ম তারিখ','জন্ম সময়','তারিখ','মাস','কাজ','বিবাহ','গৃহপ্রবেশ (নতুন বাড়ি)','ব্যবসা / দোকান উদ্বোধন','গাড়ি কেনা','নামকরণ','ভ্রমণ','দৈনিক','সাপ্তাহিক','মাসিক','নিজের শহর','ফ্রি কুণ্ডলী বানান','ফ্রি কুণ্ডলী মেলান','শুভ দিন খুঁজুন','মানচিত্রে জন্মস্থান বাছুন','মানচিত্রে স্থান বাছুন','মিলন PDF ডাউনলোড করুন','পঞ্চাঙ্গ PDF ডাউনলোড করুন','আমার সংরক্ষিত কুণ্ডলী','ফ্রি কুণ্ডলী নির্মাতা','কুণ্ডলী মিলন — ফ্রি','দৈনিক রাশিফল','পঞ্চাঙ্গ ও মুহূর্ত','মুহূর্ত খোঁজক','আজকের পঞ্চাঙ্গ','AI জ্যোতিষী — ফ্রি চ্যাট','জ্যোতিষ শিখুন'],
+gu:['દેશ','જન્મ શહેર','શહેર','શહેરનું નામ','સમય ક્ષેત્ર','અક્ષાંશ','રેખાંશ','પૂરું નામ','નામ','લિંગ','પુરુષ','મહિલા','અન્ય','જન્મ તારીખ','જન્મ સમય','તારીખ','મહિનો','કાર્ય','લગ્ન','ગૃહ પ્રવેશ (નવું ઘર)','વેપાર / દુકાન ઉદ્ઘાટન','વાહન ખરીદી','નામકરણ','પ્રવાસ','દૈનિક','સાપ્તાહિક','માસિક','પોતાનું શહેર','ફ્રી કુંડળી બનાવો','ફ્રી કુંડળી મેળવો','શુભ દિવસ શોધો','નકશા પર જન્મ સ્થળ પસંદ કરો','નકશા પર સ્થળ પસંદ કરો','મિલન PDF ડાઉનલોડ કરો','પંચાંગ PDF ડાઉનલોડ કરો','મારી સાચવેલી કુંડળીઓ','ફ્રી કુંડળી નિર્માતા','કુંડળી મિલન — ફ્રી','દૈનિક રાશિફળ','પંચાંગ અને મુહૂર્ત','મુહૂર્ત શોધક','આજનું પંચાંગ','AI જ્યોતિષી — ફ્રી ચેટ','જ્યોતિષ શીખો'],
+kn:['ದೇಶ','ಜನ್ಮ ನಗರ','ನಗರ','ನಗರದ ಹೆಸರು','ಸಮಯ ವಲಯ','ಅಕ್ಷಾಂಶ','ರೇಖಾಂಶ','ಪೂರ್ಣ ಹೆಸರು','ಹೆಸರು','ಲಿಂಗ','ಪುರುಷ','ಮಹಿಳೆ','ಇತರೆ','ಜನ್ಮ ದಿನಾಂಕ','ಜನ್ಮ ಸಮಯ','ದಿನಾಂಕ','ತಿಂಗಳು','ಕಾರ್ಯ','ವಿವಾಹ','ಗೃಹ ಪ್ರವೇಶ (ಹೊಸ ಮನೆ)','ವ್ಯಾಪಾರ / ಅಂಗಡಿ ಉದ್ಘಾಟನೆ','ವಾಹನ ಖರೀದಿ','ನಾಮಕರಣ','ಪ್ರಯಾಣ','ದೈನಂದಿನ','ವಾರದ','ಮಾಸಿಕ','ಸ್ವಂತ ನಗರ','ಉಚಿತ ಕುಂಡಲಿ ಮಾಡಿ','ಉಚಿತ ಕುಂಡಲಿ ಹೊಂದಿಸಿ','ಶುಭ ದಿನ ಹುಡುಕಿ','ನಕ್ಷೆಯಲ್ಲಿ ಜನ್ಮ ಸ್ಥಳ ಆಯ್ಕೆಮಾಡಿ','ನಕ್ಷೆಯಲ್ಲಿ ಸ್ಥಳ ಆಯ್ಕೆಮಾಡಿ','ಹೊಂದಾಣಿಕೆ PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ','ಪಂಚಾಂಗ PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ','ನನ್ನ ಉಳಿಸಿದ ಕುಂಡಲಿಗಳು','ಉಚಿತ ಕುಂಡಲಿ ನಿರ್ಮಾಪಕ','ಕುಂಡಲಿ ಹೊಂದಾಣಿಕೆ — ಉಚಿತ','ದೈನಂದಿನ ರಾಶಿ ಭವಿಷ್ಯ','ಪಂಚಾಂಗ ಮತ್ತು ಮುಹೂರ್ತ','ಮುಹೂರ್ತ ಹುಡುಕುವವರು','ಇಂದಿನ ಪಂಚಾಂಗ','AI ಜ್ಯೋತಿಷಿ — ಉಚಿತ ಚಾಟ್','ಜ್ಯೋತಿಷ್ಯ ಕಲಿಯಿರಿ'],
+ml:['രാജ്യം','ജന്മ നഗരം','നഗരം','നഗരത്തിന്റെ പേര്','സമയ മേഖല','അക്ഷാംശം','രേഖാംശം','മുഴുവൻ പേര്','പേര്','ലിംഗം','പുരുഷൻ','സ്ത്രീ','മറ്റുള്ളവ','ജനന തീയതി','ജനന സമയം','തീയതി','മാസം','കാര്യം','വിവാഹം','ഗൃഹപ്രവേശം (പുതിയ വീട്)','ബിസിനസ് / കട തുറക്കൽ','വാഹനം വാങ്ങൽ','നാമകരണം','യാത്ര','ദൈനംദിനം','പ്രതിവാരം','പ്രതിമാസം','സ്വന്തം നഗരം','സൗജന്യ ജാതകം ഉണ്ടാക്കുക','സൗജന്യ ജാതകം ചേർക്കുക','ശുഭ ദിവസം കണ്ടെത്തുക','ഭൂപടത്തിൽ ജന്മസ്ഥലം തിരഞ്ഞെടുക്കുക','ഭൂപടത്തിൽ സ്ഥലം തിരഞ്ഞെടുക്കുക','പൊരുത്ത PDF ഡൗൺലോഡ് ചെയ്യുക','പഞ്ചാംഗ PDF ഡൗൺലോഡ് ചെയ്യുക','എന്റെ സേവ് ചെയ്ത ജാതകങ്ങൾ','സൗജന്യ ജാതക നിർമ്മാതാവ്','ജാതക പൊരുത്തം — സൗജന്യം','ദൈനംദിന രാശിഫലം','പഞ്ചാംഗവും മുഹൂർത്തവും','മുഹൂർത്തം കണ്ടെത്തുന്നവൻ','ഇന്നത്തെ പഞ്ചാംഗം','AI ജ്യോതിഷി — സൗജന്യ ചാറ്റ്','ജ്യോതിഷം പഠിക്കുക'],
+mr:['देश','जन्म शहर','शहर','शहराचे नाव','वेळ क्षेत्र','अक्षांश','रेखांश','पूर्ण नाव','नाव','लिंग','पुरुष','महिला','इतर','जन्म तारीख','जन्म वेळ','तारीख','महिना','कार्य','विवाह','गृहप्रवेश (नवे घर)','व्यवसाय / दुकान उद्घाटन','वाहन खरेदी','नामकरण','प्रवास','दैनिक','आठवड्याचे','मासिक','स्वतःचे शहर','मोफत कुंडली बनवा','मोफत कुंडली जुळवा','शुभ दिवस शोधा','नकाशावर जन्म स्थान निवडा','नकाशावर स्थान निवडा','जुळणी PDF डाउनलोड करा','पंचांग PDF डाउनलोड करा','माझ्या जतन केलेल्या कुंडल्या','मोफत कुंडली निर्माता','कुंडली जुळणी — मोफत','दैनिक राशिभविष्य','पंचांग आणि मुहूर्त','मुहूर्त शोधक','आजचे पंचांग','AI ज्योतिषी — मोफत चॅट','ज्योतिष शिका'],
+ne:['देश','जन्म शहर','शहर','शहरको नाम','समय क्षेत्र','अक्षांश','देशान्तर','पूरा नाम','नाम','लिङ्ग','पुरुष','महिला','अन्य','जन्म मिति','जन्म समय','मिति','महिना','कार्य','विवाह','गृह प्रवेश (नयाँ घर)','व्यापार / पसल उद्घाटन','सवारी खरिद','नामकरण','यात्रा','दैनिक','साप्ताहिक','मासिक','आफ्नो शहर','निःशुल्क कुण्डली बनाउनुहोस्','निःशुल्क कुण्डली मिलाउनुहोस्','शुभ दिन खोज्नुहोस्','नक्सामा जन्म स्थान छान्नुहोस्','नक्सामा स्थान छान्नुहोस्','मिलान PDF डाउनलोड गर्नुहोस्','पञ्चाङ्ग PDF डाउनलोड गर्नुहोस्','मेरा सुरक्षित कुण्डलीहरू','निःशुल्क कुण्डली निर्माता','कुण्डली मिलान — निःशुल्क','दैनिक राशिफल','पञ्चाङ्ग र मुहूर्त','मुहूर्त खोजकर्ता','आजको पञ्चाङ्ग','AI ज्योतिषी — निःशुल्क च्याट','ज्योतिष सिक्नुहोस्'],
+or:['ଦେଶ','ଜନ୍ମ ସହର','ସହର','ସହରର ନାମ','ସମୟ ଅଞ୍ଚଳ','ଅକ୍ଷାଂଶ','ଦ୍ରାଘିମା','ପୁରା ନାମ','ନାମ','ଲିଙ୍ଗ','ପୁରୁଷ','ମହିଳା','ଅନ୍ୟ','ଜନ୍ମ ତାରିଖ','ଜନ୍ମ ସମୟ','ତାରିଖ','ମାସ','କାର୍ଯ୍ୟ','ବିବାହ','ଗୃହ ପ୍ରବେଶ (ନୂଆ ଘର)','ବ୍ୟବସାୟ / ଦୋକାନ ଉଦଘାଟନ','ଯାନ କ୍ରୟ','ନାମକରଣ','ଯାତ୍ରା','ଦୈନିକ','ସାପ୍ତାହିକ','ମାସିକ','ନିଜ ସହର','ମାଗଣା କୁଣ୍ଡଳୀ କରନ୍ତୁ','ମାଗଣା କୁଣ୍ଡଳୀ ମେଳାନ୍ତୁ','ଶୁଭ ଦିନ ଖୋଜନ୍ତୁ','ମାନଚିତ୍ରରେ ଜନ୍ମ ସ୍ଥାନ ବାଛନ୍ତୁ','ମାନଚିତ୍ରରେ ସ୍ଥାନ ବାଛନ୍ତୁ','ମେଳ PDF ଡାଉନଲୋଡ୍ କରନ୍ତୁ','ପଞ୍ଚାଙ୍ଗ PDF ଡାଉନଲୋଡ୍ କରନ୍ତୁ','ମୋର ସଞ୍ଚିତ କୁଣ୍ଡଳୀ','ମାଗଣା କୁଣ୍ଡଳୀ ନିର୍ମାତା','କୁଣ୍ଡଳୀ ମେଳ — ମାଗଣା','ଦୈନିକ ରାଶିଫଳ','ପଞ୍ଚାଙ୍ଗ ଏବଂ ମୁହୂର୍ତ୍ତ','ମୁହୂର୍ତ୍ତ ଖୋଜକ','ଆଜିର ପଞ୍ଚାଙ୍ଗ','AI ଜ୍ୟୋତିଷୀ — ମାଗଣା ଚାଟ୍','ଜ୍ୟୋତିଷ ଶିଖନ୍ତୁ'],
+pa:['ਦੇਸ਼','ਜਨਮ ਸ਼ਹਿਰ','ਸ਼ਹਿਰ','ਸ਼ਹਿਰ ਦਾ ਨਾਮ','ਸਮਾਂ ਖੇਤਰ','ਅਕਸ਼ਾਂਸ਼','ਦੇਸ਼ਾਂਤਰ','ਪੂਰਾ ਨਾਮ','ਨਾਮ','ਲਿੰਗ','ਮਰਦ','ਔਰਤ','ਹੋਰ','ਜਨਮ ਤਾਰੀਖ਼','ਜਨਮ ਸਮਾਂ','ਤਾਰੀਖ਼','ਮਹੀਨਾ','ਕੰਮ','ਵਿਆਹ','ਗ੍ਰਹਿ ਪ੍ਰਵੇਸ਼ (ਨਵਾਂ ਘਰ)','ਕਾਰੋਬਾਰ / ਦੁਕਾਨ ਉਦਘਾਟਨ','ਵਾਹਨ ਖਰੀਦ','ਨਾਮਕਰਨ','ਯਾਤਰਾ','ਰੋਜ਼ਾਨਾ','ਹਫ਼ਤਾਵਾਰੀ','ਮਹੀਨਾਵਾਰ','ਆਪਣਾ ਸ਼ਹਿਰ','ਮੁਫ਼ਤ ਕੁੰਡਲੀ ਬਣਾਓ','ਮੁਫ਼ਤ ਕੁੰਡਲੀ ਮਿਲਾਓ','ਸ਼ੁਭ ਦਿਨ ਲੱਭੋ','ਨਕਸ਼ੇ ਤੇ ਜਨਮ ਸਥਾਨ ਚੁਣੋ','ਨਕਸ਼ੇ ਤੇ ਸਥਾਨ ਚੁਣੋ','ਮਿਲਾਨ PDF ਡਾਊਨਲੋਡ ਕਰੋ','ਪੰਚਾਂਗ PDF ਡਾਊਨਲੋਡ ਕਰੋ','ਮੇਰੀਆਂ ਸੰਭਾਲੀਆਂ ਕੁੰਡਲੀਆਂ','ਮੁਫ਼ਤ ਕੁੰਡਲੀ ਨਿਰਮਾਤਾ','ਕੁੰਡਲੀ ਮਿਲਾਨ — ਮੁਫ਼ਤ','ਰੋਜ਼ਾਨਾ ਰਾਸ਼ੀਫਲ','ਪੰਚਾਂਗ ਅਤੇ ਮੁਹੂਰਤ','ਮੁਹੂਰਤ ਲੱਭਣ ਵਾਲਾ','ਅੱਜ ਦਾ ਪੰਚਾਂਗ','AI ਜੋਤਸ਼ੀ — ਮੁਫ਼ਤ ਚੈਟ','ਜੋਤਸ਼ ਸਿੱਖੋ'],
+ta:['நாடு','பிறந்த நகரம்','நகரம்','நகரத்தின் பெயர்','நேர மண்டலம்','அட்சரேகை','தீர்க்கரேகை','முழுப் பெயர்','பெயர்','பாலினம்','ஆண்','பெண்','மற்றவை','பிறந்த தேதி','பிறந்த நேரம்','தேதி','மாதம்','செயல்','திருமணம்','கிரகப்பிரவேசம் (புதிய வீடு)','வணிகம் / கடை திறப்பு','வாகனம் வாங்குதல்','பெயர் சூட்டுதல்','பயணம்','தினசரி','வாராந்திர','மாதாந்திர','சொந்த நகரம்','இலவச ஜாதகம் உருவாக்குங்கள்','இலவச ஜாதகம் பொருத்துங்கள்','சுப நாளைக் கண்டறியுங்கள்','வரைபடத்தில் பிறந்த இடத்தைத் தேர்ந்தெடுக்கவும்','வரைபடத்தில் இடத்தைத் தேர்ந்தெடுக்கவும்','பொருத்த PDF பதிவிறக்கவும்','பஞ்சாங்க PDF பதிவிறக்கவும்','என் சேமித்த ஜாதகங்கள்','இலவச ஜாதக உருவாக்குநர்','ஜாதக பொருத்தம் — இலவசம்','தினசரி ராசி பலன்','பஞ்சாங்கம் மற்றும் முகூர்த்தம்','முகூர்த்தம் கண்டறிபவர்','இன்றைய பஞ்சாங்கம்','AI ஜோதிடர் — இலவச அரட்டை','ஜோதிடம் கற்றுக்கொள்ளுங்கள்'],
+te:['దేశం','జన్మ నగరం','నగరం','నగరం పేరు','సమయ మండలం','అక్షాంశం','రేఖాంశం','పూర్తి పేరు','పేరు','లింగం','పురుషుడు','స్త్రీ','ఇతర','జన్మ తేదీ','జన్మ సమయం','తేదీ','నెల','పని','వివాహం','గృహప్రవేశం (కొత్త ఇల్లు)','వ్యాపారం / దుకాణం ప్రారంభం','వాహనం కొనుగోలు','నామకరణం','ప్రయాణం','రోజువారీ','వారపు','నెలవారీ','స్వంత నగరం','ఉచిత జాతకం తయారుచేయండి','ఉచిత జాతకం కలపండి','శుభ దినం కనుగొనండి','మ్యాప్‌లో జన్మ స్థలం ఎంచుకోండి','మ్యాప్‌లో స్థలం ఎంచుకోండి','పొంతన PDF డౌన్‌లోడ్ చేయండి','పంచాంగ PDF డౌన్‌లోడ్ చేయండి','నా సేవ్ చేసిన జాతకాలు','ఉచిత జాతక తయారీదారు','జాతక పొంతన — ఉచితం','రోజువారీ రాశి ఫలితం','పంచాంగం మరియు ముహూర్తం','ముహూర్తం కనుగొనేవాడు','నేటి పంచాంగం','AI జ్యోతిష్యుడు — ఉచిత చాట్','జ్యోతిష్యం నేర్చుకోండి'],
+ur:['ملک','پیدائش کا شہر','شہر','شہر کا نام','وقت کا زون','عرض بلد','طول بلد','پورا نام','نام','جنس','مرد','عورت','دیگر','تاریخ پیدائش','وقت پیدائش','تاریخ','مہینہ','کام','شادی','گھر میں داخلہ (نیا گھر)','کاروبار / دکان کا افتتاح','گاڑی خریدنا','نام رکھنا','سفر','روزانہ','ہفتہ وار','ماہانہ','اپنا شہر','مفت کنڈلی بنائیں','مفت کنڈلی ملائیں','مبارک دن تلاش کریں','نقشے پر پیدائش کی جگہ چنیں','نقشے پر جگہ چنیں','ملان PDF ڈاؤن لوڈ کریں','پنچانگ PDF ڈاؤن لوڈ کریں','میری محفوظ کنڈلیاں','مفت کنڈلی بنانے والا','کنڈلی ملان — مفت','روزانہ راشی پھل','پنچانگ اور مہورت','مہورت تلاش کرنے والا','آج کا پنچانگ','AI جوتشی — مفت چیٹ','جوتش سیکھیں']};
+['brx','doi','gom','mai','sa'].forEach(c=>LABELS[c]=LABELS.hi);
+['ks','sd'].forEach(c=>LABELS[c]=LABELS.ur);
+function applyLabels(v){const arr=LABELS[v];if(!arr)return;const map={};TERMS.forEach((t,i)=>map[t]=arr[i]);
+ const fix=t=>{const k=t.trim();if(map[k])return t.replace(k,map[k]);
+  for(const term of TERMS){if(k.startsWith(term+' ')||k.startsWith(term+'(')||k.includes(' '+term))return t.replace(term,map[term])}
+  return t};
+ document.querySelectorAll('label,button,h2,h3,option,.tab').forEach(e=>{
+  if(e.closest('#lang')||e.id==='lang')return;
+  e.childNodes.forEach(n=>{if(n.nodeType===3&&n.textContent.trim())n.textContent=fix(n.textContent)});
+  if(e.tagName==='OPTION'&&e.childNodes.length===0)e.textContent=fix(e.textContent)})}
+
 const UIKEYS=['kundli','matching','horo','panchang','chat','articles','make'];
 function applyUI(v){const t=UI[v];if(!t)return;UIKEYS.forEach((k,i)=>document.querySelectorAll('[data-i="'+k+'"]').forEach(e=>e.textContent=t[i]));$('heroH').innerHTML=t[7];$('heroP').textContent=t[8];
-document.documentElement.lang=v;document.documentElement.dir=(v==='ur'||v==='sd'||v==='ks')?'rtl':'ltr';}
+applyLabels(v);document.documentElement.lang=v;document.documentElement.dir=(v==='ur'||v==='sd'||v==='ks')?'rtl':'ltr';}
 function savedLang(){try{const m=document.cookie.match(/googtrans=\/en\/([^;]+)/);if(m)return decodeURIComponent(m[1])}catch(e){}
 try{return localStorage.getItem('jyotirLang')||'en'}catch(e){return 'en'}}
 function setGoogCookie(v){const exp=';expires='+new Date(Date.now()+31536e6).toUTCString();
