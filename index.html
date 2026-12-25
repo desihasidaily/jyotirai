@@ -34,11 +34,18 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 .score{font-size:52px;font-family:Fraunces,serif;color:var(--purple)}.pill{display:inline-block;background:#efeaff;color:var(--purple);padding:5px 11px;border-radius:99px;font-weight:700;font-size:13px;margin:3px}
 footer{background:var(--navy);color:#ddd8f5;padding:42px 18px}footer .in{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}footer a{display:block;margin:8px 0}
 .note{font-size:13px;color:var(--mut);line-height:1.6}.gold{color:#9a7425;font-weight:800}
-@media print{header,.hero,.ad,.noprint,footer{display:none!important}body{background:#fff}main{padding:0}}
+.actionbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.actionbar .btn{flex:1;min-width:180px}
+.pdfnote{background:#fff3d6;border:1px solid var(--gold);border-radius:14px;padding:13px 16px;font-weight:700;margin-top:14px}
+details.card summary{cursor:pointer;font-weight:800;color:var(--purple);font-size:18px}
+.brandgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.brandbox{border-radius:16px;padding:22px;text-align:center;border:1px solid var(--line)}
+@media print{header,.hero,.ad,.noprint,footer{display:none!important}body{background:#fff}main{padding:0}
+body.printing main>section,body.printing main>.ad{display:none!important}
+body.printing main>section.print-target{display:block!important}
+body.printing .print-target>*:not(.print-area){display:none!important}}
 </style></head><body>
 <header><div class="nav">
 <a class="logo" href="#top"><svg width="48" height="48" viewBox="0 0 120 120"><circle cx="60" cy="60" r="34" fill="none" stroke="#D6AD55" stroke-width="3" stroke-dasharray="4 5"/><circle cx="60" cy="60" r="17" fill="none" stroke="#D6AD55" stroke-width="3"/><path d="M60 34 L66 54 L86 60 L66 66 L60 86 L54 66 L34 60 L54 54Z" fill="#8067C7"/><circle cx="60" cy="60" r="6" fill="#D6AD55"/></svg><span>Jyotir<b>AI</b><small>ANCIENT WISDOM • POWERED BY AI</small></span></a>
-<nav><a href="#kundli" data-i="kundli">Free Kundli</a><a href="#matching" data-i="matching">Matching</a><a href="#horoscope" data-i="horo">Horoscope</a><a href="#panchang" data-i="panchang">Panchang</a><a href="#chat" data-i="chat">AI Astrologer</a><a href="#articles" data-i="articles">Learn</a></nav>
+<nav><a href="#kundli" data-i="kundli">Free Kundli</a><a href="#matching" data-i="matching">Matching</a><a href="#horoscope" data-i="horo">Horoscope</a><a href="#panchang" data-i="panchang">Panchang</a><a href="#chat" data-i="chat">AI Astrologer</a><a href="#dashboard">My Kundlis</a><a href="#articles" data-i="articles">Learn</a></nav>
 <select class="lang notranslate" id="lang" aria-label="Language"></select>
 </div></header>
 
@@ -57,20 +64,23 @@ footer{background:var(--navy);color:#ddd8f5;padding:42px 18px}footer .in{max-wid
 <section id="kundli"><h2 data-i="kundli">Free Kundli Generator</h2><p class="sub">Enter birth details. Your chart is calculated in your browser (Lahiri ayanamsa) — nothing is uploaded.</p>
 <div class="card"><form id="kform" class="form">
 <label>Full name<input id="kname" placeholder="Your name" required></label>
+<label>Gender<select id="kgender"><option>Male</option><option>Female</option><option>Other</option></select></label>
 <label>Date of birth<input id="kdob" type="date" required></label>
 <label>Time of birth<input id="ktob" type="time" required></label>
 <label>Birth place<select id="kcity"></select></label>
 <label>Latitude<input id="klat" type="number" step="0.0001"></label>
 <label>Longitude<input id="klon" type="number" step="0.0001"></label>
 <div style="align-self:end"><button class="btn" style="width:100%">✦ Generate Free Kundli</button></div>
-</form><p class="note">City not listed? Choose “Custom” and type latitude/longitude (search “latitude longitude + your city”). Time zone: IST (UTC+5:30) is used.</p></div>
+</form><div class="pdfnote">⬇ PDF report: first press “Generate Free Kundli”. Your report will open below with a big gold <b>Download Free PDF Report</b> button at the top and bottom — no payment, no login.</div><p class="note">City not listed? Choose “Custom” and type latitude/longitude (search “latitude longitude + your city”). Time zone: IST (UTC+5:30) is used.</p></div>
 <div id="kresult"></div></section>
 
 <section id="matching"><h2>Kundli Matching — Free</h2><p class="sub">Ashtakoota Guna Milan out of 36, calculated from both Moon signs and Nakshatras.</p>
-<div class="card"><div class="grid">
-<div><h3>Partner 1</h3><label>Name<input id="m1name"></label><br><label>Date<input id="m1dob" type="date"></label><br><label>Time<input id="m1tob" type="time" value="10:00"></label></div>
-<div><h3>Partner 2</h3><label>Name<input id="m2name"></label><br><label>Date<input id="m2dob" type="date"></label><br><label>Time<input id="m2tob" type="time" value="10:00"></label></div>
-</div><p><button class="btn" id="matchBtn">♥ Match Kundlis Free</button></p><div id="mresult"></div></div></section>
+<div class="card noprint-form"><div class="grid">
+<div><h3>👨 Partner 1 — Boy / Male</h3><label>Name<input id="m1name" placeholder="Boy's name"></label><br><label>Gender<select id="m1gender"><option selected>Male</option><option>Female</option><option>Other</option></select></label><br><label>Date of birth<input id="m1dob" type="date"></label><br><label>Time of birth<input id="m1tob" type="time" value="10:00"></label><br><label>Birth place<select id="m1city"></select></label></div>
+<div><h3>👩 Partner 2 — Girl / Female</h3><label>Name<input id="m2name" placeholder="Girl's name"></label><br><label>Gender<select id="m2gender"><option>Male</option><option selected>Female</option><option>Other</option></select></label><br><label>Date of birth<input id="m2dob" type="date"></label><br><label>Time of birth<input id="m2tob" type="time" value="10:00"></label><br><label>Birth place<select id="m2city"></select></label></div>
+</div><p><button class="btn" id="matchBtn">♥ Match Kundlis Free</button></p>
+<div class="pdfnote">⬇ PDF report: after matching, a big gold <b>Download Matching PDF</b> button will appear with the result below — free, no login.</div>
+<div id="mresult"></div></div></section>
 
 <div class="ad">Advertisement</div>
 
@@ -79,7 +89,7 @@ footer{background:var(--navy);color:#ddd8f5;padding:42px 18px}footer .in{max-wid
 <div class="signs" id="signs"></div><div id="hresult" style="margin-top:16px"></div></section>
 
 <section id="panchang"><h2>Panchang & Muhurat</h2>
-<div class="grid"><div class="card"><h3>Today's Panchang</h3><label>Date<input type="date" id="pdate"></label><div id="presult"></div></div>
+<div class="grid"><div class="card"><h3>Today's Panchang</h3><label>Date<input type="date" id="pdate"></label><br><label>Place<select id="pcity"></select></label><div id="presult"></div><p class="actionbar"><button class="btn" id="panchPdf">⬇ Download Panchang PDF</button></p></div>
 <div class="card"><h3>Muhurat Finder</h3><label>Activity<select id="mact"><option>Marriage</option><option>Griha Pravesh (new home)</option><option>Business / Shop opening</option><option>Vehicle purchase</option><option>Naamkaran</option><option>Travel</option></select></label><br><label>Month<input type="month" id="mmonth"></label><p><button class="btn btn2" id="muhBtn">Find Auspicious Days</button></p><div id="muhresult"></div></div></div></section>
 
 <section id="chat"><h2>AI Astrologer — Free Chat</h2><p class="sub">Ask about career, love, money, health, lucky number/colour, dasha or dosha. If you made your Kundli above, answers use your chart.</p>
@@ -93,6 +103,14 @@ footer{background:var(--navy);color:#ddd8f5;padding:42px 18px}footer .in{max-wid
 
 <section id="articles"><h2>Learn Astrology</h2><div class="grid" id="arts"></div></section>
 
+<section id="brand"><h2>JyotirAI Brand Kit</h2><p class="sub">Official logo, icon and social designs — free to download for JyotirAI promotion.</p>
+<div class="brandgrid">
+<div class="brandbox" style="background:var(--navy);color:#fff"><div class="logo" style="justify-content:center">Jyotir<b>AI</b></div><p>Main logo — dark background</p><button class="btn" onclick="downloadLogo('dark')">⬇ Download Logo</button></div>
+<div class="brandbox" style="background:#fff"><div class="logo" style="justify-content:center;color:var(--navy)">Jyotir<b>AI</b></div><p>Main logo — light background</p><button class="btn" onclick="downloadLogo('light')">⬇ Download Logo</button></div>
+<div class="brandbox" style="background:#fff"><div style="font-size:54px;color:var(--gold)">✦</div><p>Icon / App icon / Profile picture</p><button class="btn" onclick="downloadLogo('icon')">⬇ Download Icon</button></div>
+<div class="brandbox" style="background:linear-gradient(135deg,var(--navy),var(--purple));color:#fff"><div class="logo" style="justify-content:center">Jyotir<b>AI</b></div><p>Ancient Wisdom. Powered by AI.</p><p>Social media cover design</p><button class="btn" onclick="downloadLogo('cover')">⬇ Download Cover</button></div>
+</div><p class="note">Colours: Midnight Navy #101329 • Deep Purple #38245F • Royal Gold #D6AD55 • Warm Ivory #FAF8F2 • Charcoal #242333 • Celestial Violet #8067C7. Typography: Fraunces headings + Inter body.</p></section>
+
 <section id="about"><h2>About JyotirAI</h2><div class="card"><p><b>JyotirAI (ज्योतिरAI)</b> — <span class="gold">Ancient Wisdom. Powered by AI.</span> Jyotir means light and knowledge; AI is modern technology. Every feature is completely free: Kundli, matching, horoscope, Panchang, Dasha, Dosha, Muhurat, AI chat and PDF reports. We earn only from advertisements. No subscriptions, no premium memberships, no paid reports, no payment gateway, no donations.</p>
 <p class="note">Astrology is for guidance and self-reflection. Planetary positions here are calculated with standard astronomical formulas in your browser and are approximate; for major life, medical, legal or financial decisions, consult qualified professionals. Birth time accuracy strongly affects Lagna.</p></div></section>
 
@@ -105,8 +123,9 @@ footer{background:var(--navy);color:#ddd8f5;padding:42px 18px}footer .in{max-wid
 <div><div class="logo">Jyotir<b>AI</b></div><p>Ancient Wisdom. Powered by AI.<br>प्राचीन ज्योतिष, आधुनिक तकनीक।</p></div>
 <div><b>Free Features</b><a href="#kundli">Free Kundli</a><a href="#matching">Kundli Matching</a><a href="#horoscope">Horoscope</a><a href="#panchang">Panchang & Muhurat</a><a href="#chat">AI Astrologer</a></div>
 <div><b>Company</b><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms</a></div>
-<div><b>Language</b><p class="note" style="color:#cfc9ee">23 languages: English + all 22 Eighth-Schedule languages. Pick your language at the top — the full page translates. (Language fix v2)</p><div id="google_translate_element"></div></div>
-</div><p style="text-align:center;color:#9d97c4">© 2026 JyotirAI • Free for everyone • Ads only</p></footer>
+<div><b>Language</b><p class="note" style="color:#cfc9ee">23 languages: English + all 22 Eighth-Schedule languages. Pick your language at the top — the full page translates. (Complete fill-up v3: Male/Female, birth place, PDF everywhere)</p><div id="google_translate_element"></div></div>
+</div><details style="max-width:1180px;margin:18px auto"><summary style="cursor:pointer;font-weight:800">Admin — Ad Settings (this device)</summary><p>Show advertisement boxes <button class="btn btn3" id="adToggle">On / Off</button></p><p class="note" style="color:#cfc9ee">Admin setting saved only in this browser. JyotirAI is free for users; revenue is advertisements only. No subscription, premium, paid report, payment gateway or donation.</p></details>
+<p style="text-align:center;color:#9d97c4">© 2026 JyotirAI • Free for everyone • Ads only</p></footer>
 <script>
 const $=id=>document.getElementById(id), D2R=Math.PI/180, norm=x=>((x%360)+360)%360;
 const SIGNS=["Mesha (Aries)","Vrishabha (Taurus)","Mithuna (Gemini)","Karka (Cancer)","Simha (Leo)","Kanya (Virgo)","Tula (Libra)","Vrishchika (Scorpio)","Dhanu (Sagittarius)","Makara (Capricorn)","Kumbha (Aquarius)","Meena (Pisces)"];
@@ -147,7 +166,40 @@ function nakOf(l){const i=Math.floor(l/(360/27));return{i,name:NAK[i],pada:Math.
 function dashas(c){const nk=nakOf(c.sid.Moon);let idx=DASHA.findIndex(x=>x[0]===nk.lord);let start=new Date(c.date);let bal=DASHA[idx][1]*(1-nk.frac);const out=[];
 for(let k=0;k<9;k++){const[planet,years]=DASHA[(idx+k)%9];const yrs=k===0?bal:years;const end=new Date(start.getTime()+yrs*365.25*864e5);out.push({planet,start:new Date(start),end});start=end}return out}
 const HOUSE_MEAN=["Self, body, personality","Wealth, speech, family","Courage, siblings, skills","Home, mother, comfort","Children, intelligence, romance","Health, debts, daily work","Marriage, partnerships","Longevity, transformation","Luck, dharma, father","Career, status, karma","Gains, friends, income","Expenses, spirituality, foreign"];
-let current=null,currentName='';
+let current=null,currentName='',currentMeta={},lastMatch=null,lastHoro=null,lastPanch=null,lastMuh=null,lastSign=null;
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function pdfSafe(t){return String(t).replace(/[\u2013\u2014]/g,'-').replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/[^\x20-\x7E]/g,'').replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)')}
+function downloadPDF(title,lines,filename){
+ const wrapped=[];lines.forEach(l=>{let t=String(l);if(!t){wrapped.push('');return}while(t.length>92){let cut=t.lastIndexOf(' ',92);if(cut<40)cut=92;wrapped.push(t.slice(0,cut));t=t.slice(cut).trim()}wrapped.push(t)});
+ const pages=[];for(let i=0;i<wrapped.length;i+=42)pages.push(wrapped.slice(i,i+42));
+ let objs=[];const add=o=>{objs.push(o);return objs.length};
+ const fontId=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');
+ const boldId=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>');
+ const pageIds=[];
+ pages.forEach((pg,pi)=>{
+   let stream='BT /F2 20 Tf 50 790 Td ('+pdfSafe('JyotirAI')+') Tj ET\n';
+   stream+='BT /F1 10 Tf 50 772 Td ('+pdfSafe('Ancient Wisdom. Powered by AI. | Free report - desihasidaily.github.io/jyotirai')+') Tj ET\n';
+   stream+='BT /F2 15 Tf 50 742 Td ('+pdfSafe(title)+') Tj ET\n';
+   let y=716;pg.forEach(l=>{const bold=/^[A-Z][A-Za-z ]+:$/.test(l)||l.startsWith('==');stream+='BT /'+(bold?'F2':'F1')+' 11 Tf 50 '+y+' Td ('+pdfSafe(l)+') Tj ET\n';y-=16});
+   stream+='BT /F1 9 Tf 50 36 Td ('+pdfSafe('Page '+(pi+1)+' of '+pages.length+' | JyotirAI free report. Astrology is guidance only.')+') Tj ET\n';
+   const cid=add('<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream');
+   const pid=add('<< /Type /Page /Parent PAGES /MediaBox [0 0 595 842] /Contents '+cid+' 0 R /Resources << /Font << /F1 '+fontId+' 0 R /F2 '+boldId+' 0 R >> >> >>');
+   pageIds.push(pid)});
+ const pagesId=add('<< /Type /Pages /Kids ['+pageIds.map(i=>i+' 0 R').join(' ')+'] /Count '+pageIds.length+' >>');
+ objs=objs.map(o=>o.replace('PAGES',pagesId+' 0 R'));
+ const catalogId=add('<< /Type /Catalog /Pages '+pagesId+' 0 R >>');
+ let out='%PDF-1.4\n';const offsets=[];
+ objs.forEach((o,i)=>{offsets[i]=out.length;out+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});
+ const xref=out.length;out+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n';
+ offsets.forEach(off=>{out+=String(off).padStart(10,'0')+' 00000 n \n'});
+ out+='trailer << /Size '+(objs.length+1)+' /Root '+catalogId+' 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'application/pdf'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+window.shareText=async(t)=>{try{if(navigator.share)await navigator.share({title:'JyotirAI',text:t,url:location.href});else{await navigator.clipboard.writeText(t+' '+location.href);alert('Copied. Paste it anywhere to share.')}}catch(e){}};
+window.printOnly=id=>{document.querySelectorAll('main>section').forEach(x=>x.classList.remove('print-target'));const el=$(id);const sec=el.closest('section');sec.classList.add('print-target');el.classList.add('print-area');document.body.classList.add('printing');window.print();setTimeout(()=>{document.body.classList.remove('printing');sec.classList.remove('print-target');el.classList.remove('print-area')},500)};
+window.downloadLogo=kind=>{const dark=kind!=='light';const w=kind==='cover'?1200:kind==='icon'?512:900,h=kind==='cover'?630:kind==='icon'?512:300;
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="100%" height="100%" fill="${dark?'#101329':'#FAF8F2'}"/><circle cx="${w/2}" cy="${h/2-40}" r="70" fill="none" stroke="#D6AD55" stroke-width="6" stroke-dasharray="8 10"/><path d="M${w/2} ${h/2-100} L${w/2+16} ${h/2-56} L${w/2+60} ${h/2-40} L${w/2+16} ${h/2-24} L${w/2} ${h/2+20} L${w/2-16} ${h/2-24} L${w/2-60} ${h/2-40} L${w/2-16} ${h/2-56}Z" fill="#8067C7"/>${kind==='icon'?'':`<text x="50%" y="${h/2+70}" text-anchor="middle" font-family="Georgia" font-size="64" font-weight="bold" fill="${dark?'#ffffff':'#101329'}">Jyotir<tspan fill="#D6AD55">AI</tspan></text><text x="50%" y="${h/2+108}" text-anchor="middle" font-family="Arial" font-size="20" letter-spacing="4" fill="#D6AD55">ANCIENT WISDOM. POWERED BY AI.</text>`}</svg>`;
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));a.download='jyotirai-'+kind+'.svg';a.click()};
+
 function planetHouse(c,p){return (Math.floor(c.sid[p]/30)-c.lagnaSign+12)%12+1}
 function chartSVG(c,style){const byHouse={};Object.keys(c.sid).forEach(p=>{const h=planetHouse(c,p);(byHouse[h]=byHouse[h]||[]).push(p.slice(0,2))});
 const cell=(x,y,w,h,sign,house)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${house===1?'#fff3d6':'#fff'}" stroke="#38245F"/><text x="${x+6}" y="${y+18}" font-size="13" fill="#8067C7" font-weight="bold">${sign+1}</text><text x="${x+w/2}" y="${y+h/2+6}" text-anchor="middle" font-size="15" font-weight="bold" fill="#101329">${(byHouse[house]||[]).join(' ')}</text>${house===1?`<text x="${x+w/2}" y="${y+h-8}" text-anchor="middle" font-size="11" fill="#9a7425">LAGNA</text>`:''}`;
@@ -172,13 +224,15 @@ out.push({name:'Kaal Sarp Dosha',txt:kaal?'All planets lie on one side of the Ra
 const moonSign=Math.floor(c.sid.Moon/30),satSign=Math.floor(c.sid.Saturn/30);const diff=(satSign-moonSign+12)%12;
 out.push({name:'Shani Sade Sati (current)',txt:[11,0,1].includes(diff)?`Saturn is currently transiting ${diff===11?'12th':diff===0?'over your Moon sign':'2nd'} from your Moon sign — Sade Sati phase. Remedy: discipline, service, Hanuman Chalisa on Saturdays.`:'Saturn is not in Sade Sati position from your Moon sign right now.'});
 return out}
-function renderKundli(name,c){current=c;currentName=name;const moon=c.sid.Moon,nk=nakOf(moon),ds=dashas(c),now=new Date();
+function renderKundli(name,c,meta){current=c;currentName=name;currentMeta=meta||currentMeta;const moon=c.sid.Moon,nk=nakOf(moon),ds=dashas(c),now=new Date();
 const curDasha=ds.find(d=>now>=d.start&&now<d.end)||ds[0];
 const rows=Object.keys(c.sid).map(p=>{const l=c.sid[p];return`<tr><td><b>${p}</b></td><td>${SYM[Math.floor(l/30)]} ${SIGNS[Math.floor(l/30)]}</td><td>${fmtDeg(l)}</td><td>${planetHouse(c,p)}</td><td>${nakOf(l).name}</td></tr>`}).join('');
 const houses=HOUSE_MEAN.map((m,i)=>{const sign=(c.lagnaSign+i)%12;const pls=Object.keys(c.sid).filter(p=>planetHouse(c,p)===i+1);return`<tr><td>${i+1}</td><td>${SIGNS[sign]}</td><td>${LORD[sign]}</td><td>${pls.join(', ')||'—'}</td><td>${m}</td></tr>`}).join('');
 $('kresult').innerHTML=`<div class="card" style="margin-top:18px" id="report">
 <div style="text-align:center"><div class="logo" style="justify-content:center;color:var(--navy)">Jyotir<b>AI</b></div><p class="note">Free Vedic Kundli Report • Ancient Wisdom. Powered by AI.</p></div>
-<h3 style="text-align:center;font-size:24px">${name}</h3>
+<h3 style="text-align:center;font-size:24px">${esc(name)}</h3>
+<p style="text-align:center"><span class="pill">${esc(currentMeta.gender||'')}</span><span class="pill">Born: ${esc(currentMeta.dob||'')} ${esc(currentMeta.tob||'')}</span><span class="pill">Place: ${esc(currentMeta.place||'')}</span></p>
+<p class="actionbar noprint"><button class="btn" onclick="kundliPDF()">⬇ Download Free PDF Report</button><button class="btn btn2" onclick="saveKundli()">💾 Save Kundli Free</button><button class="btn btn3" onclick="shareText('My free JyotirAI Kundli: Lagna ${SIGNS[c.lagnaSign]}, Rashi ${SIGNS[Math.floor(moon/30)]}')">Share</button></p>
 <p style="text-align:center"><span class="pill">Lagna: ${SIGNS[c.lagnaSign]}</span><span class="pill">Rashi (Moon): ${SIGNS[Math.floor(moon/30)]}</span><span class="pill">Nakshatra: ${nk.name} Pada ${nk.pada}</span><span class="pill">Current Dasha: ${curDasha.planet}</span></p>
 <div class="tabs noprint"><button class="tab on" onclick="setChart('North',this)">North Indian</button><button class="tab" onclick="setChart('South',this)">South Indian</button><button class="tab" onclick="setChart('East',this)">East Indian</button></div>
 <div class="chartwrap"><div id="chartBox">${chartSVG(c,'North')}</div>
@@ -187,12 +241,25 @@ $('kresult').innerHTML=`<div class="card" style="margin-top:18px" id="report">
 <h3>Vimshottari Dasha</h3><table><tr><th>Dasha</th><th>From</th><th>To</th></tr>${ds.map(d=>`<tr${d===curDasha?' style="background:#fff3d6;font-weight:bold"':''}><td>${d.planet}${d===curDasha?' ← running':''}</td><td>${d.start.toDateString()}</td><td>${d.end.toDateString()}</td></tr>`).join('')}</table>
 <h3>Dosha Analysis</h3>${dosha(c).map(d=>`<p><b>${d.name}:</b> ${d.txt}</p>`).join('')}
 <h3>House Analysis</h3><table><tr><th>House</th><th>Sign</th><th>Lord</th><th>Planets</th><th>Meaning</th></tr>${houses}</table>
-<p class="noprint" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" onclick="window.print()">⬇ Download Free PDF Report</button><button class="btn btn2" onclick="saveKundli()">💾 Save Kundli Free</button><a class="btn btn3" href="#chat">Ask AI Astrologer</a></p>
-<p class="note">PDF tip: in the print window choose “Save as PDF”. Report generated free by JyotirAI.</p></div>`;
+<h3>Navamsa (D9) Chart</h3><p>${Object.keys(c.sid).map(p=>{const d9=Math.floor(norm(c.sid[p]*9)/30);return `<span class="pill">${p}: ${SIGNS[d9]}</span>`}).join('')}</p>
+<h3>Life Guidance Summary</h3><p><b>Personality:</b> ${SIGNS[c.lagnaSign]} Lagna. <b>Mind:</b> Moon in ${SIGNS[Math.floor(moon/30)]}, ${nk.name} Nakshatra. <b>Career:</b> 10th house ${SIGNS[(c.lagnaSign+9)%12]}, Saturn in house ${planetHouse(c,'Saturn')}. <b>Marriage:</b> 7th house ${SIGNS[(c.lagnaSign+6)%12]}, Venus in house ${planetHouse(c,'Venus')}. <b>Current period:</b> ${curDasha.planet} Mahadasha until ${curDasha.end.toDateString()}.</p>
+<h3>Simple Remedies</h3><p>Respect parents and teachers, keep one weekly fast or simple food day if health permits, donate food on your running-dasha planet's day, and chant Om Namah Shivaya 108 times on Mondays. Remedies are traditional guidance, not a guarantee.</p>
+<p class="actionbar noprint"><button class="btn" onclick="kundliPDF()">⬇ Download Free PDF Report</button><button class="btn btn2" onclick="saveKundli()">💾 Save Kundli Free</button><a class="btn btn3" href="#chat">Ask AI Astrologer</a><button class="btn btn3" onclick="printOnly('kresult')">Print Report</button></p>
+<p class="note">PDF downloads directly as a file — no print window needed. Report generated free by JyotirAI.</p></div>`;
 $('kresult').scrollIntoView({behavior:'smooth'})}
 window.setChart=(style,btn)=>{document.querySelectorAll('#kresult .tab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');$('chartBox').innerHTML=chartSVG(current,style)};
-window.saveKundli=()=>{const arr=JSON.parse(localStorage.getItem('jyotirai_saved')||'[]');arr.push({name:currentName,lagna:SIGNS[current.lagnaSign],rashi:SIGNS[Math.floor(current.sid.Moon/30)],nak:nakOf(current.sid.Moon).name,when:new Date().toLocaleDateString()});localStorage.setItem('jyotirai_saved',JSON.stringify(arr));renderSaved();alert('Saved free in your dashboard below.')};
-function renderSaved(){const arr=JSON.parse(localStorage.getItem('jyotirai_saved')||'[]');$('saved').innerHTML=arr.length?arr.map((s,i)=>`<div class="card"><h3>${s.name}</h3><p>Lagna: ${s.lagna}<br>Rashi: ${s.rashi}<br>Nakshatra: ${s.nak}<br><span class="note">Saved ${s.when}</span></p><button class="btn btn3" onclick="delSaved(${i})">Delete</button></div>`).join(''):'<div class="card">No saved Kundli yet. Generate one above and press Save.</div>'}
+window.kundliPDF=()=>{const c=current,moon=c.sid.Moon,nk=nakOf(moon),ds=dashas(c);
+const lines=['Name: '+currentName,'Gender: '+(currentMeta.gender||'-'),'Date of birth: '+(currentMeta.dob||'-'),'Time of birth: '+(currentMeta.tob||'-'),'Birth place: '+(currentMeta.place||'-'),'',
+'Lagna: '+SIGNS[c.lagnaSign],'Rashi (Moon sign): '+SIGNS[Math.floor(moon/30)],'Nakshatra: '+nk.name+' Pada '+nk.pada,'',
+'Planetary Positions:'];Object.keys(c.sid).forEach(p=>lines.push(p+': '+SIGNS[Math.floor(c.sid[p]/30)]+' '+fmtDeg(c.sid[p])+', House '+planetHouse(c,p)+', '+nakOf(c.sid[p]).name));
+lines.push('','Vimshottari Dasha:');ds.forEach(d=>lines.push(d.planet+': '+d.start.toDateString()+' to '+d.end.toDateString()));
+lines.push('','Dosha Analysis:');dosha(c).forEach(d=>lines.push(d.name+': '+d.txt));
+lines.push('','House Analysis:');HOUSE_MEAN.forEach((m,i)=>lines.push('House '+(i+1)+' '+SIGNS[(c.lagnaSign+i)%12]+' - '+m));
+lines.push('','Navamsa (D9): '+Object.keys(c.sid).map(p=>p+' '+SIGNS[Math.floor(norm(c.sid[p]*9)/30)]).join(', '));
+downloadPDF('Free Vedic Kundli Report',lines,'JyotirAI-Kundli-'+(currentName||'report').replace(/[^a-z0-9]+/gi,'-')+'.pdf')};
+window.saveKundli=()=>{const arr=JSON.parse(localStorage.getItem('jyotirai_saved')||'[]');arr.push({name:currentName,meta:currentMeta,lagna:SIGNS[current.lagnaSign],rashi:SIGNS[Math.floor(current.sid.Moon/30)],nak:nakOf(current.sid.Moon).name,when:new Date().toLocaleDateString()});localStorage.setItem('jyotirai_saved',JSON.stringify(arr));renderSaved();alert('Saved free in My Saved Kundlis below. You can reopen and download its PDF anytime.')};
+function renderSaved(){const arr=JSON.parse(localStorage.getItem('jyotirai_saved')||'[]');$('saved').innerHTML=arr.length?arr.map((s,i)=>`<div class="card"><h3>${esc(s.name)}</h3><p>${esc(s.meta?.gender||'')} ${esc(s.meta?.dob||'')} ${esc(s.meta?.place||'')}<br>Lagna: ${s.lagna}<br>Rashi: ${s.rashi}<br>Nakshatra: ${s.nak}<br><span class="note">Saved ${s.when}</span></p><p class="actionbar">${s.meta?`<button class="btn" onclick="openSaved(${i})">Open Kundli</button><button class="btn btn2" onclick="openSaved(${i},true)">⬇ PDF</button>`:''}<button class="btn btn3" onclick="delSaved(${i})">Delete</button></p></div>`).join(''):'<div class="card">No saved Kundli yet. Generate one above and press Save.</div>'}
+window.openSaved=(i,pdf)=>{const s=JSON.parse(localStorage.getItem('jyotirai_saved')||'[]')[i];if(!s||!s.meta)return;const m=s.meta;const d=new Date(m.dob+'T'+m.tob+':00+05:30');renderKundli(s.name,chart(d,m.lat,m.lon),m);if(pdf)setTimeout(kundliPDF,300)};
 window.delSaved=i=>{const arr=JSON.parse(localStorage.getItem('jyotirai_saved')||'[]');arr.splice(i,1);localStorage.setItem('jyotirai_saved',JSON.stringify(arr));renderSaved()};
 // Matching (Ashtakoota simplified traditional tables)
 const VARNA=[1,2,3,0,1,2,3,0,1,2,3,0]; // sign->varna rank approx
@@ -217,7 +284,11 @@ function seedRand(s){let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCod
 const AREAS=[['Career','A pending task moves forward. Show your work calmly; a senior notices consistency more than speed.'],['Money','Small gains are possible, but avoid lending money today. Review one old expense.'],['Love','A kind, honest conversation removes a misunderstanding. Listen before replying.'],['Health','Energy improves with sleep, water and a morning walk. Do not ignore acidity or back pain.'],['Family','A family member needs your time more than advice. A shared meal brings peace.'],['Study','Concentration is strong in short focused sessions. Revise old notes today.']];
 function horoscope(sign){const d=new Date();const key=hPeriod==='Daily'?d.toDateString():hPeriod==='Weekly'?'W'+d.getFullYear()+Math.floor(d.getDate()/7)+d.getMonth():'M'+d.getFullYear()+d.getMonth();
 const r=seedRand(sign+key);const picks=[...AREAS].sort(()=>r()-.5).slice(0,3);
-return`<div class="card"><h3>${SYM[sign]} ${SIGNS[sign]} — ${hPeriod} Horoscope</h3>${picks.map(p=>`<p><b>${p[0]}:</b> ${p[1]}</p>`).join('')}<p><span class="pill">Lucky number: ${1+Math.floor(r()*9)}</span><span class="pill">Lucky colour: ${['Gold','White','Green','Orange','Blue','Pink','Yellow'][Math.floor(r()*7)]}</span><span class="pill">Rating: ${'★'.repeat(3+Math.floor(r()*3))}</span></p></div>`}
+const lucky=1+Math.floor(r()*9),colour=['Gold','White','Green','Orange','Blue','Pink','Yellow'][Math.floor(r()*7)],rating=3+Math.floor(r()*3);
+lastHoro={sign,period:hPeriod,picks,lucky,colour,rating};lastSign=sign;
+return`<div class="card"><h3>${SYM[sign]} ${SIGNS[sign]} — ${hPeriod} Horoscope</h3>${picks.map(p=>`<p><b>${p[0]}:</b> ${p[1]}</p>`).join('')}<p><span class="pill">Lucky number: ${lucky}</span><span class="pill">Lucky colour: ${colour}</span><span class="pill">Rating: ${'★'.repeat(rating)}</span></p><p class="actionbar"><button class="btn" onclick="horoPDF()">⬇ Download Horoscope PDF</button><button class="btn btn3" onclick="shareText('My JyotirAI ${hPeriod} horoscope for ${SIGNS[sign]}')">Share</button></p></div>`}
+window.horoPDF=()=>{if(!lastHoro){alert('First tap your sign, then download the PDF.');return}const h=lastHoro;
+downloadPDF(h.period+' Horoscope - '+SIGNS[h.sign],[...h.picks.map(p=>p[0]+': '+p[1]),'','Lucky number: '+h.lucky,'Lucky colour: '+h.colour,'Rating: '+h.rating+' / 5'],'JyotirAI-Horoscope.pdf')};
 // Panchang
 const TITHI=['Pratipada','Dwitiya','Tritiya','Chaturthi','Panchami','Shashthi','Saptami','Ashtami','Navami','Dashami','Ekadashi','Dwadashi','Trayodashi','Chaturdashi','Purnima/Amavasya'];
 const YOGA=['Vishkumbha','Priti','Ayushman','Saubhagya','Shobhana','Atiganda','Sukarma','Dhriti','Shula','Ganda','Vriddhi','Dhruva','Vyaghata','Harshana','Vajra','Siddhi','Vyatipata','Variyana','Parigha','Shiva','Siddha','Sadhya','Shubha','Shukla','Brahma','Indra','Vaidhriti'];
@@ -241,29 +312,62 @@ if(/foreign|abroad|visa|travel/.test(q))return base+`Foreign connection is seen 
 if(/hi|hello|namaste/.test(q))return '🙏 Namaste! Ask me about career, love, money, health, lucky number, dasha or dosha.';
 return base+`For “${q}”, look at the running dasha and the house connected with your question. Steady effort, honest conduct and patience are strongly supported. Ask me specifically about career, love, money, health, dasha or dosha for a deeper answer.`}
 // Init UI
-$('kcity').innerHTML=CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
+['kcity','m1city','m2city','pcity'].forEach(id=>{$(id).innerHTML=CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('')});
 const setCity=()=>{const c=CITIES[$('kcity').value];$('klat').value=c[1];$('klon').value=c[2]};$('kcity').onchange=setCity;setCity();
-$('kform').onsubmit=e=>{e.preventDefault();const d=new Date($('kdob').value+'T'+$('ktob').value+':00+05:30');renderKundli($('kname').value.trim(),chart(d,parseFloat($('klat').value),parseFloat($('klon').value)))};
+$('kform').onsubmit=e=>{e.preventDefault();const lat=parseFloat($('klat').value),lon=parseFloat($('klon').value);
+if(new Date($('kdob').value)>new Date()){alert('Date of birth cannot be in the future.');return}
+if(!(lat>=-90&&lat<=90&&lon>=-180&&lon<=180)){alert('Please enter valid latitude (-90 to 90) and longitude (-180 to 180).');return}
+const d=new Date($('kdob').value+'T'+$('ktob').value+':00+05:30');
+renderKundli($('kname').value.trim(),chart(d,lat,lon),{gender:$('kgender').value,dob:$('kdob').value,tob:$('ktob').value,place:CITIES[$('kcity').value][0],lat,lon})};
 $('matchBtn').onclick=()=>{if(!$('m1dob').value||!$('m2dob').value){alert('Please fill both birth dates.');return}
-const c1=chart(new Date($('m1dob').value+'T'+($('m1tob').value||'10:00')+':00+05:30'),28.6,77.2),c2=chart(new Date($('m2dob').value+'T'+($('m2tob').value||'10:00')+':00+05:30'),28.6,77.2);
-const m=matchScore(c1,c2);const verdict=m.total>=28?'Excellent match 🌟':m.total>=21?'Good match — marriage is traditionally recommended ✅':m.total>=18?'Average — consult an astrologer for remedies':'Low score — detailed chart matching is strongly advised';
-$('mresult').innerHTML=`<p class="score">${m.total} / 36</p><p><b>${verdict}</b></p><table><tr><th>Koota</th><th>Score</th><th>Meaning</th></tr>${m.parts.map(p=>`<tr><td>${p.name}</td><td>${p.got}/${p.max}</td><td>${p.note}</td></tr>`).join('')}</table><p class="note">Moon signs: ${SIGNS[Math.floor(c1.sid.Moon/30)]} & ${SIGNS[Math.floor(c2.sid.Moon/30)]} • Nakshatras: ${nakOf(c1.sid.Moon).name} & ${nakOf(c2.sid.Moon).name}</p>`};
+const city1=CITIES[$('m1city').value],city2=CITIES[$('m2city').value];
+const p1={name:$('m1name').value.trim()||'Partner 1',gender:$('m1gender').value,dob:$('m1dob').value,tob:$('m1tob').value||'10:00',place:city1[0]};
+const p2={name:$('m2name').value.trim()||'Partner 2',gender:$('m2gender').value,dob:$('m2dob').value,tob:$('m2tob').value||'10:00',place:city2[0]};
+const c1=chart(new Date(p1.dob+'T'+p1.tob+':00+05:30'),city1[1],city1[2]),c2=chart(new Date(p2.dob+'T'+p2.tob+':00+05:30'),city2[1],city2[2]);
+const m=matchScore(c1,c2);const verdict=m.total>=28?'Excellent match':m.total>=21?'Good match - marriage is traditionally recommended':m.total>=18?'Average - consult an astrologer for remedies':'Low score - detailed chart matching is strongly advised';
+const mang=c=>dosha(c)[0].txt;lastMatch={p1,p2,c1,c2,m,verdict};
+$('mresult').innerHTML=`<div id="matchReport"><h3 style="text-align:center">${esc(p1.name)} (${esc(p1.gender)}) ♥ ${esc(p2.name)} (${esc(p2.gender)})</h3>
+<p style="text-align:center"><span class="pill">${esc(p1.name)}: ${esc(p1.dob)} ${esc(p1.tob)}, ${esc(p1.place)}</span><span class="pill">${esc(p2.name)}: ${esc(p2.dob)} ${esc(p2.tob)}, ${esc(p2.place)}</span></p>
+<p class="score" style="text-align:center">${m.total} / 36</p><p style="text-align:center"><b>${verdict}</b></p>
+<p class="actionbar noprint"><button class="btn" onclick="matchPDF()">⬇ Download Matching PDF</button><button class="btn btn2" onclick="shareText('JyotirAI Kundli Matching: ${m.total}/36 - ${verdict}')">Share Result</button><button class="btn btn3" onclick="printOnly('mresult')">Print</button></p>
+<table><tr><th>Koota</th><th>Score</th><th>Meaning</th></tr>${m.parts.map(p=>`<tr><td>${p.name}</td><td>${p.got}/${p.max}</td><td>${p.note}</td></tr>`).join('')}</table>
+<p><b>${esc(p1.name)}:</b> Lagna ${SIGNS[c1.lagnaSign]}, Moon ${SIGNS[Math.floor(c1.sid.Moon/30)]}, Nakshatra ${nakOf(c1.sid.Moon).name}.<br><b>${esc(p2.name)}:</b> Lagna ${SIGNS[c2.lagnaSign]}, Moon ${SIGNS[Math.floor(c2.sid.Moon/30)]}, Nakshatra ${nakOf(c2.sid.Moon).name}.</p>
+<h3>Manglik Check (both)</h3><p><b>${esc(p1.name)}:</b> ${mang(c1)}<br><b>${esc(p2.name)}:</b> ${mang(c2)}</p>
+<h3>Remedies & Advice</h3><p>${m.total>=21?'Score is traditionally acceptable. Still check Manglik, health, family values and mutual consent before marriage.':'Do not decide only from this score. Traditional remedies include Vishnu/Hanuman worship, matching detailed charts with a trusted astrologer, and checking Nadi/Bhakoot cancellation rules.'}</p></div>`;
+$('mresult').scrollIntoView({behavior:'smooth'})};
+window.matchPDF=()=>{if(!lastMatch){alert('First match the Kundlis, then download the PDF.');return}const{p1,p2,c1,c2,m,verdict}=lastMatch;
+const lines=['Partner 1: '+p1.name+' ('+p1.gender+')','Born: '+p1.dob+' '+p1.tob+', '+p1.place,'Lagna: '+SIGNS[c1.lagnaSign]+', Moon: '+SIGNS[Math.floor(c1.sid.Moon/30)]+', Nakshatra: '+nakOf(c1.sid.Moon).name,'',
+'Partner 2: '+p2.name+' ('+p2.gender+')','Born: '+p2.dob+' '+p2.tob+', '+p2.place,'Lagna: '+SIGNS[c2.lagnaSign]+', Moon: '+SIGNS[Math.floor(c2.sid.Moon/30)]+', Nakshatra: '+nakOf(c2.sid.Moon).name,'',
+'Guna Milan Score: '+m.total+' / 36','Verdict: '+verdict,'','Ashtakoota Details:'];
+m.parts.forEach(p=>lines.push(p.name+': '+p.got+'/'+p.max+' - '+p.note));
+lines.push('','Manglik Check:',p1.name+': '+dosha(c1)[0].txt,p2.name+': '+dosha(c2)[0].txt);
+downloadPDF('Free Kundli Matching Report',lines,'JyotirAI-Matching-'+p1.name.replace(/[^a-z0-9]+/gi,'-')+'-'+p2.name.replace(/[^a-z0-9]+/gi,'-')+'.pdf')};
 $('signs').innerHTML=SIGNS.map((s,i)=>`<div class="card sign" onclick="document.getElementById('hresult').innerHTML=horoscope(${i})"><div class="sym">${SYM[i]}</div><b>${s}</b></div>`).join('');
-document.querySelectorAll('#hTabs .tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('#hTabs .tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');hPeriod=b.dataset.p});
+document.querySelectorAll('#hTabs .tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('#hTabs .tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');hPeriod=b.dataset.p;if(lastSign!==null)$('hresult').innerHTML=horoscope(lastSign)});
 const showPanchang=()=>{const d=$('pdate').value?new Date($('pdate').value+'T12:00:00'):new Date();const p=panchang(d);
-$('presult').innerHTML=`<table><tr><td><b>Tithi</b></td><td>${p.paksha}, ${p.tithi}</td></tr><tr><td><b>Nakshatra</b></td><td>${p.nak}</td></tr><tr><td><b>Yoga</b></td><td>${p.yoga}</td></tr><tr><td><b>Karana</b></td><td>${p.karana}</td></tr><tr><td><b>Sun / Moon sign</b></td><td>${p.sunSign} / ${p.moonSign}</td></tr><tr><td><b>Rahu Kaal</b></td><td>${p.rahuKaal} (avoid new beginnings)</td></tr></table>`};
-$('pdate').value=new Date().toISOString().slice(0,10);$('pdate').onchange=showPanchang;showPanchang();
+lastPanch={date:d,place:CITIES[$('pcity').value][0],p};
+const lat=CITIES[$('pcity').value][1],decl=-23.44*Math.cos((360/365*(Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)+10))*D2R);
+const cosH=Math.max(-1,Math.min(1,-Math.tan(lat*D2R)*Math.tan(decl*D2R)));const dayH=2*Math.acos(cosH)/D2R/15;
+const fmtT=h=>{const hh=Math.floor(h),mm=Math.round((h-hh)*60);return ((hh+11)%12+1)+':'+String(mm).padStart(2,'0')+' '+(hh>=12?'PM':'AM')};
+lastPanch.sunrise=fmtT(12-dayH/2);lastPanch.sunset=fmtT(12+dayH/2);
+$('presult').innerHTML=`<table><tr><td><b>Place</b></td><td>${esc(lastPanch.place)}</td></tr><tr><td><b>Sunrise / Sunset (approx)</b></td><td>${lastPanch.sunrise} / ${lastPanch.sunset}</td></tr><tr><td><b>Tithi</b></td><td>${p.paksha}, ${p.tithi}</td></tr><tr><td><b>Nakshatra</b></td><td>${p.nak}</td></tr><tr><td><b>Yoga</b></td><td>${p.yoga}</td></tr><tr><td><b>Karana</b></td><td>${p.karana}</td></tr><tr><td><b>Sun / Moon sign</b></td><td>${p.sunSign} / ${p.moonSign}</td></tr><tr><td><b>Rahu Kaal</b></td><td>${p.rahuKaal} (avoid new beginnings)</td></tr></table>`};
+$('pdate').value=new Date().toISOString().slice(0,10);$('pdate').onchange=showPanchang;$('pcity').onchange=showPanchang;showPanchang();
+$('panchPdf').onclick=()=>{if(!lastPanch)return;const p=lastPanch.p;downloadPDF('Daily Panchang',[ 'Date: '+lastPanch.date.toDateString(),'Place: '+lastPanch.place,'Sunrise: '+lastPanch.sunrise,'Sunset: '+lastPanch.sunset,'Tithi: '+p.paksha+', '+p.tithi,'Nakshatra: '+p.nak,'Yoga: '+p.yoga,'Karana: '+p.karana,'Sun sign: '+p.sunSign,'Moon sign: '+p.moonSign,'Rahu Kaal: '+p.rahuKaal],'JyotirAI-Panchang.pdf')};
 $('mmonth').value=new Date().toISOString().slice(0,7);
 $('muhBtn').onclick=()=>{const[y,m]=$('mmonth').value.split('-').map(Number);const goodNak={Marriage:['Rohini','Mrigashira','Magha','Uttara Phalguni','Hasta','Swati','Anuradha','Mula','Uttara Ashadha','Uttara Bhadrapada','Revati'],'Griha Pravesh (new home)':['Rohini','Mrigashira','Uttara Phalguni','Hasta','Chitra','Swati','Anuradha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Uttara Bhadrapada','Revati'],'Business / Shop opening':['Ashwini','Rohini','Mrigashira','Pushya','Uttara Phalguni','Hasta','Chitra','Swati','Anuradha','Uttara Ashadha','Shravana','Revati'],'Vehicle purchase':['Ashwini','Mrigashira','Punarvasu','Pushya','Hasta','Chitra','Swati','Anuradha','Shravana','Dhanishta','Revati'],Naamkaran:['Ashwini','Rohini','Mrigashira','Punarvasu','Pushya','Hasta','Swati','Anuradha','Shravana','Revati'],Travel:['Ashwini','Mrigashira','Punarvasu','Pushya','Hasta','Anuradha','Shravana','Dhanishta','Revati']};
 const list=goodNak[$('mact').value]||[];const out=[];
 for(let day=1;day<=28;day++){const d=new Date(y,m-1,day);const p=panchang(d);if(list.includes(p.nak)&&!['Chaturthi','Navami','Chaturdashi'].includes(p.tithi))out.push(`${d.toDateString()} — ${p.nak}, ${p.paksha} ${p.tithi}`)}
-$('muhresult').innerHTML=out.length?`<p><b>Auspicious days for ${$('mact').value}:</b></p><ul>${out.map(o=>`<li>${o}</li>`).join('')}</ul><p class="note">Avoid Rahu Kaal on the chosen day. For marriage, also match Kundlis above.</p>`:'<p>No strong day found this month — try next month.</p>'};
+lastMuh={activity:$('mact').value,out};
+$('muhresult').innerHTML=(out.length?`<p><b>Auspicious days for ${$('mact').value}:</b></p><ul>${out.map(o=>`<li>${o}</li>`).join('')}</ul><p class="note">Avoid Rahu Kaal on the chosen day. For marriage, also match Kundlis above.</p>`:'<p>No strong day found this month — try next month.</p>')+(out.length?'<p class="actionbar"><button class="btn" onclick="muhPDF()">⬇ Download Muhurat PDF</button></p>':'')};
+window.muhPDF=()=>{if(!lastMuh||!lastMuh.out.length){alert('First find auspicious days.');return}downloadPDF('Muhurat Finder - '+lastMuh.activity,lastMuh.out,'JyotirAI-Muhurat.pdf')};
 $('chatform').onsubmit=e=>{e.preventDefault();const q=$('chatin').value.trim();if(!q)return;$('chatlog').innerHTML+=`<div class="msg me">${q.replace(/</g,'&lt;')}</div>`;$('chatin').value='';
 setTimeout(()=>{$('chatlog').innerHTML+=`<div class="msg bot">✦ ${aiReply(q)}</div>`;$('chatlog').scrollTop=1e6},500);$('chatlog').scrollTop=1e6};
 document.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{$('chatin').value=ch.textContent;$('chatform').requestSubmit()});
 const ARTS=[['What is a Kundli?','A Kundli is a map of the sky at your birth moment — Lagna, Moon sign, Nakshatra and planetary houses together describe tendencies, timing and remedies.'],['Vimshottari Dasha explained','Life is divided into planetary periods totalling 120 years. Your Moon Nakshatra decides the starting dasha; the running dasha colours current events.'],['Manglik Dosha: truth & remedies','Mars in houses 1,2,4,7,8,12 creates Manglik influence. It is common, often cancels, and is checked during matching — not a reason to fear.'],['Sade Sati without fear','Saturn passing around your Moon sign for ~7.5 years teaches discipline. It is a period of maturity, not punishment.'],['How Kundli Matching works','Ashtakoota compares 8 factors out of 36 — Varna, Vashya, Tara, Yoni, Maitri, Gana, Bhakoot and Nadi. 18+ is traditionally acceptable, 28+ excellent.'],['Panchang: the five limbs','Tithi, Vara, Nakshatra, Yoga and Karana together make the daily Panchang used for festivals and Muhurat.']];
-$('arts').innerHTML=ARTS.map(a=>`<div class="card"><h3>${a[0]}</h3><p class="sub">${a[1]}</p></div>`).join('');
+$('arts').innerHTML=ARTS.map(a=>`<details class="card"><summary>${a[0]}</summary><p class="sub">${a[1]}</p><p class="sub">Use JyotirAI free tools above to see this in your own chart: make your Kundli, check Dasha and Dosha, read today's Panchang, and ask the AI Astrologer. Always cross-check important decisions with qualified professionals and family elders.</p></details>`).join('');
 renderSaved();
+const applyAds=()=>{const off=localStorage.getItem('jyotirai_ads_off')==='1';document.querySelectorAll('.ad').forEach(a=>a.style.display=off?'none':'')};
+applyAds();const adBtn=$('adToggle');if(adBtn)adBtn.onclick=()=>{localStorage.setItem('jyotirai_ads_off',localStorage.getItem('jyotirai_ads_off')==='1'?'0':'1');applyAds();alert('Ad setting saved on this device.')};
 // Languages: 23 (English + 22 Eighth Schedule).
 // Full-page translation: Google Translate widget + googtrans cookie + reload
 // (the old code only fired a change event on the footer combo, which Google
