@@ -45,10 +45,31 @@ details.card summary{cursor:pointer;font-weight:800;color:var(--purple);font-siz
 body.printing main>section,body.printing main>.ad{display:none!important}
 body.printing main>section.print-target{display:block!important}
 body.printing .print-target>*:not(.print-area){display:none!important}}
+
+html{scroll-behavior:smooth}section{scroll-margin-top:96px}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.guidegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.step{position:relative;overflow:hidden}.step .num{position:absolute;top:14px;right:16px;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#1c1605;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px}
+.step svg{width:100%;height:150px;background:linear-gradient(135deg,var(--navy),var(--purple));border-radius:14px}
+.step h3{margin:14px 0 6px;font-size:20px}.step p{line-height:1.65;color:var(--char)}.step .go{display:inline-block;margin-top:8px;font-weight:800;color:#9a7425}
+.drawgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.drawbox{text-align:center}.drawbox svg{max-width:100%;height:auto}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;text-align:left}
+.legend div{background:#fbfaff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;line-height:1.5}
+.houses{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.house{background:#fff;border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:14px;padding:12px;line-height:1.5}
+.house b{color:var(--purple);font-size:20px}
+.bar{height:16px;background:#efeaff;border-radius:99px;overflow:hidden;margin:6px 0 12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--gold));border-radius:99px}
+.dashabar{display:flex;height:34px;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:10px 0}
+.dashabar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:800;min-width:0;overflow:hidden;white-space:nowrap}
+.gauge{max-width:340px;margin:auto}
+.chipgrid{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:560px){.hero{padding:44px 14px 40px}h2{font-size:28px}.nav{gap:10px}.logo{font-size:25px}}
 </style></head><body>
 <header><div class="nav">
 <a class="logo" href="#top"><svg width="48" height="48" viewBox="0 0 120 120"><circle cx="60" cy="60" r="34" fill="none" stroke="#D6AD55" stroke-width="3" stroke-dasharray="4 5"/><circle cx="60" cy="60" r="17" fill="none" stroke="#D6AD55" stroke-width="3"/><path d="M60 34 L66 54 L86 60 L66 66 L60 86 L54 66 L34 60 L54 54Z" fill="#8067C7"/><circle cx="60" cy="60" r="6" fill="#D6AD55"/></svg><span>Jyotir<b>AI</b><small>ANCIENT WISDOM • POWERED BY AI</small></span></a>
-<nav><a href="#kundli" data-i="kundli">Free Kundli</a><a href="#matching" data-i="matching">Matching</a><a href="#horoscope" data-i="horo">Horoscope</a><a href="#panchang" data-i="panchang">Panchang</a><a href="#chat" data-i="chat">AI Astrologer</a><a href="#dashboard">My Kundlis</a><a href="#articles" data-i="articles">Learn</a></nav>
+<nav><a href="#guide" data-g="nav">How to Use</a><a href="#kundli" data-i="kundli">Free Kundli</a><a href="#matching" data-i="matching">Matching</a><a href="#horoscope" data-i="horo">Horoscope</a><a href="#panchang" data-i="panchang">Panchang</a><a href="#chat" data-i="chat">AI Astrologer</a><a href="#dashboard">My Kundlis</a><a href="#articles" data-i="articles">Learn</a></nav>
 <select class="lang notranslate" id="lang" aria-label="Language"></select>
 </div></header>
 
@@ -58,11 +79,80 @@ body.printing .print-target>*:not(.print-area){display:none!important}}
 <p id="heroP">Generate your free Vedic Kundli, explore your horoscope and receive AI-powered astrological insights in your language.</p>
 <div class="hi">प्राचीन ज्योतिष, आधुनिक तकनीक।</div>
 <div class="badges"><span class="badge">✓ 100% Free — no premium</span><span class="badge">✓ No registration needed</span><span class="badge">✓ Free PDF report</span><span class="badge">✓ 23 languages</span></div>
-<p style="margin-top:26px"><a class="btn" href="#kundli" data-i="make">Make My Free Kundli →</a></p>
+<p style="margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" href="#kundli" data-i="make">Make My Free Kundli →</a><a class="btn btn3" href="#guide" data-g="nav">📖 How to Use</a></p>
 </div>
 
 <main>
-<div class="ad">Advertisement<br><span class="note">JyotirAI is free for everyone. Ads keep it free — no subscriptions, no paid reports, ever.</span></div>
+<div class="ad" aria-label="Advertisement">Advertisement<br><span class="note">JyotirAI is free for everyone. Ads keep it free — no subscriptions, no paid reports, ever.</span></div>
+
+
+<section id="guide"><h2 data-g="title">📖 How to Use JyotirAI — Step by Step</h2>
+<p class="sub" data-g="sub">Everything is free. No login, no payment. Follow these 6 steps — pictures show exactly what to do. Pick your language at the top and this full guide changes to your language.</p>
+<div class="guidegrid">
+<div class="card step"><span class="num">1</span>
+<svg viewBox="0 0 400 150" role="img" aria-label="Choose language and country"><circle cx="90" cy="75" r="48" fill="none" stroke="#D6AD55" stroke-width="4"/><ellipse cx="90" cy="75" rx="22" ry="48" fill="none" stroke="#8067C7" stroke-width="3"/><path d="M42 75h96M52 48h76M52 102h76" stroke="#8067C7" stroke-width="3" fill="none"/><rect x="170" y="34" width="200" height="34" rx="10" fill="#FAF8F2"/><text x="186" y="57" font-size="17" font-weight="bold" fill="#101329">🌐 Language ▾</text><rect x="170" y="82" width="200" height="34" rx="10" fill="#D6AD55"/><text x="186" y="105" font-size="17" font-weight="bold" fill="#1c1605">📍 Country ▾</text></svg>
+<h3 data-g="s1">1. Choose your language & country</h3>
+<p>Tap the <b>language box</b> at the top right and pick your language — Hindi, Assamese, Tamil, Urdu, all 23 languages work. The full page, every label and every option changes. Then in any form first select <b>Country</b>, then <b>City</b> — time zone, latitude and longitude fill automatically.</p>
+<a class="go" href="#kundli">Start now ↓</a></div>
+
+<div class="card step"><span class="num">2</span>
+<svg viewBox="0 0 400 150" role="img" aria-label="Fill birth details and pick place on map"><rect x="28" y="22" width="200" height="106" rx="12" fill="#FAF8F2"/><rect x="44" y="38" width="168" height="20" rx="6" fill="#efeaff"/><text x="52" y="53" font-size="13" fill="#38245F">Name</text><rect x="44" y="66" width="78" height="20" rx="6" fill="#efeaff"/><text x="52" y="81" font-size="13" fill="#38245F">📅 Date</text><rect x="134" y="66" width="78" height="20" rx="6" fill="#efeaff"/><text x="142" y="81" font-size="13" fill="#38245F">🕙 Time</text><rect x="44" y="94" width="168" height="24" rx="8" fill="#D6AD55"/><text x="70" y="110" font-size="14" font-weight="bold" fill="#1c1605">✦ Generate Kundli</text><path d="M300 26c-26 0-44 18-44 42 0 30 44 62 44 62s44-32 44-62c0-24-18-42-44-42z" fill="#D6AD55"/><circle cx="300" cy="68" r="16" fill="#101329"/><text x="300" y="145" text-anchor="middle" font-size="13" fill="#fff">Tap map = exact place</text></svg>
+<h3 data-g="s2">2. Make your free Kundli</h3>
+<p>Write <b>name, gender, date of birth and exact time of birth</b>. Select country and birth city — or tap <b>📍 Pick birth place on map</b> and tap your birth place on the map. Then press the gold <b>✦ Generate Free Kundli</b> button. Correct birth time is very important for Lagna.</p>
+<a class="go" href="#kundli">Make Kundli ↓</a></div>
+
+<div class="card step"><span class="num">3</span>
+<svg viewBox="0 0 400 150" role="img" aria-label="Read your chart drawing"><rect x="95" y="8" width="210" height="134" fill="#FAF8F2" stroke="#D6AD55" stroke-width="3"/><path d="M95 8L200 75L305 8M95 142L200 75L305 142M95 8v134M305 8v134M200 8v134" stroke="#38245F" stroke-width="2" fill="none"/><text x="200" y="46" text-anchor="middle" font-size="15" font-weight="bold" fill="#9a7425">La Su</text><text x="200" y="62" text-anchor="middle" font-size="12" fill="#8067C7">1 = Lagna</text><text x="130" y="80" text-anchor="middle" font-size="14" font-weight="bold" fill="#101329">Mo</text><text x="270" y="80" text-anchor="middle" font-size="14" font-weight="bold" fill="#101329">Ju</text><text x="200" y="122" text-anchor="middle" font-size="14" font-weight="bold" fill="#101329">Sa</text></svg>
+<h3 data-g="s3">3. Read your chart (drawing)</h3>
+<p>The big drawing is your <b>Kundli chart</b>. The golden box marked <b>LAGNA</b> is your rising sign. Numbers 1–12 are the <b>signs</b> (1 Mesha … 12 Meena). Short names are planets: <b>Su</b> Sun, <b>Mo</b> Moon, <b>Ma</b> Mars, <b>Me</b> Mercury, <b>Ju</b> Jupiter, <b>Ve</b> Venus, <b>Sa</b> Saturn, <b>Ra</b> Rahu, <b>Ke</b> Ketu. Tap <b>North / South / East Indian</b> to see the same chart in 3 drawing styles. Below you also get Navamsa (D9) chart, Chandra (Moon) chart, Dasha timeline and Dosha check.</p>
+<a class="go" href="#drawings">See all drawings ↓</a></div>
+
+<div class="card step"><span class="num">4</span>
+<svg viewBox="0 0 400 150" role="img" aria-label="Kundli matching boy and girl"><circle cx="105" cy="52" r="24" fill="#8067C7"/><path d="M68 128c6-30 20-44 37-44s31 14 37 44z" fill="#8067C7"/><text x="105" y="146" text-anchor="middle" font-size="14" fill="#fff">👨 Boy / Male</text><path d="M200 96c-34-26-52-42-52-62 0-14 10-24 24-24 12 0 22 7 28 17 6-10 16-17 28-17 14 0 24 10 24 24 0 20-18 36-52 62z" fill="#D6AD55"/><text x="200" y="146" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">17 / 36</text><circle cx="295" cy="52" r="24" fill="#e58bb1"/><path d="M258 128c6-30 20-44 37-44s31 14 37 44z" fill="#e58bb1"/><text x="295" y="146" text-anchor="middle" font-size="14" fill="#fff">👩 Girl / Female</text></svg>
+<h3 data-g="s4">4. Kundli Matching for marriage</h3>
+<p>Fill <b>👨 Partner 1 — Boy/Male</b> details on the left and <b>👩 Partner 2 — Girl/Female</b> details on the right: name, gender, date, time, country and birth city for both. Press <b>♥ Match Kundlis Free</b>. You get Guna Milan score out of <b>36</b> (18+ acceptable, 28+ excellent), all 8 kootas, Manglik check for both and remedies.</p>
+<a class="go" href="#matching">Match Kundlis ↓</a></div>
+
+<div class="card step"><span class="num">5</span>
+<svg viewBox="0 0 400 150" role="img" aria-label="Horoscope panchang muhurat"><circle cx="80" cy="62" r="30" fill="#D6AD55"/><path d="M80 14v14M80 96v14M32 62h14M114 62h14M46 28l10 10M104 88l10 10M114 28l-10 10M56 88l-10 10" stroke="#D6AD55" stroke-width="5"/><text x="80" y="140" text-anchor="middle" font-size="14" fill="#fff">☀ Panchang</text><path d="M205 30a38 38 0 1 0 26 66 46 46 0 0 1-26-66z" fill="#FAF8F2"/><text x="200" y="140" text-anchor="middle" font-size="14" fill="#fff">☾ Horoscope</text><rect x="285" y="28" width="86" height="78" rx="10" fill="#FAF8F2"/><rect x="285" y="28" width="86" height="22" rx="10" fill="#D6AD55"/><text x="328" y="84" text-anchor="middle" font-size="26" font-weight="bold" fill="#38245F">✓</text><text x="328" y="140" text-anchor="middle" font-size="14" fill="#fff">📅 Muhurat</text></svg>
+<h3 data-g="s5">5. Horoscope, Panchang & Muhurat</h3>
+<p><b>Horoscope:</b> choose Daily / Weekly / Monthly, tap your Moon sign. <b>Panchang:</b> pick date, country and city to see Tithi, Nakshatra, Yoga, Karana, sunrise/sunset and Rahu Kaal. <b>Muhurat:</b> choose the work (marriage, new home, business…), month and place, press <b>Find Auspicious Days</b>.</p>
+<a class="go" href="#horoscope">Horoscope ↓</a> · <a class="go" href="#panchang">Panchang ↓</a></div>
+
+<div class="card step"><span class="num">6</span>
+<svg viewBox="0 0 400 150" role="img" aria-label="AI chat and PDF download"><rect x="30" y="26" width="190" height="52" rx="16" fill="#FAF8F2"/><text x="48" y="58" font-size="16" fill="#101329">💬 How is my career?</text><rect x="90" y="88" width="190" height="40" rx="16" fill="#8067C7"/><text x="108" y="113" font-size="15" fill="#fff">✦ JyotirAI answers…</text><path d="M330 24v58M306 58l24 26 24-26" stroke="#D6AD55" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="292" y="96" width="76" height="34" rx="9" fill="#D6AD55"/><text x="330" y="119" text-anchor="middle" font-size="17" font-weight="bold" fill="#1c1605">PDF</text></svg>
+<h3 data-g="s6">6. Ask AI Astrologer & download PDF</h3>
+<p>After making your Kundli, ask the <b>AI Astrologer</b> about career, love, money, health, dasha or dosha — answers use your own chart. Every result has a big gold <b>⬇ Download PDF</b> button: Kundli PDF, Matching PDF, Horoscope PDF, Panchang PDF and Muhurat PDF — all free, direct file download, no login. Press <b>💾 Save</b> to keep a Kundli in <b>My Saved Kundlis</b> on this device.</p>
+<a class="go" href="#chat">Ask AI ↓</a></div>
+</div>
+
+<div id="drawings" style="margin-top:34px">
+<h3 style="font-size:26px;font-family:Fraunces,Georgia,serif">🎨 All Astrology Drawings & Charts</h3>
+<p class="sub">Every drawing used in JyotirAI, explained in one place: zodiac wheel, 12 signs, 9 planets (Navagraha), 12 houses, 27 Nakshatras, Vimshottari Dasha 120 years, Ashtakoota 36 guna, Panchang 5 limbs, and the 3 chart styles — North, South and East Indian.</p>
+<div class="drawgrid">
+<div class="card drawbox"><h3>☸ Zodiac Wheel — 12 Rashi</h3><div id="zodiacWheel"></div><p class="note">Outer ring = 12 signs with symbols. Centre = Sun. Your Moon sign (Rashi) is used for horoscope and matching.</p></div>
+<div class="card drawbox"><h3>◇ North Indian Chart</h3><svg viewBox="0 0 220 220" role="img" aria-label="North Indian chart drawing"><rect x="5" y="5" width="210" height="210" fill="#fff" stroke="#38245F" stroke-width="2"/><path d="M5 5L110 110L215 5M5 215L110 110L215 215M110 5v210M5 110h210" stroke="#38245F" fill="none"/><polygon points="110,5 162,57 110,110 58,57" fill="#fff3d6" stroke="#D6AD55"/><text x="110" y="52" text-anchor="middle" font-weight="bold" fill="#9a7425">LAGNA</text><text x="110" y="196" text-anchor="middle" font-size="13">7th house = marriage</text></svg><p class="note">Diamond style. Houses are fixed, signs move. Top diamond is always Lagna (1st house).</p></div>
+<div class="card drawbox"><h3>▦ South Indian Chart</h3><svg viewBox="0 0 220 220" role="img" aria-label="South Indian chart drawing"><g fill="#fff" stroke="#38245F"><rect x="55" y="5" width="52" height="52"/><rect x="108" y="5" width="52" height="52"/><rect x="161" y="5" width="52" height="52"/><rect x="161" y="58" width="52" height="52"/><rect x="161" y="111" width="52" height="52"/><rect x="161" y="164" width="52" height="52"/><rect x="108" y="164" width="52" height="52"/><rect x="55" y="164" width="52" height="52"/><rect x="2" y="164" width="52" height="52"/><rect x="2" y="111" width="52" height="52"/><rect x="2" y="58" width="52" height="52"/><rect x="2" y="5" width="52" height="52"/></g><rect x="55" y="58" width="105" height="105" fill="#101329"/><text x="107" y="105" text-anchor="middle" fill="#D6AD55" font-family="Georgia" font-size="19">JyotirAI</text><text x="107" y="128" text-anchor="middle" fill="#fff" font-size="12">South Indian</text><text x="28" y="34" text-anchor="middle" font-weight="bold" fill="#8067C7">12</text><text x="81" y="34" text-anchor="middle" font-weight="bold" fill="#8067C7">1</text><text x="134" y="34" text-anchor="middle" font-weight="bold" fill="#8067C7">2</text></svg><p class="note">Square style. Signs are fixed in their boxes (1 Mesha top row), Lagna is marked in its sign box.</p></div>
+<div class="card drawbox"><h3>▤ East Indian Chart</h3><svg viewBox="0 0 220 220" role="img" aria-label="East Indian chart drawing"><g fill="#fff" stroke="#38245F"><rect x="2" y="5" width="52" height="52"/><rect x="55" y="5" width="52" height="52"/><rect x="108" y="5" width="52" height="52"/><rect x="161" y="5" width="52" height="52"/><rect x="161" y="58" width="52" height="52"/><rect x="161" y="111" width="52" height="52"/><rect x="161" y="164" width="52" height="52"/><rect x="108" y="164" width="52" height="52"/><rect x="55" y="164" width="52" height="52"/><rect x="2" y="164" width="52" height="52"/><rect x="2" y="111" width="52" height="52"/><rect x="2" y="58" width="52" height="52"/></g><rect x="55" y="58" width="105" height="105" fill="#101329"/><text x="107" y="105" text-anchor="middle" fill="#D6AD55" font-family="Georgia" font-size="19">JyotirAI</text><text x="107" y="128" text-anchor="middle" fill="#fff" font-size="12">East Indian</text><text x="28" y="34" text-anchor="middle" font-weight="bold" fill="#9a7425">La</text></svg><p class="note">Bengal / Assam / Odisha style. Count houses anti-clockwise from the Lagna box.</p></div>
+</div>
+
+<h3 style="margin-top:28px">♈ 12 Signs — symbol, lord & element</h3><div class="legend" id="signLegend"></div>
+<h3 style="margin-top:28px">☉ 9 Planets — Navagraha</h3><div class="legend" id="planetLegend"></div>
+<h3 style="margin-top:28px">🏠 12 Houses — what each house shows</h3><div class="houses" id="houseGrid"></div>
+<h3 style="margin-top:28px">✦ 27 Nakshatras — your birth star</h3><p class="sub">Moon's Nakshatra decides your starting Dasha and is used in matching. Each Nakshatra has a lord planet:</p><div class="chipgrid" id="nakGrid"></div>
+<h3 style="margin-top:28px">⏳ Vimshottari Dasha — 120 years drawing</h3><div id="dashaDrawing"></div><p class="note">Life is divided into 9 planetary periods totalling 120 years. In your Kundli result, your own Dasha timeline drawing shows which period is running now.</p>
+<h3 style="margin-top:28px">♥ Ashtakoota Matching — 36 Guna drawing</h3><div id="kootaDrawing"></div><p class="note">8 kootas compared between boy and girl. Nadi (8) and Bhakoot (7) carry the most marks.</p>
+<h3 style="margin-top:28px">☀ Panchang — 5 limbs drawing</h3>
+<div class="legend">
+<div><b>🌙 Tithi</b><br>Lunar day — Shukla / Krishna Paksha, Pratipada to Purnima/Amavasya.</div>
+<div><b>📅 Vara</b><br>Weekday — each day has a planet lord (Sunday = Sun…).</div>
+<div><b>✦ Nakshatra</b><br>Moon's star of the day — main key for Muhurat.</div>
+<div><b>☯ Yoga</b><br>Sun + Moon combined position — 27 yogas.</div>
+<div><b>◐ Karana</b><br>Half of a Tithi — used for daily work timing.</div>
+<div><b>⚠ Rahu Kaal</b><br>Daily inauspicious time — avoid starting new work then.</div>
+</div>
+<p class="pdfnote">🆓 No server, no login, no payment: JyotirAI runs fully in your browser on free hosting. Your birth details are never uploaded. Only the map, language translation and advertisements need internet.</p>
+</div></section>
 
 <section id="kundli"><h2 data-i="kundli">Free Kundli Generator</h2><p class="sub">Enter birth details. Your chart is calculated in your browser (Lahiri ayanamsa) — nothing is uploaded.</p>
 <div class="card"><form id="kform" class="form">
@@ -83,7 +173,7 @@ body.printing .print-target>*:not(.print-area){display:none!important}}
 <div class="pdfnote">⬇ PDF report: after matching, a big gold <b>Download Matching PDF</b> button will appear with the result below — free, no login.</div>
 <div id="mresult"></div></div></section>
 
-<div class="ad">Advertisement</div>
+<div class="ad" aria-label="Advertisement">Advertisement</div>
 
 <section id="horoscope"><h2>Daily Horoscope</h2><p class="sub">Tap your Moon sign / Rashi.</p>
 <div class="tabs" id="hTabs"><button class="tab on" data-p="Daily">Daily</button><button class="tab" data-p="Weekly">Weekly</button><button class="tab" data-p="Monthly">Monthly</button></div>
@@ -98,7 +188,7 @@ body.printing .print-target>*:not(.print-area){display:none!important}}
 <div class="chips"><button class="chip">How is my career?</button><button class="chip">Love and marriage?</button><button class="chip">Money and wealth?</button><button class="chip">My lucky number and colour?</button><button class="chip">Any dosha in my kundli?</button><button class="chip">Which dasha is running?</button></div>
 <form id="chatform" style="display:flex;gap:10px"><input id="chatin" placeholder="Type your question… (English / Hindi)" style="flex:1"><button class="btn">Send ➤</button></form></div></section>
 
-<div class="ad">Advertisement</div>
+<div class="ad" aria-label="Advertisement">Advertisement</div>
 
 <section id="dashboard"><h2>My Saved Kundlis</h2><p class="sub">Saved only in this browser on your device. Free forever.</p><div id="saved" class="grid"></div></section>
 
@@ -124,7 +214,7 @@ body.printing .print-target>*:not(.print-area){display:none!important}}
 <div><div class="logo">Jyotir<b>AI</b></div><p>Ancient Wisdom. Powered by AI.<br>प्राचीन ज्योतिष, आधुनिक तकनीक।</p></div>
 <div><b>Free Features</b><a href="#kundli">Free Kundli</a><a href="#matching">Kundli Matching</a><a href="#horoscope">Horoscope</a><a href="#panchang">Panchang & Muhurat</a><a href="#chat">AI Astrologer</a></div>
 <div><b>Company</b><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms</a></div>
-<div><b>Language</b><p class="note" style="color:#cfc9ee">23 languages: English + all 22 Eighth-Schedule languages. Pick your language at the top — the full page translates. (Country + city + time zone + map picker v5: every label & option translates with language)</p><div id="google_translate_element"></div></div>
+<div><b>Language</b><p class="note" style="color:#cfc9ee">23 languages: English + all 22 Eighth-Schedule languages. Pick your language at the top — the full page translates. (How-to-use guide + all drawings v6: guide in all 23 languages, zodiac wheel, D9 + Chandra charts, dasha timeline, matching gauge. Country + city + time zone + map picker included)</p><div id="google_translate_element"></div></div>
 </div><details style="max-width:1180px;margin:18px auto"><summary style="cursor:pointer;font-weight:800">Admin — Ad Settings (this device)</summary><p>Show advertisement boxes <button class="btn btn3" id="adToggle">On / Off</button></p><p class="note" style="color:#cfc9ee">Admin setting saved only in this browser. JyotirAI is free for users; revenue is advertisements only. No subscription, premium, paid report, payment gateway or donation.</p></details>
 <p style="text-align:center;color:#9d97c4">© 2026 JyotirAI • Free for everyone • Ads only</p></footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -316,6 +406,33 @@ const houses=[[[220,10],[320,110],[220,210],[120,110]],[[120,10],[220,10],[120,1
 houses.forEach((pts,hi)=>{const sign=(c.lagnaSign+hi)%12;const cx=pts.reduce((a,p)=>a+p[0],0)/pts.length,cy=pts.reduce((a,p)=>a+p[1],0)/pts.length;
 s+=`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="${hi===0?'#fff3d6':'#fff'}" stroke="#38245F"/><text x="${cx}" y="${cy-8}" text-anchor="middle" font-size="12" fill="#8067C7" font-weight="bold">${sign+1}</text><text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="14" font-weight="bold">${(byHouse[hi+1]||[]).join(' ')}</text>`})}
 return `<svg viewBox="0 0 440 440" style="width:100%;max-width:460px;background:#fff;border-radius:14px">${s}</svg>`}
+
+// ---- v6 drawings helpers ----
+function d9Chart(c){const sid={};Object.keys(c.sid).forEach(p=>sid[p]=norm(c.sid[p]*9));
+return chartSVG({sid,lagnaSign:Math.floor(norm(c.lagna*9)/30)},'North')}
+const DASHA_COL={Ketu:'#8d6e63',Venus:'#e58bb1',Sun:'#e67e22',Moon:'#7f8cbd',Mars:'#c0392b',Rahu:'#5d4037',Jupiter:'#d6ad55',Saturn:'#34495e',Mercury:'#27ae60'};
+function dashaTimeline(ds,cur){const total=ds.reduce((a,d)=>a+(d.end-d.start),0)||1;
+return `<div class="dashabar" role="img" aria-label="Dasha timeline drawing">${ds.map(d=>`<div title="${d.planet}: ${d.start.toDateString()} to ${d.end.toDateString()}" style="width:${((d.end-d.start)/total*100).toFixed(1)}%;background:${DASHA_COL[d.planet]||'#8067C7'};${d===cur?'outline:3px solid #101329;outline-offset:-3px':''}">${d.planet}${d===cur?' ▶':''}</div>`).join('')}</div><p class="note">▶ = running Mahadasha now (${cur.planet}, until ${cur.end.toDateString()}). Wider block = longer period.</p>`}
+function scoreGauge(total){const pct=Math.max(0,Math.min(100,total/36*100));const ang=Math.PI*(1-pct/100);
+const x=170+130*Math.cos(ang),y=150-130*Math.sin(ang);const col=total>=28?'#27ae60':total>=21?'#d6ad55':total>=18?'#e67e22':'#c0392b';
+return `<div class="gauge"><svg viewBox="0 0 340 175" role="img" aria-label="Matching score ${total} out of 36"><path d="M40 150 A130 130 0 0 1 300 150" fill="none" stroke="#efeaff" stroke-width="26" stroke-linecap="round"/><path d="M40 150 A130 130 0 ${pct>50?1:0} 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="${col}" stroke-width="26" stroke-linecap="round"/><text x="170" y="132" text-anchor="middle" font-size="40" font-weight="bold" fill="#38245F">${total}/36</text><text x="42" y="172" font-size="13" fill="#6b6880">0</text><text x="150" y="172" font-size="13" fill="#6b6880">18 OK</text><text x="272" y="172" font-size="13" fill="#6b6880">36 best</text></svg></div>`}
+function renderDrawings(){
+ const cx=190,cy=190,R=168,r2=104;let zw=`<svg viewBox="0 0 380 380" role="img" aria-label="Zodiac wheel drawing" style="max-width:380px;width:100%">`;
+ for(let i=0;i<12;i++){const a1=(i*30-90)*D2R,a2=((i+1)*30-90)*D2R,am=((i+.5)*30-90)*D2R;
+  zw+=`<path d="M${cx+R*Math.cos(a1)} ${cy+R*Math.sin(a1)} A${R} ${R} 0 0 1 ${cx+R*Math.cos(a2)} ${cy+R*Math.sin(a2)} L${cx+r2*Math.cos(a2)} ${cy+r2*Math.sin(a2)} A${r2} ${r2} 0 0 0 ${cx+r2*Math.cos(a1)} ${cy+r2*Math.sin(a1)} Z" fill="${i%2?'#efeaff':'#fff3d6'}" stroke="#38245F"/>`;
+  zw+=`<text x="${cx+136*Math.cos(am)}" y="${cy+136*Math.sin(am)-2}" text-anchor="middle" font-size="24" fill="#9a7425">${SYM[i]}</text><text x="${cx+136*Math.cos(am)}" y="${cy+136*Math.sin(am)+18}" text-anchor="middle" font-size="12" font-weight="bold" fill="#38245F">${i+1}</text>`}
+ zw+=`<circle cx="${cx}" cy="${cy}" r="58" fill="#101329"/><text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="34" fill="#D6AD55">☉</text><text x="${cx}" y="${cy+26}" text-anchor="middle" font-size="14" fill="#fff">JyotirAI</text></svg>`;
+ $('zodiacWheel').innerHTML=zw;
+ const EL=['🔥 Fire','🌍 Earth','💨 Air','💧 Water'];
+ $('signLegend').innerHTML=SIGNS.map((sg,i)=>`<div><span style="font-size:24px;color:var(--gold)">${SYM[i]}</span> <b>${i+1}. ${sg}</b><br>Lord: ${LORD[i]}<br>${EL[i%4]} sign</div>`).join('');
+ const PL=[['☉','Sun (Su)','Sunday','Gold / orange','Soul, father, authority, health'],['☾','Moon (Mo)','Monday','White / silver','Mind, mother, emotions, Rashi'],['♂','Mars (Ma)','Tuesday','Red','Energy, courage, Manglik check'],['☿','Mercury (Me)','Wednesday','Green','Intelligence, speech, business'],['♃','Jupiter (Ju)','Thursday','Yellow','Wisdom, guru, wealth, children'],['♀','Venus (Ve)','Friday','Pink / white','Love, marriage, comfort, art'],['♄','Saturn (Sa)','Saturday','Black / blue','Karma, discipline, career, Sade Sati'],['☊','Rahu (Ra)','Saturday','Smoky','Ambition, foreign, sudden change'],['☋','Ketu (Ke)','Tuesday','Grey','Spirituality, detachment, past karma']];
+ $('planetLegend').innerHTML=PL.map(p=>`<div><span style="font-size:24px;color:var(--gold)">${p[0]}</span> <b>${p[1]}</b><br>Day: ${p[2]} • Colour: ${p[3]}<br>${p[4]}</div>`).join('');
+ $('houseGrid').innerHTML=HOUSE_MEAN.map((m,i)=>`<div class="house"><b>${i+1}</b> ${['🏠','💰','🦁','🏡','👶','🩺','💍','🌑','🍀','💼','📈','🕊'][i]}<br>${m}</div>`).join('');
+ $('nakGrid').innerHTML=NAK.map((n,i)=>`<span class="pill">${i+1}. ${n} — ${NAKLORD[i%9]}</span>`).join('');
+ $('dashaDrawing').innerHTML=`<div class="dashabar">${DASHA.map(d=>`<div title="${d[0]} ${d[1]} years" style="width:${(d[1]/120*100).toFixed(1)}%;background:${DASHA_COL[d[0]]}">${d[0]} ${d[1]}y</div>`).join('')}</div>`;
+ const KO=[['Varna',1],['Vashya',2],['Tara',3],['Yoni',4],['Graha Maitri',5],['Gana',6],['Bhakoot',7],['Nadi',8]];
+ $('kootaDrawing').innerHTML=KO.map(k=>`<div style="display:grid;grid-template-columns:130px 1fr 52px;gap:10px;align-items:center"><b>${k[0]}</b><div class="bar" style="margin:4px 0"><i style="width:${k[1]/8*100}%"></i></div><span>${k[1]} / 36</span></div>`).join('');
+}
 function dosha(c){const out=[];const mh=planetHouse(c,'Mars');
 out.push({name:'Manglik Dosha',txt:[1,2,4,7,8,12].includes(mh)?`Mars is in house ${mh} — Manglik influence is present. Traditional remedies: Hanuman worship on Tuesdays, and matching charts before marriage.`:`Mars is in house ${mh} — no Manglik dosha from Lagna.`});
 const rahu=c.sid.Rahu,ketu=c.sid.Ketu;const others=Object.keys(c.sid).filter(p=>!['Rahu','Ketu'].includes(p)).map(p=>norm(c.sid[p]-rahu));
@@ -338,10 +455,13 @@ $('kresult').innerHTML=`<div class="card" style="margin-top:18px" id="report">
 <div class="chartwrap"><div id="chartBox">${chartSVG(c,'North')}</div>
 <div><h3>Planetary Positions</h3><table><tr><th>Planet</th><th>Sign</th><th>Degree</th><th>House</th><th>Nakshatra</th></tr>${rows}</table>
 <p class="note">Ayanamsa (Lahiri): ${c.ay.toFixed(2)}° • Lagna degree ${fmtDeg(c.lagna)}</p></div></div>
-<h3>Vimshottari Dasha</h3><table><tr><th>Dasha</th><th>From</th><th>To</th></tr>${ds.map(d=>`<tr${d===curDasha?' style="background:#fff3d6;font-weight:bold"':''}><td>${d.planet}${d===curDasha?' ← running':''}</td><td>${d.start.toDateString()}</td><td>${d.end.toDateString()}</td></tr>`).join('')}</table>
+<h3>Vimshottari Dasha</h3>${dashaTimeline(ds,curDasha)}<table><tr><th>Dasha</th><th>From</th><th>To</th></tr>${ds.map(d=>`<tr${d===curDasha?' style="background:#fff3d6;font-weight:bold"':''}><td>${d.planet}${d===curDasha?' ← running':''}</td><td>${d.start.toDateString()}</td><td>${d.end.toDateString()}</td></tr>`).join('')}</table>
 <h3>Dosha Analysis</h3>${dosha(c).map(d=>`<p><b>${d.name}:</b> ${d.txt}</p>`).join('')}
 <h3>House Analysis</h3><table><tr><th>House</th><th>Sign</th><th>Lord</th><th>Planets</th><th>Meaning</th></tr>${houses}</table>
-<h3>Navamsa (D9) Chart</h3><p>${Object.keys(c.sid).map(p=>{const d9=Math.floor(norm(c.sid[p]*9)/30);return `<span class="pill">${p}: ${SIGNS[d9]}</span>`}).join('')}</p>
+<h3>Navamsa (D9) & Chandra (Moon) Chart Drawings</h3>
+<div class="drawgrid"><div class="drawbox"><h3>D9 Navamsa Chart</h3>${d9Chart(c)}<p class="note">Marriage & inner strength chart. D9 Lagna: ${SIGNS[Math.floor(norm(c.lagna*9)/30)]}</p></div>
+<div class="drawbox"><h3>Chandra Kundli (Moon Chart)</h3>${chartSVG({...c,lagnaSign:Math.floor(moon/30)},'North')}<p class="note">Same planets, counted from your Moon sign ${SIGNS[Math.floor(moon/30)]}. Used for Dasha, Sade Sati and daily transit.</p></div></div>
+<p>${Object.keys(c.sid).map(p=>{const d9=Math.floor(norm(c.sid[p]*9)/30);return `<span class="pill">${p}: ${SIGNS[d9]}</span>`}).join('')}</p>
 <h3>Life Guidance Summary</h3><p><b>Personality:</b> ${SIGNS[c.lagnaSign]} Lagna. <b>Mind:</b> Moon in ${SIGNS[Math.floor(moon/30)]}, ${nk.name} Nakshatra. <b>Career:</b> 10th house ${SIGNS[(c.lagnaSign+9)%12]}, Saturn in house ${planetHouse(c,'Saturn')}. <b>Marriage:</b> 7th house ${SIGNS[(c.lagnaSign+6)%12]}, Venus in house ${planetHouse(c,'Venus')}. <b>Current period:</b> ${curDasha.planet} Mahadasha until ${curDasha.end.toDateString()}.</p>
 <h3>Simple Remedies</h3><p>Respect parents and teachers, keep one weekly fast or simple food day if health permits, donate food on your running-dasha planet's day, and chant Om Namah Shivaya 108 times on Mondays. Remedies are traditional guidance, not a guarantee.</p>
 <p class="actionbar noprint"><button class="btn" onclick="kundliPDF()">⬇ Download Free PDF Report</button><button class="btn btn2" onclick="saveKundli()">💾 Save Kundli Free</button><a class="btn btn3" href="#chat">Ask AI Astrologer</a><button class="btn btn3" onclick="printOnly('kresult')">Print Report</button></p>
@@ -357,7 +477,7 @@ lines.push('','Dosha Analysis:');dosha(c).forEach(d=>lines.push(d.name+': '+d.tx
 lines.push('','House Analysis:');HOUSE_MEAN.forEach((m,i)=>lines.push('House '+(i+1)+' '+SIGNS[(c.lagnaSign+i)%12]+' - '+m));
 lines.push('','Navamsa (D9): '+Object.keys(c.sid).map(p=>p+' '+SIGNS[Math.floor(norm(c.sid[p]*9)/30)]).join(', '));
 downloadPDF('Free Vedic Kundli Report',lines,'JyotirAI-Kundli-'+(currentName||'report').replace(/[^a-z0-9]+/gi,'-')+'.pdf')};
-window.saveKundli=()=>{const arr=JSON.parse(localStorage.getItem('jyotirai_saved')||'[]');arr.push({name:currentName,meta:currentMeta,lagna:SIGNS[current.lagnaSign],rashi:SIGNS[Math.floor(current.sid.Moon/30)],nak:nakOf(current.sid.Moon).name,when:new Date().toLocaleDateString()});localStorage.setItem('jyotirai_saved',JSON.stringify(arr));renderSaved();alert('Saved free in My Saved Kundlis below. You can reopen and download its PDF anytime.')};
+window.saveKundli=()=>{const arr=JSON.parse(localStorage.getItem('jyotirai_saved')||'[]');arr.push({name:currentName,meta:currentMeta,lagna:SIGNS[current.lagnaSign],rashi:SIGNS[Math.floor(current.sid.Moon/30)],nak:nakOf(current.sid.Moon).name,when:new Date().toLocaleDateString()});localStorage.setItem('jyotirai_saved',JSON.stringify(arr));renderSaved();renderDrawings();alert('Saved free in My Saved Kundlis below. You can reopen and download its PDF anytime.')};
 function renderSaved(){const arr=JSON.parse(localStorage.getItem('jyotirai_saved')||'[]');$('saved').innerHTML=arr.length?arr.map((s,i)=>`<div class="card"><h3>${esc(s.name)}</h3><p>${esc(s.meta?.gender||'')} ${esc(s.meta?.dob||'')} ${esc(s.meta?.place||'')}<br>Lagna: ${s.lagna}<br>Rashi: ${s.rashi}<br>Nakshatra: ${s.nak}<br><span class="note">Saved ${s.when}</span></p><p class="actionbar">${s.meta?`<button class="btn" onclick="openSaved(${i})">Open Kundli</button><button class="btn btn2" onclick="openSaved(${i},true)">⬇ PDF</button>`:''}<button class="btn btn3" onclick="delSaved(${i})">Delete</button></p></div>`).join(''):'<div class="card">No saved Kundli yet. Generate one above and press Save.</div>'}
 window.openSaved=(i,pdf)=>{const s=JSON.parse(localStorage.getItem('jyotirai_saved')||'[]')[i];if(!s||!s.meta)return;const m=s.meta;const d=localToUTC(m.dob,m.tob,m.tzOffset??330);renderKundli(s.name,chart(d,m.lat,m.lon),m);if(pdf)setTimeout(kundliPDF,300)};
 window.delSaved=i=>{const arr=JSON.parse(localStorage.getItem('jyotirai_saved')||'[]');arr.splice(i,1);localStorage.setItem('jyotirai_saved',JSON.stringify(arr));renderSaved()};
@@ -428,9 +548,9 @@ const m=matchScore(c1,c2);const verdict=m.total>=28?'Excellent match':m.total>=2
 const mang=c=>dosha(c)[0].txt;lastMatch={p1,p2,c1,c2,m,verdict};
 $('mresult').innerHTML=`<div id="matchReport"><h3 style="text-align:center">${esc(p1.name)} (${esc(p1.gender)}) ♥ ${esc(p2.name)} (${esc(p2.gender)})</h3>
 <p style="text-align:center"><span class="pill">${esc(p1.name)}: ${esc(p1.dob)} ${esc(p1.tob)}, ${esc(p1.place)} (${esc(p1.tzLabel||'')})</span><span class="pill">${esc(p2.name)}: ${esc(p2.dob)} ${esc(p2.tob)}, ${esc(p2.place)} (${esc(p2.tzLabel||'')})</span></p>
-<p class="score" style="text-align:center">${m.total} / 36</p><p style="text-align:center"><b>${verdict}</b></p>
+<p class="score" style="text-align:center">${m.total} / 36</p>${scoreGauge(m.total)}<p style="text-align:center"><b>${verdict}</b></p>
 <p class="actionbar noprint"><button class="btn" onclick="matchPDF()">⬇ Download Matching PDF</button><button class="btn btn2" onclick="shareText('JyotirAI Kundli Matching: ${m.total}/36 - ${verdict}')">Share Result</button><button class="btn btn3" onclick="printOnly('mresult')">Print</button></p>
-<table><tr><th>Koota</th><th>Score</th><th>Meaning</th></tr>${m.parts.map(p=>`<tr><td>${p.name}</td><td>${p.got}/${p.max}</td><td>${p.note}</td></tr>`).join('')}</table>
+<table><tr><th>Koota</th><th>Score</th><th>Drawing</th><th>Meaning</th></tr>${m.parts.map(p=>`<tr><td>${p.name}</td><td>${p.got}/${p.max}</td><td style="min-width:110px"><div class="bar" style="margin:0"><i style="width:${p.max?Math.round(p.got/p.max*100):0}%"></i></div></td><td>${p.note}</td></tr>`).join('')}</table>
 <p><b>${esc(p1.name)}:</b> Lagna ${SIGNS[c1.lagnaSign]}, Moon ${SIGNS[Math.floor(c1.sid.Moon/30)]}, Nakshatra ${nakOf(c1.sid.Moon).name}.<br><b>${esc(p2.name)}:</b> Lagna ${SIGNS[c2.lagnaSign]}, Moon ${SIGNS[Math.floor(c2.sid.Moon/30)]}, Nakshatra ${nakOf(c2.sid.Moon).name}.</p>
 <h3>Manglik Check (both)</h3><p><b>${esc(p1.name)}:</b> ${mang(c1)}<br><b>${esc(p2.name)}:</b> ${mang(c2)}</p>
 <h3>Remedies & Advice</h3><p>${m.total>=21?'Score is traditionally acceptable. Still check Manglik, health, family values and mutual consent before marriage.':'Do not decide only from this score. Traditional remedies include Vishnu/Hanuman worship, matching detailed charts with a trusted astrologer, and checking Nadi/Bhakoot cancellation rules.'}</p></div>`;
@@ -532,9 +652,34 @@ function applyLabels(v){const arr=LABELS[v];if(!arr)return;const map={};TERMS.fo
   e.childNodes.forEach(n=>{if(n.nodeType===3&&n.textContent.trim())n.textContent=fix(n.textContent)});
   if(e.tagName==='OPTION'&&e.childNodes.length===0)e.textContent=fix(e.textContent)})}
 
+
+// How-to-use guide headings in all 23 languages (native, instant).
+// Full guide paragraphs also translate with the page via Google Translate.
+const GUIDE={
+en:{nav:'📖 How to Use',title:'📖 How to Use JyotirAI — Step by Step',sub:'Everything is free. No login, no payment. Follow these 6 steps — pictures show exactly what to do. Pick your language at the top and this full guide changes to your language.',s1:'1. Choose your language & country',s2:'2. Make your free Kundli',s3:'3. Read your chart (drawing)',s4:'4. Kundli Matching for marriage',s5:'5. Horoscope, Panchang & Muhurat',s6:'6. Ask AI Astrologer & download PDF'},
+hi:{nav:'📖 कैसे उपयोग करें',title:'📖 JyotirAI कैसे उपयोग करें — चरण दर चरण',sub:'सब कुछ मुफ़्त है। न लॉगिन, न भुगतान। इन 6 चरणों का पालन करें — तस्वीरें दिखाती हैं कि क्या करना है। ऊपर अपनी भाषा चुनें, पूरी गाइड आपकी भाषा में बदल जाएगी।',s1:'1. अपनी भाषा और देश चुनें',s2:'2. अपनी मुफ़्त कुंडली बनाएँ',s3:'3. अपनी कुंडली (चित्र) पढ़ें',s4:'4. विवाह के लिए कुंडली मिलान',s5:'5. राशिफल, पंचांग और मुहूर्त',s6:'6. AI ज्योतिषी से पूछें और PDF डाउनलोड करें'},
+as:{nav:'📖 কেনেকৈ ব্যৱহাৰ কৰিব',title:'📖 JyotirAI কেনেকৈ ব্যৱহাৰ কৰিব — খোজে খোজে',sub:'সকলো বিনামূলীয়া। লগইন নাই, পইচা নাই। এই 6টা খোজ মানক — ছবিয়ে দেখুৱাইছে কি কৰিব লাগে। ওপৰত আপোনাৰ ভাষা বাছক, গোটেই গাইড আপোনাৰ ভাষাত সলনি হব।',s1:'1. আপোনাৰ ভাষা আৰু দেশ বাছক',s2:'2. আপোনাৰ বিনামূলীয়া কুণ্ডলী বনাওক',s3:'3. আপোনাৰ কুণ্ডলী (ছবি) পঢ়ক',s4:'4. বিবাহৰ বাবে কুণ্ডলী মিলন',s5:'5. ৰাশিফল, পঞ্চাঙ্গ আৰু মুহূৰ্ত',s6:'6. AI জ্যোতিষীক সুধক আৰু PDF ডাউনলোড কৰক'},
+bn:{nav:'📖 কীভাবে ব্যবহার করবেন',title:'📖 JyotirAI কীভাবে ব্যবহার করবেন — ধাপে ধাপে',sub:'সবকিছু ফ্রি। লগইন নেই, টাকা নেই। এই 6টি ধাপ মানুন — ছবিতে দেখানো আছে কী করতে হবে। উপরে আপনার ভাষা বাছুন, পুরো গাইড আপনার ভাষায় বদলে যাবে।',s1:'1. আপনার ভাষা ও দেশ বাছুন',s2:'2. আপনার ফ্রি কুণ্ডলী বানান',s3:'3. আপনার কুণ্ডলী (ছবি) পড়ুন',s4:'4. বিবাহের জন্য কুণ্ডলী মিলন',s5:'5. রাশিফল, পঞ্চাঙ্গ ও মুহূর্ত',s6:'6. AI জ্যোতিষীকে জিজ্ঞাসা করুন ও PDF ডাউনলোড করুন'},
+gu:{nav:'📖 કેવી રીતે વાપરવું',title:'📖 JyotirAI કેવી રીતે વાપરવું — પગલું દર પગલું',sub:'બધું ફ્રી છે. લોગિન નહીં, પૈસા નહીં. આ 6 પગલાં અનુસરો — ચિત્રો બતાવે છે શું કરવું. ઉપર તમારી ભાષા પસંદ કરો, આખી માર્ગદર્શિકા તમારી ભાષામાં બદલાઈ જશે.',s1:'1. તમારી ભાષા અને દેશ પસંદ કરો',s2:'2. તમારી ફ્રી કુંડળી બનાવો',s3:'3. તમારી કુંડળી (ચિત્ર) વાંચો',s4:'4. લગ્ન માટે કુંડળી મિલન',s5:'5. રાશિફળ, પંચાંગ અને મુહૂર્ત',s6:'6. AI જ્યોતિષીને પૂછો અને PDF ડાઉનલોડ કરો'},
+kn:{nav:'📖 ಹೇಗೆ ಬಳಸುವುದು',title:'📖 JyotirAI ಹೇಗೆ ಬಳಸುವುದು — ಹಂತ ಹಂತವಾಗಿ',sub:'ಎಲ್ಲವೂ ಉಚಿತ. ಲಾಗಿನ್ ಇಲ್ಲ, ಹಣ ಇಲ್ಲ. ಈ 6 ಹಂತಗಳನ್ನು ಅನುಸರಿಸಿ — ಚಿತ್ರಗಳು ಏನು ಮಾಡಬೇಕೆಂದು ತೋರಿಸುತ್ತವೆ. ಮೇಲೆ ನಿಮ್ಮ ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ, ಪೂರ್ಣ ಮಾರ್ಗದರ್ಶಿ ನಿಮ್ಮ ಭಾಷೆಗೆ ಬದಲಾಗುತ್ತದೆ.',s1:'1. ನಿಮ್ಮ ಭಾಷೆ ಮತ್ತು ದೇಶ ಆಯ್ಕೆಮಾಡಿ',s2:'2. ನಿಮ್ಮ ಉಚಿತ ಕುಂಡಲಿ ಮಾಡಿ',s3:'3. ನಿಮ್ಮ ಕುಂಡಲಿ (ಚಿತ್ರ) ಓದಿ',s4:'4. ವಿವಾಹಕ್ಕಾಗಿ ಕುಂಡಲಿ ಹೊಂದಾಣಿಕೆ',s5:'5. ರಾಶಿ ಭವಿಷ್ಯ, ಪಂಚಾಂಗ ಮತ್ತು ಮುಹೂರ್ತ',s6:'6. AI ಜ್ಯೋತಿಷಿಯನ್ನು ಕೇಳಿ ಮತ್ತು PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ'},
+ml:{nav:'📖 എങ്ങനെ ഉപയോഗിക്കാം',title:'📖 JyotirAI എങ്ങനെ ഉപയോഗിക്കാം — ഘട്ടം ഘട്ടമായി',sub:'എല്ലാം സൗജന്യം. ലോഗിൻ ഇല്ല, പണം ഇല്ല. ഈ 6 ഘട്ടങ്ങൾ പിന്തുടരുക — ചിത്രങ്ങൾ എന്ത് ചെയ്യണമെന്ന് കാണിക്കുന്നു. മുകളിൽ നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക, മുഴുവൻ ഗൈഡും നിങ്ങളുടെ ഭാഷയിലേക്ക് മാറും.',s1:'1. നിങ്ങളുടെ ഭാഷയും രാജ്യവും തിരഞ്ഞെടുക്കുക',s2:'2. നിങ്ങളുടെ സൗജന്യ ജാതകം ഉണ്ടാക്കുക',s3:'3. നിങ്ങളുടെ ജാതകം (ചിത്രം) വായിക്കുക',s4:'4. വിവാഹത്തിനായി ജാതക പൊരുത്തം',s5:'5. രാശിഫലം, പഞ്ചാംഗം, മുഹൂർത്തം',s6:'6. AI ജ്യോതിഷിയോട് ചോദിച്ച് PDF ഡൗൺലോഡ് ചെയ്യുക'},
+mr:{nav:'📖 कसे वापरावे',title:'📖 JyotirAI कसे वापरावे — टप्प्याटप्प्याने',sub:'सर्व काही मोफत आहे. लॉगिन नाही, पैसे नाहीत. हे 6 टप्पे पाळा — चित्रे काय करायचे ते दाखवतात. वर तुमची भाषा निवडा, संपूर्ण मार्गदर्शक तुमच्या भाषेत बदलेल.',s1:'1. तुमची भाषा आणि देश निवडा',s2:'2. तुमची मोफत कुंडली बनवा',s3:'3. तुमची कुंडली (चित्र) वाचा',s4:'4. विवाहासाठी कुंडली जुळणी',s5:'5. राशिभविष्य, पंचांग आणि मुहूर्त',s6:'6. AI ज्योतिषाला विचारा आणि PDF डाउनलोड करा'},
+ne:{nav:'📖 कसरी प्रयोग गर्ने',title:'📖 JyotirAI कसरी प्रयोग गर्ने — चरणबद्ध रूपमा',sub:'सबै निःशुल्क छ। लगइन छैन, पैसा छैन। यी 6 चरणहरू पालना गर्नुहोस् — तस्बिरहरूले के गर्ने देखाउँछन्। माथि आफ्नो भाषा छान्नुहोस्, पूरै गाइड तपाईंको भाषामा बदलिन्छ।',s1:'1. आफ्नो भाषा र देश छान्नुहोस्',s2:'2. आफ्नो निःशुल्क कुण्डली बनाउनुहोस्',s3:'3. आफ्नो कुण्डली (चित्र) पढ्नुहोस्',s4:'4. विवाहका लागि कुण्डली मिलान',s5:'5. राशिफल, पञ्चाङ्ग र मुहूर्त',s6:'6. AI ज्योतिषीलाई सोध्नुहोस् र PDF डाउनलोड गर्नुहोस्'},
+or:{nav:'📖 କିପରି ବ୍ୟବହାର କରିବେ',title:'📖 JyotirAI କିପରି ବ୍ୟବହାର କରିବେ — ପଦକ୍ରମ ଅନୁଯାୟୀ',sub:'ସବୁ ମାଗଣା। ଲଗଇନ୍ ନାହିଁ, ଟଙ୍କା ନାହିଁ। ଏହି 6ଟି ପଦକ୍ରମ ମାନନ୍ତୁ — ଚିତ୍ରରେ କଣ କରିବେ ଦେଖାଯାଇଛି। ଉପରେ ଆପଣଙ୍କ ଭାଷା ବାଛନ୍ତୁ, ସମ୍ପୂର୍ଣ୍ଣ ଗାଇଡ୍ ଆପଣଙ୍କ ଭାଷାରେ ବଦଳିଯିବ।',s1:'1. ଆପଣଙ୍କ ଭାଷା ଓ ଦେଶ ବାଛନ୍ତୁ',s2:'2. ଆପଣଙ୍କ ମାଗଣା କୁଣ୍ଡଳୀ କରନ୍ତୁ',s3:'3. ଆପଣଙ୍କ କୁଣ୍ଡଳୀ (ଚିତ୍ର) ପଢନ୍ତୁ',s4:'4. ବିବାହ ପାଇଁ କୁଣ୍ଡଳୀ ମେଳ',s5:'5. ରାଶିଫଳ, ପଞ୍ଚାଙ୍ଗ ଓ ମୁହୂର୍ତ୍ତ',s6:'6. AI ଜ୍ୟୋତିଷୀଙ୍କୁ ପଚାରନ୍ତୁ ଓ PDF ଡାଉନଲୋଡ୍ କରନ୍ତୁ'},
+pa:{nav:'📖 ਕਿਵੇਂ ਵਰਤਣਾ ਹੈ',title:'📖 JyotirAI ਕਿਵੇਂ ਵਰਤਣਾ ਹੈ — ਕਦਮ ਦਰ ਕਦਮ',sub:'ਸਭ ਕੁਝ ਮੁਫ਼ਤ ਹੈ। ਲੌਗਇਨ ਨਹੀਂ, ਪੈਸੇ ਨਹੀਂ। ਇਹ 6 ਕਦਮ ਮੰਨੋ — ਤਸਵੀਰਾਂ ਦੱਸਦੀਆਂ ਹਨ ਕੀ ਕਰਨਾ ਹੈ। ਉੱਪਰ ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ, ਪੂਰੀ ਗਾਈਡ ਤੁਹਾਡੀ ਭਾਸ਼ਾ ਵਿੱਚ ਬਦਲ ਜਾਵੇਗੀ।',s1:'1. ਆਪਣੀ ਭਾਸ਼ਾ ਅਤੇ ਦੇਸ਼ ਚੁਣੋ',s2:'2. ਆਪਣੀ ਮੁਫ਼ਤ ਕੁੰਡਲੀ ਬਣਾਓ',s3:'3. ਆਪਣੀ ਕੁੰਡਲੀ (ਤਸਵੀਰ) ਪੜ੍ਹੋ',s4:'4. ਵਿਆਹ ਲਈ ਕੁੰਡਲੀ ਮਿਲਾਨ',s5:'5. ਰਾਸ਼ੀਫਲ, ਪੰਚਾਂਗ ਅਤੇ ਮੁਹੂਰਤ',s6:'6. AI ਜੋਤਸ਼ੀ ਨੂੰ ਪੁੱਛੋ ਅਤੇ PDF ਡਾਊਨਲੋਡ ਕਰੋ'},
+ta:{nav:'📖 எப்படி பயன்படுத்துவது',title:'📖 JyotirAI எப்படி பயன்படுத்துவது — படிப்படியாக',sub:'அனைத்தும் இலவசம். உள்நுழைவு இல்லை, பணம் இல்லை. இந்த 6 படிகளைப் பின்பற்றுங்கள் — படங்கள் என்ன செய்ய வேண்டும் என்று காட்டுகின்றன. மேலே உங்கள் மொழியைத் தேர்ந்தெடுங்கள், முழு வழிகாட்டியும் உங்கள் மொழிக்கு மாறும்.',s1:'1. உங்கள் மொழி மற்றும் நாட்டைத் தேர்ந்தெடுங்கள்',s2:'2. உங்கள் இலவச ஜாதகத்தை உருவாக்குங்கள்',s3:'3. உங்கள் ஜாதகத்தை (படம்) படியுங்கள்',s4:'4. திருமணத்திற்கு ஜாதக பொருத்தம்',s5:'5. ராசி பலன், பஞ்சாங்கம், முகூர்த்தம்',s6:'6. AI ஜோதிடரிடம் கேட்டு PDF பதிவிறக்கவும்'},
+te:{nav:'📖 ఎలా ఉపయోగించాలి',title:'📖 JyotirAI ఎలా ఉపయోగించాలి — అంచెలంచెలుగా',sub:'అంతా ఉచితం. లాగిన్ లేదు, డబ్బు లేదు. ఈ 6 అంచెలను పాటించండి — చిత్రాలు ఏమి చేయాలో చూపిస్తాయి. పైన మీ భాషను ఎంచుకోండి, పూర్తి గైడ్ మీ భాషలోకి మారుతుంది.',s1:'1. మీ భాష మరియు దేశాన్ని ఎంచుకోండి',s2:'2. మీ ఉచిత జాతకం తయారుచేయండి',s3:'3. మీ జాతకం (చిత్రం) చదవండి',s4:'4. వివాహం కోసం జాతక పొంతన',s5:'5. రాశి ఫలితం, పంచాంగం, ముహూర్తం',s6:'6. AI జ్యోతిష్యుడిని అడిగి PDF డౌన్‌లోడ్ చేయండి'},
+ur:{nav:'📖 کیسے استعمال کریں',title:'📖 JyotirAI کیسے استعمال کریں — مرحلہ وار',sub:'سب کچھ مفت ہے۔ نہ لاگ ان، نہ ادائیگی۔ ان 6 مراحل پر عمل کریں — تصویریں بتاتی ہیں کیا کرنا ہے۔ اوپر اپنی زبان چنیں، پوری گائیڈ آپ کی زبان میں بدل جائے گی۔',s1:'1. اپنی زبان اور ملک چنیں',s2:'2. اپنی مفت کنڈلی بنائیں',s3:'3. اپنی کنڈلی (تصویر) پڑھیں',s4:'4. شادی کے لیے کنڈلی ملان',s5:'5. راشی پھل، پنچانگ اور مہورت',s6:'6. AI جوتشی سے پوچھیں اور PDF ڈاؤن لوڈ کریں'},
+sat:{nav:'📖 ᱪᱮᱫ ᱞᱮᱠᱟ ᱵᱮᱵᱷᱟᱨ',title:'📖 JyotirAI ᱪᱮᱫ ᱞᱮᱠᱟ ᱵᱮᱵᱷᱟᱨ — ᱛᱟᱹᱠᱤᱪ ᱛᱟᱹᱠᱤᱪ',sub:'ᱡᱷᱚᱛᱚ ᱯᱷᱨᱤ ᱠᱟᱱᱟ᱾ ᱞᱚᱜᱤᱱ ᱵᱟᱝ, ᱴᱟᱠᱟ ᱵᱟᱝ᱾ ᱱᱚᱣᱟ 6 ᱛᱟᱹᱠᱤᱪ ᱢᱟᱱᱟᱣ ᱢᱮ — ᱪᱤᱛᱟᱹᱨ ᱫᱮᱠᱷᱟᱣᱟ᱾ ᱪᱮᱫ ᱪᱮᱠᱟᱭᱮ᱾ ᱪᱮᱛᱟᱱᱨᱮ ᱟᱢᱟᱜ ᱯᱟᱹᱨᱥᱤ ᱵᱟᱪᱷᱟᱣ ᱢᱮ, ᱜᱚᱴᱟ ᱜᱟᱭᱰ ᱟᱢᱟᱜ ᱯᱟᱹᱨᱥᱤᱨᱮ ᱵᱚᱫᱚᱞᱚᱜᱼᱟ᱾',s1:'1. ᱟᱢᱟᱜ ᱯᱟᱹᱨᱥᱤ ᱟᱨ ᱫᱮᱥ ᱵᱟᱪᱷᱟᱣ ᱢᱮ',s2:'2. ᱟᱢᱟᱜ ᱯᱷᱨᱤ ᱠᱩᱱᱰᱞᱤ ᱵᱮᱱᱟᱣ ᱢᱮ',s3:'3. ᱟᱢᱟᱜ ᱠᱩᱱᱰᱞᱤ (ᱪᱤᱛᱟᱹᱨ) ᱯᱟᱲᱦᱟᱣ ᱢᱮ',s4:'4. ᱵᱟᱯᱞᱟ ᱞᱟᱹᱜᱤᱫ ᱠᱩᱱᱰᱞᱤ ᱢᱤᱞᱟᱱ',s5:'5. ᱨᱟᱥᱤᱯᱷᱚᱞ, ᱯᱚᱸᱪᱟᱝ ᱟᱨ ᱢᱩᱦᱩᱨᱛ',s6:'6. AI ᱡᱮᱭᱚᱛᱤᱥᱤ ᱠᱩᱞᱤ ᱢᱮ ᱟᱨ PDF ᱰᱟᱣᱱᱞᱚᱰ ᱢᱮ'},
+'mni-Mtei':{nav:'📖 ꯀꯔꯝꯅ ꯁꯤꯖꯤꯟꯅꯒꯅꯤ',title:'📖 JyotirAI ꯀꯔꯝꯅ ꯁꯤꯖꯤꯟꯅꯒꯅꯤ — ꯃꯊꯪ ꯃꯊꯪ',sub:'ꯄꯨꯝꯅꯃꯛ ꯐ꯭ꯔꯤꯅꯤ꯫ ꯂꯣꯒꯤꯟ ꯂꯩꯇꯦ, ꯁꯦꯟ ꯂꯩꯇꯦ꯫ ꯃꯊꯪ 6 ꯑꯁꯤ ꯏꯟꯅꯕꯤꯌꯨ — ꯃꯤꯠꯇꯨꯅ ꯀꯔꯤ ꯇꯧꯒꯅꯤ ꯍꯥꯏ꯫ ꯃꯊꯛꯇ ꯅꯍꯥꯛꯀꯤ ꯂꯣꯟ ꯈꯟꯕꯤꯌꯨ, ꯒꯥꯏꯗ ꯄꯨꯝꯅꯃꯛ ꯅꯍꯥꯛꯀꯤ ꯂꯣꯟꯗ ꯑꯣꯟꯒꯅꯤ꯫',s1:'1. ꯅꯍꯥꯛꯀꯤ ꯂꯣꯟ ꯑꯃꯁꯨꯡ ꯂꯩꯕꯥꯛ ꯈꯟꯕꯤꯌꯨ',s2:'2. ꯅꯍꯥꯛꯀꯤ ꯐ꯭ꯔꯤ ꯀꯨꯟꯗꯂꯤ ꯁꯦꯝꯕꯤꯌꯨ',s3:'3. ꯅꯍꯥꯛꯀꯤ ꯀꯨꯟꯗꯂꯤ (ꯃꯤꯠ) ꯄꯥꯕꯤꯌꯨ',s4:'4. ꯂꯨꯍꯣꯡꯒꯤꯗꯃꯛ ꯀꯨꯟꯗꯂꯤ ꯃꯤꯂꯥꯟ',s5:'5. ꯔꯥꯁꯤꯐꯜ, ꯄꯟꯆꯥꯡ ꯑꯃꯁꯨꯡ ꯃꯨꯍꯨꯔꯠ',s6:'6. AI ꯖ꯭ꯌꯣꯇꯤꯁꯤꯗ ꯍꯪꯕꯤꯌꯨ ꯑꯃꯁꯨꯡ PDF ꯗꯥꯎꯟꯂꯣꯗ ꯇꯧꯕꯤꯌꯨ'}
+};
+['brx','doi','gom','mai','sa'].forEach(c=>GUIDE[c]=GUIDE.hi);
+['ks','sd'].forEach(c=>GUIDE[c]=GUIDE.ur);
+function applyGuide(v){const g=GUIDE[v]||GUIDE.en;document.querySelectorAll('[data-g]').forEach(e=>{const k=e.getAttribute('data-g');if(g[k])e.textContent=g[k]})}
+
 const UIKEYS=['kundli','matching','horo','panchang','chat','articles','make'];
 function applyUI(v){const t=UI[v];if(!t)return;UIKEYS.forEach((k,i)=>document.querySelectorAll('[data-i="'+k+'"]').forEach(e=>e.textContent=t[i]));$('heroH').innerHTML=t[7];$('heroP').textContent=t[8];
-applyLabels(v);document.documentElement.lang=v;document.documentElement.dir=(v==='ur'||v==='sd'||v==='ks')?'rtl':'ltr';}
+applyLabels(v);applyGuide(v);document.documentElement.lang=v;document.documentElement.dir=(v==='ur'||v==='sd'||v==='ks')?'rtl':'ltr';}
 function savedLang(){try{const m=document.cookie.match(/googtrans=\/en\/([^;]+)/);if(m)return decodeURIComponent(m[1])}catch(e){}
 try{return localStorage.getItem('jyotirLang')||'en'}catch(e){return 'en'}}
 function setGoogCookie(v){const exp=';expires='+new Date(Date.now()+31536e6).toUTCString();
