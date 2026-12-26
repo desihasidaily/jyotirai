@@ -31,7 +31,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tab{padding:9px 15px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:700}.tab.on{background:var(--purple);color:#fff}
 .chartwrap{display:grid;grid-template-columns:minmax(280px,460px) 1fr;gap:22px;align-items:start}@media(max-width:800px){.chartwrap{grid-template-columns:1fr}}
 .ad{border:1px dashed #cbbd93;background:#fffaf0;border-radius:16px;padding:18px;text-align:center;color:#8a7a4d;font-size:13px;margin:28px 0;min-height:100px}
-.signs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.sign{cursor:pointer;text-align:center}.sign .sym{font-size:34px;color:var(--gold)}.sign:hover{border-color:var(--gold)}
+.signs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.sign{cursor:pointer;text-align:center;font:inherit;color:inherit;width:100%}.sign .sym{font-size:34px;color:var(--gold)}.sign:hover{border-color:var(--gold)}
 .chatlog{height:330px;overflow:auto;background:#fbfaff;border:1px solid var(--line);border-radius:16px;padding:16px}.msg{margin:10px 0;padding:12px 14px;border-radius:15px;line-height:1.55;max-width:88%}.bot{background:#efeaff}.me{background:var(--purple);color:#fff;margin-left:auto}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.chip{background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 13px;cursor:pointer;font-weight:600}
 .score{font-size:52px;font-family:Fraunces,serif;color:var(--purple)}.pill{display:inline-block;background:#efeaff;color:var(--purple);padding:5px 11px;border-radius:99px;font-weight:700;font-size:13px;margin:3px}
@@ -229,7 +229,7 @@ html{scroll-behavior:smooth}section{scroll-margin-top:96px}
 
 <div class="ad" aria-label="Advertisement">Advertisement</div>
 
-<section id="horoscope"><h2>Daily Horoscope</h2><p class="sub">Tap your Moon sign / Rashi.</p>
+<section id="horoscope"><h2>Daily Horoscope</h2><p class="sub">Tap your Moon sign / Rashi. <b>New horoscope comes automatically every day at midnight — no refresh needed.</b> Weekly changes every Monday and Monthly on the 1st, automatically.</p>
 <div class="tabs" id="hTabs"><button class="tab on" data-p="Daily">Daily</button><button class="tab" data-p="Weekly">Weekly</button><button class="tab" data-p="Monthly">Monthly</button></div>
 <div class="signs" id="signs"></div><div id="hresult" style="margin-top:16px"></div></section>
 
@@ -317,10 +317,17 @@ html{scroll-behavior:smooth}section{scroll-margin-top:96px}
 <div><b>Company</b><a href="#support">❤️ Support JyotirAI</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms</a></div>
 <div><b>Language</b><p class="note" style="color:#cfc9ee">23 languages: English + all 22 Eighth-Schedule languages. Pick your language at the top — the full page translates.</p><div id="google_translate_element"></div></div>
 </div>
-<p style="text-align:center;color:#9d97c4">© 2026 JyotirAI • Free for everyone • Ads + optional support</p></footer>
+<p style="text-align:center;color:#9d97c4">© <span id="yearNow">2026</span> JyotirAI • Free for everyone • Ads + optional support</p></footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const $=id=>document.getElementById(id), D2R=Math.PI/180, norm=x=>((x%360)+360)%360;
+const localDateStr=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const localMonthStr=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+const WEEKDAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function validBirth(dob,tob,tzOffset,label){if(!dob){alert('Please fill '+(label||'date of birth')+'.');return false}
+ const y=parseInt(String(dob).slice(0,4),10);if(!(y>=1900)){alert('Please enter a birth year of 1900 or later.');return false}
+ const dt=localToUTC(dob,tob||'12:00',tzOffset);if(isNaN(dt.getTime())||dt>new Date()){alert((label||'Date of birth')+' cannot be in the future.');return false}return true}
 const SIGNS=["Mesha (Aries)","Vrishabha (Taurus)","Mithuna (Gemini)","Karka (Cancer)","Simha (Leo)","Kanya (Virgo)","Tula (Libra)","Vrishchika (Scorpio)","Dhanu (Sagittarius)","Makara (Capricorn)","Kumbha (Aquarius)","Meena (Pisces)"];
 const SYM=["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"];
 const LORD=["Mars","Venus","Mercury","Moon","Sun","Mercury","Venus","Mars","Jupiter","Saturn","Saturn","Jupiter"];
@@ -539,8 +546,8 @@ out.push({name:'Manglik Dosha',txt:[1,2,4,7,8,12].includes(mh)?`Mars is in house
 const rahu=c.sid.Rahu,ketu=c.sid.Ketu;const others=Object.keys(c.sid).filter(p=>!['Rahu','Ketu'].includes(p)).map(p=>norm(c.sid[p]-rahu));
 const kaal=others.every(x=>x>0&&x<180)||others.every(x=>x>180);
 out.push({name:'Kaal Sarp Dosha',txt:kaal?'All planets lie on one side of the Rahu–Ketu axis — Kaal Sarp pattern present. Remedy: Shiva worship, especially on Mondays and Nag Panchami.':'Planets are spread on both sides of Rahu–Ketu — no Kaal Sarp dosha.'});
-const moonSign=Math.floor(c.sid.Moon/30),satSign=Math.floor(c.sid.Saturn/30);const diff=(satSign-moonSign+12)%12;
-out.push({name:'Shani Sade Sati (current)',txt:[11,0,1].includes(diff)?`Saturn is currently transiting ${diff===11?'12th':diff===0?'over your Moon sign':'2nd'} from your Moon sign — Sade Sati phase. Remedy: discipline, service, Hanuman Chalisa on Saturdays.`:'Saturn is not in Sade Sati position from your Moon sign right now.'});
+const moonSign=Math.floor(c.sid.Moon/30),nowD=new Date(),satNow=norm(planetLon('Saturn',nowD)-ayanamsa(nowD)),satSign=Math.floor(satNow/30);const diff=(satSign-moonSign+12)%12;
+out.push({name:'Shani Sade Sati (current)',txt:[11,0,1].includes(diff)?`Saturn is currently transiting ${SIGNS[satSign]} —  ${diff===11?'12th':diff===0?'over your Moon sign':'2nd'} from your Moon sign — Sade Sati phase. Remedy: discipline, service, Hanuman Chalisa on Saturdays.`:'Saturn is not in Sade Sati position from your Moon sign right now.'});
 return out}
 
 // JyotirAI v8 device memory (localStorage only — no server, no login)
@@ -593,7 +600,7 @@ function initAnimations(){const reduced=window.matchMedia&&matchMedia('(prefers-
  document.querySelectorAll('main section .card').forEach(el=>{el.classList.add('reveal');io.observe(el)})}
 
 function renderKundli(name,c,meta){current=c;currentName=name;currentMeta=meta||currentMeta;const moon=c.sid.Moon,nk=nakOf(moon),ds=dashas(c),now=new Date();const mem=rememberKundli(name,c,currentMeta);const memBadge=mem.ok?(mem.existed?`✓ Same person — same result as before • Viewed ${mem.count} times`:'✓ Saved in My Kundlis on this device'):'Result ready (browser storage unavailable on this device)';
-const curDasha=ds.find(d=>now>=d.start&&now<d.end)||ds[0];
+const curDasha=ds.find(d=>now>=d.start&&now<d.end)||ds[ds.length-1];
 const rows=Object.keys(c.sid).map(p=>{const l=c.sid[p];return`<tr><td><b>${p}</b></td><td>${SYM[Math.floor(l/30)]} ${SIGNS[Math.floor(l/30)]}</td><td>${fmtDeg(l)}</td><td>${planetHouse(c,p)}</td><td>${nakOf(l).name}</td></tr>`}).join('');
 const houses=HOUSE_MEAN.map((m,i)=>{const sign=(c.lagnaSign+i)%12;const pls=Object.keys(c.sid).filter(p=>planetHouse(c,p)===i+1);return`<tr><td>${i+1}</td><td>${SIGNS[sign]}</td><td>${LORD[sign]}</td><td>${pls.join(', ')||'—'}</td><td>${m}</td></tr>`}).join('');
 $('kresult').innerHTML=`<div class="card" style="margin-top:18px" id="report">
@@ -661,23 +668,36 @@ return{parts,total:parts.reduce((a,p)=>a+p.got,0)}}
 // Horoscope
 let hPeriod='Daily';
 function seedRand(s){let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507);h^=h>>>13;return(h>>>0)/4294967296}}
-const AREAS=[['Career','A pending task moves forward. Show your work calmly; a senior notices consistency more than speed.'],['Money','Small gains are possible, but avoid lending money today. Review one old expense.'],['Love','A kind, honest conversation removes a misunderstanding. Listen before replying.'],['Health','Energy improves with sleep, water and a morning walk. Do not ignore acidity or back pain.'],['Family','A family member needs your time more than advice. A shared meal brings peace.'],['Study','Concentration is strong in short focused sessions. Revise old notes today.']];
+const AREAS=[
+['Career',['A pending task moves forward. Show your work calmly; a senior notices consistency more than speed.','A small responsibility today can become a bigger opportunity. Finish one thing fully before starting the next.','Avoid arguing with a colleague over a small point. Written clarity will help more than loud words.','Skill learning brings gain. Spend even 30 minutes improving one work skill.','An old contact may open a useful door. Reply politely and follow up once.','Do not rush a signature or commitment. Read every line, then decide.']],
+['Money',['Small gains are possible, but avoid lending money today. Review one old expense.','A planned purchase is fine; an impulse purchase is not. Compare prices before paying.','Money stuck somewhere may move slowly. A polite reminder works better than pressure.','Save first, spend later — even a small fixed saving protects the future.','Check bills, subscriptions and auto-debits. One unwanted charge can be stopped.','Avoid speculation and borrowed-money risks. Steady income is your strength now.']],
+['Love',['A kind, honest conversation removes a misunderstanding. Listen before replying.','Small care matters more than big promises. Remember one detail your partner mentioned.','Do not test love with silence. Say clearly what you need, softly.','Old memories may return. Take the lesson, not the pain, into today.','A shared plan — food, walk or a short trip — brings you closer.','Respect boundaries. Trust grows when words and actions match.']],
+['Health',['Energy improves with sleep, water and a morning walk. Do not ignore acidity or back pain.','Light food and fixed meal timings suit you today. Avoid very late heavy dinner.','Stretch neck, shoulders and back if you sit long. Small movement breaks help.','Mind needs rest too — reduce late-night screen time for better sleep.','Do not self-medicate for a repeated symptom. A doctor check brings clarity.','Sunlight and fresh air lift mood and energy. Step out for some time.']],
+['Family',['A family member needs your time more than advice. A shared meal brings peace.','An elder\'s blessing or advice proves useful. Call home if you live away.','Avoid bringing old arguments into a new discussion. Start fresh today.','Help with one household task without being asked — it will be noticed.','Children or younger siblings respond well to patience, not scolding.','A family expense needs planning together. Decide calmly, not in hurry.']],
+['Study',['Concentration is strong in short focused sessions. Revise old notes today.','A difficult topic becomes easier when broken into small parts. Start with basics.','Avoid comparing your speed with others. Consistency beats one long tired session.','Write key points by hand — memory improves and revision becomes easy.','Ask a teacher or senior one clear doubt instead of staying confused.','Keep phone away for one study block. Focus returns faster than you expect.']]];
 function horoscope(sign){const d=new Date();const isoWeek=(()=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-day+3);const first=new Date(Date.UTC(t.getUTCFullYear(),0,4));const wk=1+Math.round(((t-first)/864e5-3+((first.getUTCDay()+6)%7))/7);return t.getUTCFullYear()+'-W'+wk})();
-const key=hPeriod==='Daily'?d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate():hPeriod==='Weekly'?isoWeek:'M'+d.getFullYear()+'-'+d.getMonth();
-const r=seedRand(sign+'|'+hPeriod+'|'+key);const pool=[...AREAS];for(let i=pool.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}const picks=pool.slice(0,3);
-const lucky=1+Math.floor(r()*9),colour=['Gold','White','Green','Orange','Blue','Pink','Yellow'][Math.floor(r()*7)],rating=3+Math.floor(r()*3);
-lastHoro={sign,period:hPeriod,picks,lucky,colour,rating};lastSign=sign;memStore.set('jyotirai_horo_last',{sign,period:hPeriod});document.querySelectorAll('#signs .sign').forEach((el,i)=>el.classList.toggle('on',i===sign));
-return`<div class="card"><h3>${SYM[sign]} ${SIGNS[sign]} — ${hPeriod} Horoscope</h3>${picks.map(p=>`<p><b>${p[0]}:</b> ${p[1]}</p>`).join('')}<p><span class="pill">Lucky number: ${lucky}</span><span class="pill">Lucky colour: ${colour}</span><span class="pill">Rating: ${'★'.repeat(rating)}</span></p><p class="actionbar"><button class="btn" onclick="horoPDF()">⬇ Download Horoscope PDF</button><button class="btn btn3" onclick="shareText('My JyotirAI ${hPeriod} horoscope for ${SIGNS[sign]}')">Share</button></p></div>`}
+const key=hPeriod==='Daily'?localDateStr(d):hPeriod==='Weekly'?isoWeek:'M'+localMonthStr(d);
+const r=seedRand(sign+'|'+hPeriod+'|'+key);const pool=[...AREAS];for(let i=pool.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+const picks=pool.slice(0,3).map(a=>[a[0],a[1][Math.floor(r()*a[1].length)]]);
+const lucky=1+Math.floor(r()*9),colour=['Gold','White','Green','Orange','Blue','Pink','Yellow','Red','Violet','Cream'][Math.floor(r()*10)],rating=3+Math.floor(r()*3);
+const luckyTime=['6–8 AM','8–10 AM','10 AM–12 PM','12–2 PM','2–4 PM','4–6 PM','6–8 PM'][Math.floor(r()*7)];
+const monday=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));
+const periodLabel=hPeriod==='Daily'?WEEKDAYS[d.getDay()]+', '+d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear():hPeriod==='Weekly'?'Week of '+monday.getDate()+' '+MONTHS[monday.getMonth()]+' '+monday.getFullYear():MONTHS[d.getMonth()]+' '+d.getFullYear();
+lastHoro={sign,period:hPeriod,picks,lucky,colour,rating,luckyTime,periodLabel};lastSign=sign;memStore.set('jyotirai_horo_last',{sign,period:hPeriod});
+document.querySelectorAll('#signs .sign').forEach((el,i)=>{el.classList.toggle('on',i===sign);el.setAttribute('aria-pressed',i===sign?'true':'false')});
+return`<div class="card"><h3>${SYM[sign]} ${SIGNS[sign]} — ${hPeriod} Horoscope</h3><p class="note" style="font-weight:700">📅 ${periodLabel} • Updates automatically ${hPeriod==='Daily'?'at midnight':hPeriod==='Weekly'?'every Monday':'on the 1st'} — no refresh needed.</p>${picks.map(p=>`<p><b>${p[0]}:</b> ${p[1]}</p>`).join('')}<p><span class="pill">Lucky number: ${lucky}</span><span class="pill">Lucky colour: ${colour}</span><span class="pill">Lucky time: ${luckyTime}</span><span class="pill">Rating: ${'★'.repeat(rating)}</span></p><p class="actionbar"><button class="btn" onclick="horoPDF()">⬇ Download Horoscope PDF</button><button class="btn btn3" onclick="shareText('My JyotirAI ${hPeriod} horoscope for ${SIGNS[sign]}')">Share</button></p></div>`}
 window.horoPDF=()=>{if(!lastHoro){alert('First tap your sign, then download the PDF.');return}const h=lastHoro;
-downloadPDF(h.period+' Horoscope - '+SIGNS[h.sign],[...h.picks.map(p=>p[0]+': '+p[1]),'','Lucky number: '+h.lucky,'Lucky colour: '+h.colour,'Rating: '+h.rating+' / 5'],'JyotirAI-Horoscope.pdf')};
+downloadPDF(h.period+' Horoscope - '+SIGNS[h.sign],[(h.periodLabel||''),'',...h.picks.map(p=>p[0]+': '+p[1]),'','Lucky number: '+h.lucky,'Lucky colour: '+h.colour,'Lucky time: '+(h.luckyTime||'-'),'Rating: '+h.rating+' / 5'],'JyotirAI-Horoscope.pdf')};
 // Panchang
 const TITHI=['Pratipada','Dwitiya','Tritiya','Chaturthi','Panchami','Shashthi','Saptami','Ashtami','Navami','Dashami','Ekadashi','Dwadashi','Trayodashi','Chaturdashi','Purnima/Amavasya'];
 const YOGA=['Vishkumbha','Priti','Ayushman','Saubhagya','Shobhana','Atiganda','Sukarma','Dhriti','Shula','Ganda','Vriddhi','Dhruva','Vyaghata','Harshana','Vajra','Siddhi','Vyatipata','Variyana','Parigha','Shiva','Siddha','Sadhya','Shubha','Shukla','Brahma','Indra','Vaidhriti'];
 function panchang(date,weekday){const noon=new Date(date);const ay=ayanamsa(noon);
 const sun=norm(sunLon(noon)-ay),moon=norm(moonLon(noon)-ay);const diff=norm(moon-sun);
 const tithi=Math.floor(diff/12),paksha=tithi<15?'Shukla Paksha':'Krishna Paksha';
-const karana=['Bava','Balava','Kaulava','Taitila','Garaja','Vanija','Vishti'][Math.floor(diff/6)%7];
-return{tithi:TITHI[tithi%15],paksha,nak:nakOf(moon).name,yoga:YOGA[Math.floor(norm(sun+moon)/(360/27))],karana,sunSign:SIGNS[Math.floor(sun/30)],moonSign:SIGNS[Math.floor(moon/30)],rahuKaal:['4:30–6:00 PM','7:30–9:00 AM','3:00–4:30 PM','12:00–1:30 PM','1:30–3:00 PM','10:30 AM–12:00 PM','9:00–10:30 AM'][(weekday!==undefined?weekday:date.getUTCDay())]}}
+const tithiName=tithi===14?'Purnima':tithi===29?'Amavasya':TITHI[tithi%15];
+const kIdx=Math.floor(diff/6);
+const karana=kIdx===0?'Kimstughna':kIdx===57?'Shakuni':kIdx===58?'Chatushpada':kIdx===59?'Naga':['Bava','Balava','Kaulava','Taitila','Garaja','Vanija','Vishti'][(kIdx-1)%7];
+return{tithi:tithiName,paksha,nak:nakOf(moon).name,yoga:YOGA[Math.floor(norm(sun+moon)/(360/27))],karana,sunSign:SIGNS[Math.floor(sun/30)],moonSign:SIGNS[Math.floor(moon/30)],rahuKaal:['4:30–6:00 PM','7:30–9:00 AM','3:00–4:30 PM','12:00–1:30 PM','1:30–3:00 PM','10:30 AM–12:00 PM','9:00–10:30 AM'][(weekday!==undefined?weekday:date.getUTCDay())]}}
 // AI chat (rule-based, uses chart)
 function aiReply(q){q=q.toLowerCase();const c=current;
 const base=c?`Your Lagna is ${SIGNS[c.lagnaSign]}, Moon sign ${SIGNS[Math.floor(c.sid.Moon/30)]}, Nakshatra ${nakOf(c.sid.Moon).name}. `:'Make your free Kundli above first for personal answers. ';
@@ -687,20 +707,23 @@ if(/money|wealth|paisa|income|rich/.test(q))return base+`Wealth is seen from the
 if(/health|bimari|disease/.test(q))return base+`Health needs regular sleep, food timing and movement. This is guidance only — for any symptom, please see a doctor. Morning sunlight and walking suit your chart.`;
 if(/lucky|number|colour|color/.test(q)){const n=c?nakOf(c.sid.Moon).i%9+1:7;return base+`Your lucky number is ${n}. Lucky colours: ${['gold & orange','white & silver','green','white & cream','red & gold','green & white','blue & pink','maroon','yellow','black & blue','violet','sea green'][c?Math.floor(c.sid.Moon/30):0]}. Lucky day: ${['Tuesday','Friday','Wednesday','Monday','Sunday','Wednesday','Friday','Tuesday','Thursday','Saturday','Saturday','Thursday'][c?c.lagnaSign:4]}.`}
 if(/dosha|manglik|kaal|sade/.test(q))return c?dosha(c).map(d=>d.name+': '+d.txt).join(' '):base+'After making your Kundli I can check Manglik, Kaal Sarp and Sade Sati.';
-if(/dasha/.test(q)){if(!c)return base;const ds=dashas(c),now=new Date(),cur=ds.find(d=>now>=d.start&&now<d.end);return base+`Your ${cur.planet} Mahadasha is running until ${cur.end.toDateString()}. Themes of ${cur.planet} will be prominent — work with its nature rather than against it.`}
+if(/dasha/.test(q)){if(!c)return base;const ds=dashas(c),now=new Date(),cur=ds.find(d=>now>=d.start&&now<d.end);if(!cur)return base+'Your Vimshottari Dasha table is shown in your Kundli result above.';return base+`Your ${cur.planet} Mahadasha is running until ${cur.end.toDateString()}. Themes of ${cur.planet} will be prominent — work with its nature rather than against it.`}
 if(/child|baby|pregnan/.test(q))return base+`Children are seen from the 5th house and Jupiter. Timing predictions need detailed chart study and medical guidance — please consult both a trusted astrologer and a doctor.`;
 if(/foreign|abroad|visa|travel/.test(q))return base+`Foreign connection is seen from the 9th and 12th houses and Rahu${c?' (house '+planetHouse(c,'Rahu')+')':''}. Keep documents ready and apply through proper legal channels.`;
-if(/hi|hello|namaste/.test(q))return '🙏 Namaste! Ask me about career, love, money, health, lucky number, dasha or dosha.';
-return base+`For “${q}”, look at the running dasha and the house connected with your question. Steady effort, honest conduct and patience are strongly supported. Ask me specifically about career, love, money, health, dasha or dosha for a deeper answer.`}
+if(/\b(hi|hello|namaste)\b/.test(q))return '🙏 Namaste! Ask me about career, love, money, health, lucky number, dasha or dosha.';
+return base+`For “${esc(q)}”, look at the running dasha and the house connected with your question. Steady effort, honest conduct and patience are strongly supported. Ask me specifically about career, love, money, health, dasha or dosha for a deeper answer.`}
 // Init UI
 ['k','m1','m2','p','mu'].forEach(initPlace);
 $('kform').onsubmit=e=>{e.preventDefault();const lat=parseFloat($('klat').value),lon=parseFloat($('klon').value);
-if(new Date($('kdob').value)>new Date()){alert('Date of birth cannot be in the future.');return}
+if(!$('kname').value.trim()){alert('Please enter your full name.');return}
 if(!(lat>=-90&&lat<=90&&lon>=-180&&lon<=180)){alert('Please enter valid latitude (-90 to 90) and longitude (-180 to 180).');return}
-const pl=getPlace('k');const d=localToUTC($('kdob').value,$('ktob').value,pl.tzOffset);
+const pl=getPlace('k');if(!validBirth($('kdob').value,$('ktob').value,pl.tzOffset,'Date of birth'))return;
+const d=localToUTC($('kdob').value,$('ktob').value,pl.tzOffset);
 renderKundli($('kname').value.trim(),chart(d,lat,lon),{gender:$('kgender').value,dob:$('kdob').value,tob:$('ktob').value,place:pl.place,country:pl.country,city:pl.city,tzOffset:pl.tzOffset,tzLabel:pl.tzLabel,lat,lon})};
 $('matchBtn').onclick=()=>{if(!$('m1dob').value||!$('m2dob').value){alert('Please fill both birth dates.');return}
 const pl1=getPlace('m1'),pl2=getPlace('m2');
+if(!validBirth($('m1dob').value,$('m1tob').value,pl1.tzOffset,'Partner 1 date of birth'))return;
+if(!validBirth($('m2dob').value,$('m2tob').value,pl2.tzOffset,'Partner 2 date of birth'))return;
 if(!([pl1.lat,pl2.lat].every(x=>x>=-90&&x<=90)&&[pl1.lon,pl2.lon].every(x=>x>=-180&&x<=180))){alert('Please select birth city / map place for both partners (valid latitude/longitude).');return}
 const p1={name:$('m1name').value.trim()||'Partner 1',gender:$('m1gender').value,dob:$('m1dob').value,tob:$('m1tob').value||'10:00',place:pl1.place,country:pl1.country,city:pl1.city,tzOffset:pl1.tzOffset,tzLabel:pl1.tzLabel,lat:pl1.lat,lon:pl1.lon};
 const p2={name:$('m2name').value.trim()||'Partner 2',gender:$('m2gender').value,dob:$('m2dob').value,tob:$('m2tob').value||'10:00',place:pl2.place,country:pl2.country,city:pl2.city,tzOffset:pl2.tzOffset,tzLabel:pl2.tzLabel,lat:pl2.lat,lon:pl2.lon};
@@ -716,7 +739,7 @@ $('mresult').innerHTML=`<div id="matchReport"><h3 style="text-align:center">${es
 <table><tr><th>Koota</th><th>Score</th><th>Drawing</th><th>Meaning</th></tr>${m.parts.map(p=>`<tr><td>${p.name}</td><td>${p.got}/${p.max}</td><td style="min-width:110px"><div class="bar" style="margin:0"><i style="width:${p.max?Math.round(p.got/p.max*100):0}%"></i></div></td><td>${p.note}</td></tr>`).join('')}</table>
 <p><b>${esc(p1.name)}:</b> Lagna ${SIGNS[c1.lagnaSign]}, Moon ${SIGNS[Math.floor(c1.sid.Moon/30)]}, Nakshatra ${nakOf(c1.sid.Moon).name}.<br><b>${esc(p2.name)}:</b> Lagna ${SIGNS[c2.lagnaSign]}, Moon ${SIGNS[Math.floor(c2.sid.Moon/30)]}, Nakshatra ${nakOf(c2.sid.Moon).name}.</p>
 <h3>Manglik Check (both)</h3><p><b>${esc(p1.name)}:</b> ${mang(c1)}<br><b>${esc(p2.name)}:</b> ${mang(c2)}</p>
-<h3>Remedies & Advice</h3><p>${m.total>=21?'Score is traditionally acceptable. Still check Manglik, health, family values and mutual consent before marriage.':'Do not decide only from this score. Traditional remedies include Vishnu/Hanuman worship, matching detailed charts with a trusted astrologer, and checking Nadi/Bhakoot cancellation rules.'}</p></div>`;
+<p class="note">Ashtakoota score uses simplified traditional tables from Moon sign and Nakshatra. For marriage, also check Manglik, health, family values and mutual consent.</p><h3>Remedies & Advice</h3><p>${m.total>=21?'Score is traditionally acceptable. Still check Manglik, health, family values and mutual consent before marriage.':'Do not decide only from this score. Traditional remedies include Vishnu/Hanuman worship, matching detailed charts with a trusted astrologer, and checking Nadi/Bhakoot cancellation rules.'}</p></div>`;
 countUp($('matchScoreNum'),m.total);renderMatches();$('mresult').scrollIntoView({behavior:'smooth'})}
 window.matchPDF=()=>{if(!lastMatch){alert('First match the Kundlis, then download the PDF.');return}const{p1,p2,c1,c2,m,verdict}=lastMatch;
 const lines=['Partner 1: '+p1.name+' ('+p1.gender+')','Born: '+p1.dob+' '+p1.tob+', '+p1.place+' ('+(p1.tzLabel||'')+')','Lagna: '+SIGNS[c1.lagnaSign]+', Moon: '+SIGNS[Math.floor(c1.sid.Moon/30)]+', Nakshatra: '+nakOf(c1.sid.Moon).name,'',
@@ -726,28 +749,83 @@ m.parts.forEach(p=>lines.push(p.name+': '+p.got+'/'+p.max+' - '+p.note));
 lines.push('','Manglik Check:',p1.name+': '+dosha(c1)[0].txt,p2.name+': '+dosha(c2)[0].txt);
 downloadPDF('Free Kundli Matching Report',lines,'JyotirAI-Matching-'+p1.name.replace(/[^a-z0-9]+/gi,'-')+'-'+p2.name.replace(/[^a-z0-9]+/gi,'-')+'.pdf')};
 window.selectSign=i=>{$('hresult').innerHTML=horoscope(i)};
-$('signs').innerHTML=SIGNS.map((s,i)=>`<div class="card sign" onclick="selectSign(${i})"><div class="sym">${SYM[i]}</div><b>${s}</b></div>`).join('');
+$('signs').innerHTML=SIGNS.map((s,i)=>`<button type="button" class="card sign" aria-pressed="false" onclick="selectSign(${i})"><span class="sym" style="display:block">${SYM[i]}</span><b>${s}</b></button>`).join('');
 document.querySelectorAll('#hTabs .tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('#hTabs .tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');hPeriod=b.dataset.p;if(lastSign!==null)$('hresult').innerHTML=horoscope(lastSign);else memStore.set('jyotirai_horo_last',{sign:null,period:hPeriod})});
 (()=>{const saved=memStore.get('jyotirai_horo_last',null);if(saved&&['Daily','Weekly','Monthly'].includes(saved.period)){hPeriod=saved.period;document.querySelectorAll('#hTabs .tab').forEach(x=>x.classList.toggle('on',x.dataset.p===hPeriod));if(Number.isInteger(saved.sign)&&saved.sign>=0&&saved.sign<12)$('hresult').innerHTML=horoscope(saved.sign)}})();
-const showPanchang=()=>{const pl=getPlace('p');const d=$('pdate').value?localToUTC($('pdate').value,'12:00',pl.tzOffset):new Date();const p=panchang(d,$('pdate').value?new Date($('pdate').value+'T12:00:00Z').getUTCDay():undefined);
-lastPanch={date:d,place:pl.place,tzLabel:pl.tzLabel,p};
-const lat=pl.lat||28.6139,decl=-23.44*Math.cos((360/365*(Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)+10))*D2R);
+const showPanchang=()=>{const pl=getPlace('p');if(!$('pdate').value)$('pdate').value=localDateStr();
+const ds=$('pdate').value;const d=localToUTC(ds,'12:00',pl.tzOffset);
+const weekday=new Date(ds+'T12:00:00Z').getUTCDay();const p=panchang(d,weekday);
+lastPanch={date:d,dateStr:ds,weekday,place:pl.place,tzLabel:pl.tzLabel,p};
+const lat=Number.isFinite(pl.lat)?pl.lat:28.6139,lon=Number.isFinite(pl.lon)?pl.lon:77.209;
+const[y0,m0,d0]=ds.split('-').map(Number);
+const doy=Math.floor((Date.UTC(y0,m0-1,d0)-Date.UTC(y0,0,0))/864e5);
+const decl=-23.44*Math.cos((360/365*(doy+10))*D2R);
 const cosH=Math.max(-1,Math.min(1,-Math.tan(lat*D2R)*Math.tan(decl*D2R)));const dayH=2*Math.acos(cosH)/D2R/15;
-const fmtT=h=>{const hh=Math.floor(h),mm=Math.round((h-hh)*60);return ((hh+11)%12+1)+':'+String(mm).padStart(2,'0')+' '+(hh>=12?'PM':'AM')};
-lastPanch.sunrise=fmtT(12-dayH/2);lastPanch.sunset=fmtT(12+dayH/2);
-$('presult').innerHTML=`<table><tr><td><b>Place</b></td><td>${esc(lastPanch.place)} (${esc(lastPanch.tzLabel||'')})</td></tr><tr><td><b>Sunrise / Sunset (approx)</b></td><td>${lastPanch.sunrise} / ${lastPanch.sunset}</td></tr><tr><td><b>Tithi</b></td><td>${p.paksha}, ${p.tithi}</td></tr><tr><td><b>Nakshatra</b></td><td>${p.nak}</td></tr><tr><td><b>Yoga</b></td><td>${p.yoga}</td></tr><tr><td><b>Karana</b></td><td>${p.karana}</td></tr><tr><td><b>Sun / Moon sign</b></td><td>${p.sunSign} / ${p.moonSign}</td></tr><tr><td><b>Rahu Kaal</b></td><td>${p.rahuKaal} (avoid new beginnings)</td></tr></table>`};
-$('pdate').value=new Date().toISOString().slice(0,10);$('pdate').onchange=showPanchang;showPanchang();
-$('panchPdf').onclick=()=>{if(!lastPanch)return;const p=lastPanch.p;downloadPDF('Daily Panchang',[ 'Date: '+lastPanch.date.toDateString(),'Place: '+lastPanch.place+' ('+(lastPanch.tzLabel||'')+')','Sunrise: '+lastPanch.sunrise,'Sunset: '+lastPanch.sunset,'Tithi: '+p.paksha+', '+p.tithi,'Nakshatra: '+p.nak,'Yoga: '+p.yoga,'Karana: '+p.karana,'Sun sign: '+p.sunSign,'Moon sign: '+p.moonSign,'Rahu Kaal: '+p.rahuKaal],'JyotirAI-Panchang.pdf')};
-$('mmonth').value=new Date().toISOString().slice(0,7);
+// Solar noon clock time: longitude east of the time-zone meridian = earlier noon.
+const solarNoon=12-(lon-pl.tzOffset/4)/15;
+const sunriseH=solarNoon-dayH/2,sunsetH=solarNoon+dayH/2;
+const fmtT=h=>{let mins=Math.round(((h%24)+24)%24*60);if(mins>=1440)mins-=1440;const hh=Math.floor(mins/60),mm=mins%60;return ((hh+11)%12+1)+':'+String(mm).padStart(2,'0')+' '+(hh>=12?'PM':'AM')};
+lastPanch.sunrise=fmtT(sunriseH);lastPanch.sunset=fmtT(sunsetH);
+// Rahu Kaal = one of 8 equal parts of daytime; weekday segment (Sun..Sat):
+const rahuSeg=[7,1,6,4,5,3,2][weekday],segH=dayH/8;
+p.rahuKaal=fmtT(sunriseH+rahuSeg*segH)+' – '+fmtT(sunriseH+(rahuSeg+1)*segH);
+const dateLabel=WEEKDAYS[weekday]+', '+d0+' '+MONTHS[m0-1]+' '+y0;
+$('presult').innerHTML=`<table><tr><td><b>Date</b></td><td>${dateLabel}${ds===localDateStr()?' (Today — updates automatically at midnight)':''}</td></tr><tr><td><b>Place</b></td><td>${esc(lastPanch.place)} (${esc(lastPanch.tzLabel||'')})</td></tr><tr><td><b>Sunrise / Sunset (approx)</b></td><td>${lastPanch.sunrise} / ${lastPanch.sunset}</td></tr><tr><td><b>Tithi</b></td><td>${p.paksha}, ${p.tithi}</td></tr><tr><td><b>Nakshatra</b></td><td>${p.nak}</td></tr><tr><td><b>Yoga</b></td><td>${p.yoga}</td></tr><tr><td><b>Karana</b></td><td>${p.karana}</td></tr><tr><td><b>Sun / Moon sign</b></td><td>${p.sunSign} / ${p.moonSign}</td></tr><tr><td><b>Rahu Kaal</b></td><td>${p.rahuKaal} (avoid new beginnings)</td></tr></table><p class="note">Panchang is calculated at local noon for the selected place, so Tithi/Nakshatra can differ from sunrise-based printed Panchang on boundary days. Sunrise, sunset and Rahu Kaal are approximate for your city.</p>`};
+$('pdate').value=localDateStr();$('pdate').onchange=showPanchang;showPanchang();
+$('panchPdf').onclick=()=>{if(!lastPanch)return;const p=lastPanch.p;downloadPDF('Daily Panchang',[ 'Date: '+(lastPanch.dateStr||lastPanch.date.toDateString()),'Place: '+lastPanch.place+' ('+(lastPanch.tzLabel||'')+')','Sunrise: '+lastPanch.sunrise,'Sunset: '+lastPanch.sunset,'Tithi: '+p.paksha+', '+p.tithi,'Nakshatra: '+p.nak,'Yoga: '+p.yoga,'Karana: '+p.karana,'Sun sign: '+p.sunSign,'Moon sign: '+p.moonSign,'Rahu Kaal: '+p.rahuKaal],'JyotirAI-Panchang.pdf')};
+$('mmonth').value=localMonthStr();
 $('muhBtn').onclick=()=>{const[y,m]=$('mmonth').value.split('-').map(Number);const goodNak={Marriage:['Rohini','Mrigashira','Magha','Uttara Phalguni','Hasta','Swati','Anuradha','Mula','Uttara Ashadha','Uttara Bhadrapada','Revati'],'Griha Pravesh (new home)':['Rohini','Mrigashira','Uttara Phalguni','Hasta','Chitra','Swati','Anuradha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Uttara Bhadrapada','Revati'],'Business / Shop opening':['Ashwini','Rohini','Mrigashira','Pushya','Uttara Phalguni','Hasta','Chitra','Swati','Anuradha','Uttara Ashadha','Shravana','Revati'],'Vehicle purchase':['Ashwini','Mrigashira','Punarvasu','Pushya','Hasta','Chitra','Swati','Anuradha','Shravana','Dhanishta','Revati'],Naamkaran:['Ashwini','Rohini','Mrigashira','Punarvasu','Pushya','Hasta','Swati','Anuradha','Shravana','Revati'],Travel:['Ashwini','Mrigashira','Punarvasu','Pushya','Hasta','Anuradha','Shravana','Dhanishta','Revati']};
 const list=goodNak[$('mact').value]||[];const out=[];
-const mpl=getPlace('mu');for(let day=1;day<=28;day++){const ds=y+'-'+String(m).padStart(2,'0')+'-'+String(day).padStart(2,'0');const d=localToUTC(ds,'12:00',mpl.tzOffset);const p=panchang(d,new Date(ds+'T12:00:00Z').getUTCDay());if(list.includes(p.nak)&&!['Chaturthi','Navami','Chaturdashi'].includes(p.tithi))out.push(`${d.toDateString()} — ${p.nak}, ${p.paksha} ${p.tithi}`)}
+const mv=$('mmonth').value;
+if(!/^\d{4}-\d{2}$/.test(mv)){alert('Please select a month for Muhurat.');return}
+if(mv<localMonthStr()){$('muhresult').innerHTML='<p><b>That month is already over.</b> Please choose the current month or a future month.</p>';lastMuh=null;return}
+const mpl=getPlace('mu');const daysInMonth=new Date(y,m,0).getDate();
+const startDay=mv===localMonthStr()?new Date().getDate():1;
+for(let day=startDay;day<=daysInMonth;day++){const ds=y+'-'+String(m).padStart(2,'0')+'-'+String(day).padStart(2,'0');const wd=new Date(ds+'T12:00:00Z').getUTCDay();const d=localToUTC(ds,'12:00',mpl.tzOffset);const p=panchang(d,wd);if(list.includes(p.nak)&&!['Chaturthi','Navami','Chaturdashi','Amavasya'].includes(p.tithi))out.push(`${WEEKDAYS[wd]}, ${day} ${MONTHS[m-1]} ${y} — ${p.nak}, ${p.paksha} ${p.tithi}`)}
 lastMuh={activity:$('mact').value,out,place:mpl.place,tzLabel:mpl.tzLabel};
-$('muhresult').innerHTML=(out.length?`<p><b>Auspicious days for ${$('mact').value}:</b></p><ul>${out.map(o=>`<li>${o}</li>`).join('')}</ul><p class="note">Avoid Rahu Kaal on the chosen day. For marriage, also match Kundlis above.</p>`:'<p>No strong day found this month — try next month.</p>')+(out.length?'<p class="actionbar"><button class="btn" onclick="muhPDF()">⬇ Download Muhurat PDF</button></p>':'')};
+$('muhresult').innerHTML=(out.length?`<p><b>Auspicious days for ${$('mact').value}:</b></p><ul>${out.map(o=>`<li>${o}</li>`).join('')}</ul><p class="note">Basic check by Nakshatra and Tithi for your selected place. Avoid Rahu Kaal on the chosen day (see Panchang for that date). For marriage, also match Kundlis above and confirm the final Muhurat time with a trusted astrologer.</p>`:'<p>No strong day found in the remaining days of this month — try next month.</p>')+(out.length?'<p class="actionbar"><button class="btn" onclick="muhPDF()">⬇ Download Muhurat PDF</button></p>':'')};
 window.muhPDF=()=>{if(!lastMuh||!lastMuh.out.length){alert('First find auspicious days.');return}downloadPDF('Muhurat Finder - '+lastMuh.activity,['Place: '+(lastMuh.place||'-')+' ('+(lastMuh.tzLabel||'')+')','',...lastMuh.out],'JyotirAI-Muhurat.pdf')};
-$('chatform').onsubmit=e=>{e.preventDefault();const q=$('chatin').value.trim();if(!q)return;$('chatlog').innerHTML+=`<div class="msg me">${q.replace(/</g,'&lt;')}</div>`;$('chatin').value='';
+$('chatform').onsubmit=e=>{e.preventDefault();const q=$('chatin').value.trim();if(!q)return;$('chatlog').innerHTML+=`<div class="msg me">${esc(q)}</div>`;$('chatin').value='';
 setTimeout(()=>{$('chatlog').innerHTML+=`<div class="msg bot">✦ ${aiReply(q)}</div>`;$('chatlog').scrollTop=1e6},500);$('chatlog').scrollTop=1e6};
 document.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{$('chatin').value=ch.textContent;$('chatform').requestSubmit()});
+// ---- Automatic date change system (no refresh needed) ----
+// Horoscope (Daily/Weekly/Monthly), Today's Panchang, Muhurat month,
+// "Today's Rashifal" date line and footer year update by themselves at
+// midnight, and also when the phone/tab wakes up after midnight.
+let jyotirToday=localDateStr(),jyotirMonth=localMonthStr();
+function refreshDateSensitive(prevDay,prevMonth){
+ const now=new Date(),today=localDateStr(now),month=localMonthStr(now);
+ const yn=$('yearNow');if(yn)yn.textContent=now.getFullYear();
+ const tr=$('todayRashifalDate');
+ if(tr)tr.textContent='Today\'s Rashifal — '+now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'. Tap your sign below. New horoscope every day automatically at midnight, weekly and monthly also free.';
+ if(lastSign!==null)$('hresult').innerHTML=horoscope(lastSign);
+ // Only roll Panchang date if user was viewing "today" (never overwrite a date they picked)
+ if($('pdate').value===prevDay){$('pdate').value=today;showPanchang()}
+ else if($('pdate').value===today){showPanchang()}
+ // Only roll Muhurat month if user was on the previous current month
+ if(month!==prevMonth&&$('mmonth').value===prevMonth){$('mmonth').value=month;
+  if(lastMuh&&$('muhresult').innerHTML.trim())$('muhBtn').click()}
+}
+function checkDateRollover(force){
+ const today=localDateStr(),month=localMonthStr();
+ if(force||today!==jyotirToday||month!==jyotirMonth){
+  const prevDay=jyotirToday,prevMonth=jyotirMonth;
+  jyotirToday=today;jyotirMonth=month;
+  refreshDateSensitive(prevDay,prevMonth);
+ }
+}
+function scheduleMidnightRefresh(){
+ const now=new Date();
+ const next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,2);
+ setTimeout(()=>{checkDateRollover(true);scheduleMidnightRefresh()},Math.max(1000,next-now));
+}
+scheduleMidnightRefresh();
+setInterval(()=>checkDateRollover(false),30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDateRollover(false)});
+window.addEventListener('focus',()=>checkDateRollover(false));
+window.addEventListener('pageshow',()=>checkDateRollover(false));
+window.jyotirCheckDateRollover=checkDateRollover;
+(()=>{const yn=$('yearNow');if(yn)yn.textContent=new Date().getFullYear()})();
 const ARTS=[['What is a Kundli?','A Kundli is a map of the sky at your birth moment — Lagna, Moon sign, Nakshatra and planetary houses together describe tendencies, timing and remedies.'],['Vimshottari Dasha explained','Life is divided into planetary periods totalling 120 years. Your Moon Nakshatra decides the starting dasha; the running dasha colours current events.'],['Manglik Dosha: truth & remedies','Mars in houses 1,2,4,7,8,12 creates Manglik influence. It is common, often cancels, and is checked during matching — not a reason to fear.'],['Sade Sati without fear','Saturn passing around your Moon sign for ~7.5 years teaches discipline. It is a period of maturity, not punishment.'],['How Kundli Matching works','Ashtakoota compares 8 factors out of 36 — Varna, Vashya, Tara, Yoni, Maitri, Gana, Bhakoot and Nadi. 18+ is traditionally acceptable, 28+ excellent.'],['Panchang: the five limbs','Tithi, Vara, Nakshatra, Yoga and Karana together make the daily Panchang used for festivals and Muhurat.']];
 $('arts').innerHTML=ARTS.map(a=>`<details class="card"><summary>${a[0]}</summary><p class="sub">${a[1]}</p><p class="sub">Use JyotirAI free tools above to see this in your own chart: make your Kundli, check Dasha and Dosha, read today's Panchang, and ask the AI Astrologer. Always cross-check important decisions with qualified professionals and family elders.</p></details>`).join('');
 renderSaved();initAnimations();
@@ -930,7 +1008,7 @@ window.GROWTH_CONFIG={ga4MeasurementId:"G-N7T7FJ9ZJ7",searchConsoleVerified:fals
   x.fillStyle='#D6AD55';x.font='bold 72px Georgia,serif';x.textAlign='center';x.fillText('JyotirAI',540,150);
   x.fillStyle='#FAF8F2';x.font='34px Arial';x.fillText('Ancient Wisdom. Powered by AI.',540,205);
   x.textAlign='left';var y=300;
-  lines.slice(0,14).forEach(function(line,i){x.fillStyle=i===0?'#D6AD55':'#FAF8F2';x.font=(i===0?'bold 52px':'38px')+' Arial';
+  lines.slice(0,14).forEach(function(line,i){if(y>1160)return;x.fillStyle=i===0?'#D6AD55':'#FAF8F2';x.font=(i===0?'bold 52px':'38px')+' Arial';
    var words=line.split(' '),cur='';
    words.forEach(function(w){if((cur+' '+w).length>42){x.fillText(cur,90,y);y+=52;cur=w;}else cur=cur?cur+' '+w:w;});
    if(cur){x.fillText(cur,90,y);y+=62;}});
