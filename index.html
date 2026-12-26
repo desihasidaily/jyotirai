@@ -280,7 +280,12 @@ html{scroll-behavior:smooth}section{scroll-margin-top:96px}
 </div>
 <label style="display:block;margin-top:14px">Message (optional)<input id="supportMessage" maxlength="200" placeholder="A short message for JyotirAI"></label>
 <div class="support-actions">
-<button type="button" class="btn" id="supportDonateBtn" onclick="donateJyotirAI()">❤️ Donate Securely</button>
+<div class="payment-modes-box" style="border:2px solid #22c55e;border-radius:16px;padding:14px 16px;margin:14px 0;background:rgba(34,197,94,.12);text-align:left">
+<p style="margin:0 0 8px;font-size:18px;font-weight:800">💳 Payment Modes — pay any way you like</p>
+<p style="margin:0 0 8px;font-size:16px;line-height:1.9"><span style="display:inline-block;border:1px solid #22c55e;border-radius:999px;padding:4px 12px;margin:2px;font-weight:700">📱 UPI — GPay / PhonePe / Paytm</span> <span style="display:inline-block;border:1px solid #22c55e;border-radius:999px;padding:4px 12px;margin:2px;font-weight:700">🔳 UPI QR Code</span> <span style="display:inline-block;border:1px solid #22c55e;border-radius:999px;padding:4px 12px;margin:2px;font-weight:700">💳 Debit / Credit Card</span> <span style="display:inline-block;border:1px solid #22c55e;border-radius:999px;padding:4px 12px;margin:2px;font-weight:700">🏦 NetBanking</span> <span style="display:inline-block;border:1px solid #22c55e;border-radius:999px;padding:4px 12px;margin:2px;font-weight:700">👛 Wallets</span></p>
+<p style="margin:0;font-size:15px"><b>How to pay:</b> 1) Choose your amount / plan &nbsp;→&nbsp; 2) Press the Donate / Buy button &nbsp;→&nbsp; 3) Razorpay secure page opens — choose UPI, QR, Card or NetBanking there and pay. Never enter card/UPI PIN on this page.</p>
+</div>
+<button type="button" class="btn" id="supportDonateBtn" onclick="donateJyotirAI()">❤️ Donate — UPI / QR / Card / NetBanking</button>
 <button type="button" class="btn btn3" onclick="shareJyotirAI()">Share JyotirAI</button>
 </div>
 <div class="support-status" id="supportStatus" aria-live="polite">Secure Razorpay payment — UPI, card and netbanking. Enter payment details only on Razorpay’s secure page, never on JyotirAI.</div>
@@ -969,7 +974,7 @@ window.GROWTH_CONFIG={ga4MeasurementId:"G-N7T7FJ9ZJ7",searchConsoleVerified:fals
   function setBusy(value){
     busy=value;
     var btn=el('supportDonateBtn');
-    if(btn){btn.disabled=value;btn.textContent=value?'Please wait…':'❤️ Donate Securely'}
+    if(btn){btn.disabled=value;btn.textContent=value?'Please wait…':'❤️ Donate — UPI / QR / Card / NetBanking'}
   }
   function selectedAmount(){
     var input=el('supportAmount');
