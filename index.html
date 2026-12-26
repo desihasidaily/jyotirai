@@ -41,7 +41,16 @@ footer{background:var(--navy);color:#ddd8f5;padding:42px 18px}footer .in{max-wid
 .pdfnote{background:#fff3d6;border:1px solid var(--gold);border-radius:14px;padding:13px 16px;font-weight:700;margin-top:14px}
 details.card summary{cursor:pointer;font-weight:800;color:var(--purple);font-size:18px}
 .brandgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.brandbox{border-radius:16px;padding:22px;text-align:center;border:1px solid var(--line)}
-@media print{header,.hero,.ad,.noprint,footer{display:none!important}body{background:#fff}main{padding:0}
+.support-card{background:linear-gradient(135deg,var(--navy),var(--purple));color:#fff;border:1px solid #D6AD5588;border-radius:24px;padding:28px;box-shadow:0 18px 44px #38245F33;overflow:hidden;position:relative}
+.support-card:before{content:"✦";position:absolute;right:22px;top:8px;font-size:92px;color:#D6AD5526;line-height:1}
+.support-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;position:relative}
+.support-card h2{color:#fff}.support-card .sub{color:#efeaff}.support-points{display:grid;gap:10px;margin:18px 0}.support-points div{background:#ffffff14;border:1px solid #ffffff24;border-radius:14px;padding:12px 14px}
+.support-form{background:#fff;color:var(--char);border-radius:20px;padding:20px;box-shadow:0 12px 32px #0003}.support-form h3{margin-top:0}
+.amount-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:10px 0 14px}.amount-btn{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 8px;font:inherit;font-weight:800;cursor:pointer;color:var(--purple)}.amount-btn:hover,.amount-btn.on{background:#fff3d6;border-color:var(--gold);color:#7a5b12}
+.support-form .form{grid-template-columns:1fr 1fr}.support-status{background:#fff8e6;border:1px solid #ecd9a0;border-radius:13px;padding:12px 14px;line-height:1.55;margin-top:14px;font-weight:650}
+.support-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.support-actions .btn{flex:1;min-width:170px}.support-actions .btn:disabled{opacity:.65;cursor:wait}
+@media(max-width:760px){.support-grid{grid-template-columns:1fr}.support-card{padding:21px}.support-form .form{grid-template-columns:1fr}.amount-grid{grid-template-columns:repeat(2,1fr)}}
+@media print{header,.hero,.ad,.noprint,footer,#support{display:none!important}body{background:#fff}main{padding:0}
 body.printing main>section,body.printing main>.ad{display:none!important}
 body.printing main>section.print-target{display:block!important}
 body.printing .print-target>*:not(.print-area){display:none!important}}
@@ -109,12 +118,12 @@ html{scroll-behavior:smooth}section{scroll-margin-top:96px}
 <meta name="twitter:title" content="JyotirAI — Free Vedic Kundli, Kundli Matching, Horoscope, Panchang & AI Astrologer">
 <meta name="twitter:description" content="JyotirAI: Ancient Wisdom. Powered by AI. Free Vedic Kundli with North, South and East Indian charts, Kundli matching out of 36, daily horoscope, Panchang, Dasha, Dosha, Muhurat, AI astrologer and free PDF reports in 23 languages.">
 <meta name="twitter:image" content="https://desihasidaily.github.io/jyotirai/og-jyotirai.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "JyotirAI", "url": "https://desihasidaily.github.io/jyotirai/", "inLanguage": "en"}, {"@type": "WebApplication", "name": "JyotirAI", "url": "https://desihasidaily.github.io/jyotirai/", "applicationCategory": "LifestyleApplication", "operatingSystem": "Web browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "description": "JyotirAI: Ancient Wisdom. Powered by AI. Free Vedic Kundli with North, South and East Indian charts, Kundli matching out of 36, daily horoscope, Panchang, Dasha, Dosha, Muhurat, AI astrologer and free PDF reports in 23 languages."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is JyotirAI Kundli really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kundli, matching, horoscope, Panchang, Muhurat, AI astrologer and PDF reports are all free with ads. No registration or payment."}}, {"@type": "Question", "name": "Which chart styles does JyotirAI give?", "acceptedAnswer": {"@type": "Answer", "text": "North Indian, South Indian and East Indian charts, plus Navamsa D9 and Chandra Kundli."}}, {"@type": "Question", "name": "How many languages does JyotirAI support?", "acceptedAnswer": {"@type": "Answer", "text": "English plus all 22 languages of the Eighth Schedule of the Indian Constitution, 23 languages in total."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "JyotirAI", "url": "https://desihasidaily.github.io/jyotirai/", "inLanguage": "en"}, {"@type": "WebApplication", "name": "JyotirAI", "url": "https://desihasidaily.github.io/jyotirai/", "applicationCategory": "LifestyleApplication", "operatingSystem": "Web browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "description": "JyotirAI: Ancient Wisdom. Powered by AI. Free Vedic Kundli with North, South and East Indian charts, Kundli matching out of 36, daily horoscope, Panchang, Dasha, Dosha, Muhurat, AI astrologer and free PDF reports in 23 languages."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is JyotirAI Kundli really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kundli, matching, horoscope, Panchang, Muhurat, AI astrologer and PDF reports are all free with ads. No registration or payment is required. Voluntary donations are optional and do not unlock any extra feature."}}, {"@type": "Question", "name": "Which chart styles does JyotirAI give?", "acceptedAnswer": {"@type": "Answer", "text": "North Indian, South Indian and East Indian charts, plus Navamsa D9 and Chandra Kundli."}}, {"@type": "Question", "name": "How many languages does JyotirAI support?", "acceptedAnswer": {"@type": "Answer", "text": "English plus all 22 languages of the Eighth Schedule of the Indian Constitution, 23 languages in total."}}]}]}</script>
 <!-- /GROWTH-SEO-v1 head -->
 </head><body>
 <header><div class="nav">
 <a class="logo" href="#top"><svg width="48" height="48" viewBox="0 0 120 120"><circle cx="60" cy="60" r="34" fill="none" stroke="#D6AD55" stroke-width="3" stroke-dasharray="4 5"/><circle cx="60" cy="60" r="17" fill="none" stroke="#D6AD55" stroke-width="3"/><path d="M60 34 L66 54 L86 60 L66 66 L60 86 L54 66 L34 60 L54 54Z" fill="#8067C7"/><circle cx="60" cy="60" r="6" fill="#D6AD55"/></svg><span>Jyotir<b>AI</b><small>ANCIENT WISDOM • POWERED BY AI</small></span></a>
-<nav><a href="#guide" data-g="nav">How to Use</a><a href="#kundli" data-i="kundli">Free Kundli</a><a href="#matching" data-i="matching">Matching</a><a href="#horoscope" data-i="horo">Horoscope</a><a href="#panchang" data-i="panchang">Panchang</a><a href="#chat" data-i="chat">AI Astrologer</a><a href="#dashboard">My Kundlis</a><a href="#articles" data-i="articles">Learn</a></nav>
+<nav><a href="#guide" data-g="nav">How to Use</a><a href="#kundli" data-i="kundli">Free Kundli</a><a href="#matching" data-i="matching">Matching</a><a href="#horoscope" data-i="horo">Horoscope</a><a href="#panchang" data-i="panchang">Panchang</a><a href="#chat" data-i="chat">AI Astrologer</a><a href="#dashboard">My Kundlis</a><a href="#articles" data-i="articles">Learn</a><a href="#support">❤️ Support</a></nav>
 <select class="lang notranslate" id="lang" aria-label="Language"></select>
 </div></header>
 
@@ -123,16 +132,16 @@ html{scroll-behavior:smooth}section{scroll-margin-top:96px}
 <h1 id="heroH">Discover Your Destiny with <span>JyotirAI</span></h1>
 <p id="heroP">Generate your free Vedic Kundli, explore your horoscope and receive AI-powered astrological insights in your language.</p>
 <div class="hi">प्राचीन ज्योतिष, आधुनिक तकनीक।</div>
-<div class="badges"><span class="badge">✓ 100% Free — no premium</span><span class="badge">✓ No registration needed</span><span class="badge">✓ Free PDF report</span><span class="badge">✓ 23 languages</span></div>
-<p style="margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" href="#kundli" data-i="make">Make My Free Kundli →</a><a class="btn btn3" href="#guide" data-g="nav">📖 How to Use</a></p>
+<div class="badges"><span class="badge">✓ 100% Free — support is optional</span><span class="badge">✓ No registration needed</span><span class="badge">✓ Free PDF report</span><span class="badge">✓ 23 languages</span></div>
+<p style="margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" href="#kundli" data-i="make">Make My Free Kundli →</a><a class="btn btn3" href="#guide" data-g="nav">📖 How to Use</a><a class="btn btn3" href="#support">❤️ Support JyotirAI</a></p>
 </div>
 
 <main>
-<div class="ad" aria-label="Advertisement">Advertisement<br><span class="note">JyotirAI is free for everyone. Ads keep it free — no subscriptions, no paid reports, ever.</span></div>
+<div class="ad" aria-label="Advertisement">Advertisement<br><span class="note">JyotirAI is free for everyone. Ads and optional support keep it free — no subscriptions and no paid reports.</span></div>
 
 
 <section id="guide"><h2 data-g="title">📖 How to Use JyotirAI — Step by Step</h2>
-<p class="sub" data-g="sub">Everything is free. No login, no payment. Follow these 6 steps — pictures show exactly what to do. Pick your language at the top and this full guide changes to your language.</p>
+<p class="sub" data-g="sub">Everything is free. No login and no payment required. Follow these 6 steps — pictures show exactly what to do. Pick your language at the top and this full guide changes to your language.</p>
 <div class="guidegrid">
 <div class="card step"><span class="num">1</span>
 <svg viewBox="0 0 400 150" role="img" aria-label="Choose language and country"><circle cx="90" cy="75" r="48" fill="none" stroke="#D6AD55" stroke-width="4"/><ellipse cx="90" cy="75" rx="22" ry="48" fill="none" stroke="#8067C7" stroke-width="3"/><path d="M42 75h96M52 48h76M52 102h76" stroke="#8067C7" stroke-width="3" fill="none"/><rect x="170" y="34" width="200" height="34" rx="10" fill="#FAF8F2"/><text x="186" y="57" font-size="17" font-weight="bold" fill="#101329">🌐 Language ▾</text><rect x="170" y="82" width="200" height="34" rx="10" fill="#D6AD55"/><text x="186" y="105" font-size="17" font-weight="bold" fill="#1c1605">📍 Country ▾</text></svg>
@@ -196,7 +205,7 @@ html{scroll-behavior:smooth}section{scroll-margin-top:96px}
 <div><b>◐ Karana</b><br>Half of a Tithi — used for daily work timing.</div>
 <div><b>⚠ Rahu Kaal</b><br>Daily inauspicious time — avoid starting new work then.</div>
 </div>
-<p class="pdfnote">🆓 No server, no login, no payment: JyotirAI runs fully in your browser on free hosting. Your birth details are never uploaded. Only the map, language translation and advertisements need internet.</p>
+<p class="pdfnote">🆓 No login and no payment required: Kundli calculations run fully in your browser, and your birth details are never uploaded. Map, language translation, advertisements and the optional secure donation need internet.</p>
 </div></section>
 
 <section id="kundli"><h2 data-i="kundli">Free Kundli Generator</h2><p class="sub">Enter birth details. Your chart is calculated in your browser (Lahiri ayanamsa) — nothing is uploaded.</p>
@@ -239,6 +248,48 @@ html{scroll-behavior:smooth}section{scroll-margin-top:96px}
 
 <section id="articles"><h2>Learn Astrology</h2><div class="grid" id="arts"></div></section>
 
+
+<section id="support" aria-label="Support JyotirAI with a voluntary donation">
+<div class="support-card">
+<div class="support-grid">
+<div>
+<h2>❤️ Support JyotirAI — Keep It Free for Everyone</h2>
+<p class="sub"><b>JyotirAI needs your support.</b> Kundli, matching, horoscope, Panchang, Muhurat, AI astrologer and PDF reports are free for everyone. If JyotirAI helped you, please consider a small voluntary donation.</p>
+<div class="support-points">
+<div>✦ Your support helps with hosting, development and keeping every report free.</div>
+<div>✦ It helps us improve accuracy, languages and new astrology features.</div>
+<div>✦ Every amount matters — even ₹51 is a big encouragement.</div>
+</div>
+<p class="sub"><b>Donation is completely optional.</b> It does not unlock premium features, because JyotirAI has no premium lock. Everyone gets the same free features, whether they donate or not.</p>
+<p class="sub">Cannot donate? Sharing JyotirAI with family and friends is also real support. 🙏</p>
+</div>
+<div class="support-form">
+<h3>Choose your support amount</h3>
+<div class="amount-grid" role="group" aria-label="Donation amount">
+<button type="button" class="amount-btn" data-support-amount="51">₹51</button>
+<button type="button" class="amount-btn on" data-support-amount="101">₹101</button>
+<button type="button" class="amount-btn" data-support-amount="251">₹251</button>
+<button type="button" class="amount-btn" data-support-amount="501">₹501</button>
+<button type="button" class="amount-btn" data-support-amount="1001">₹1,001</button>
+<button type="button" class="amount-btn" data-support-custom="1">Your amount</button>
+</div>
+<label>Donation amount (₹)<input id="supportAmount" type="number" min="10" max="100000" step="1" value="101" inputmode="numeric" autocomplete="off"></label>
+<div class="form" style="margin-top:14px">
+<label>Your name (optional)<input id="supportName" maxlength="60" placeholder="Your name" autocomplete="name"></label>
+<label>Email for receipt (optional)<input id="supportEmail" type="email" maxlength="120" placeholder="you@example.com" autocomplete="email"></label>
+</div>
+<label style="display:block;margin-top:14px">Message (optional)<input id="supportMessage" maxlength="200" placeholder="A short message for JyotirAI"></label>
+<div class="support-actions">
+<button type="button" class="btn" id="supportDonateBtn" onclick="donateJyotirAI()">❤️ Donate Securely</button>
+<button type="button" class="btn btn3" onclick="shareJyotirAI()">Share JyotirAI</button>
+</div>
+<div class="support-status" id="supportStatus" aria-live="polite">Secure Razorpay payment — UPI, card and netbanking. Enter payment details only on Razorpay’s secure page, never on JyotirAI.</div>
+<p class="note">Minimum ₹10. The payment is verified on our server before it is recorded as a successful donation. Please keep your Payment ID after donating.</p>
+</div>
+</div>
+</div>
+</section>
+
 <section id="brand"><h2>JyotirAI Brand Kit</h2><p class="sub">Official logo, icon and social designs — free to download for JyotirAI promotion.</p>
 <div class="brandgrid">
 <div class="brandbox" style="background:var(--navy);color:#fff"><div class="logo" style="justify-content:center">Jyotir<b>AI</b></div><p>Main logo — dark background</p><button class="btn" onclick="downloadLogo('dark')">⬇ Download Logo</button></div>
@@ -247,21 +298,21 @@ html{scroll-behavior:smooth}section{scroll-margin-top:96px}
 <div class="brandbox" style="background:linear-gradient(135deg,var(--navy),var(--purple));color:#fff"><div class="logo" style="justify-content:center">Jyotir<b>AI</b></div><p>Ancient Wisdom. Powered by AI.</p><p>Social media cover design</p><button class="btn" onclick="downloadLogo('cover')">⬇ Download Cover</button></div>
 </div><p class="note">Colours: Midnight Navy #101329 • Deep Purple #38245F • Royal Gold #D6AD55 • Warm Ivory #FAF8F2 • Charcoal #242333 • Celestial Violet #8067C7. Typography: Fraunces headings + Inter body.</p></section>
 
-<section id="about"><h2>About JyotirAI</h2><div class="card"><p><b>JyotirAI (ज्योतिरAI)</b> — <span class="gold">Ancient Wisdom. Powered by AI.</span> Jyotir means light and knowledge; AI is modern technology. Every feature is completely free: Kundli, matching, horoscope, Panchang, Dasha, Dosha, Muhurat, AI chat and PDF reports. We earn only from advertisements. No subscriptions, no premium memberships, no paid reports, no payment gateway, no donations.</p>
+<section id="about"><h2>About JyotirAI</h2><div class="card"><p><b>JyotirAI (ज्योतिरAI)</b> — <span class="gold">Ancient Wisdom. Powered by AI.</span> Jyotir means light and knowledge; AI is modern technology. Every feature is completely free: Kundli, matching, horoscope, Panchang, Dasha, Dosha, Muhurat, AI chat and PDF reports. JyotirAI is supported by advertisements and voluntary donations. There are no subscriptions, premium memberships or paid reports. Donating is optional and does not unlock extra features; everyone receives the same free JyotirAI.</p>
 <p class="note">Astrology is for guidance and self-reflection. Planetary positions here are calculated with standard astronomical formulas in your browser and are approximate; for major life, medical, legal or financial decisions, consult qualified professionals. Birth time accuracy strongly affects Lagna.</p></div></section>
 
-<section id="privacy"><h2>Privacy Policy</h2><div class="card"><p>Your birth details are calculated in your browser and are not uploaded to our server. Saved Kundlis and matching results stay in your browser storage (localStorage) on your device only — no account, no server copy; delete them in My Kundlis or clear browser data to remove them. We show Google AdSense ads; Google may use cookies to serve ads. You can control ad personalisation in your Google account settings.</p></div></section>
-<section id="terms"><h2>Terms</h2><div class="card"><p>JyotirAI is free to use for personal guidance. Content is provided “as is” without guarantee. Do not use it as a substitute for professional medical, legal or financial advice.</p></div></section>
+<section id="privacy"><h2>Privacy Policy</h2><div class="card"><p>Your birth details are calculated in your browser and are not uploaded to our server. Saved Kundlis and matching results stay in your browser storage (localStorage) on your device only — no account, no server copy; delete them in My Kundlis or clear browser data to remove them. We show Google AdSense ads; Google may use cookies to serve ads. You can control ad personalisation in your Google account settings. If you choose to donate, Razorpay processes the payment on its secure page; JyotirAI never receives your card, UPI PIN or bank password. The name, email and message you optionally enter for a donation, together with the amount and Payment ID, may be stored for payment records, receipts and support. Your birth details are not sent with a donation.</p></div></section>
+<section id="terms"><h2>Terms</h2><div class="card"><p>JyotirAI is free to use for personal guidance. Content is provided “as is” without guarantee. Do not use it as a substitute for professional medical, legal or financial advice. Donations are voluntary support for keeping JyotirAI free; they are not a purchase and do not buy a report, prediction, remedy or special result. If a donation is duplicated or made by mistake, contact us with the Payment ID so the payment can be checked.</p></div></section>
 <section id="contact"><h2>Contact</h2><div class="card"><p>Questions or feedback? Reach us through our other free projects: <a class="gold" href="https://desihasidaily.github.io/">GOD AI</a> · <a class="gold" href="https://desihasidaily.github.io/apk-test/">APK Test Lab</a></p></div></section>
 </main>
 
 <footer><div class="in">
 <div><div class="logo">Jyotir<b>AI</b></div><p>Ancient Wisdom. Powered by AI.<br>प्राचीन ज्योतिष, आधुनिक तकनीक।</p></div>
 <div><b>Free Features</b><a href="#kundli">Free Kundli</a><a href="#matching">Kundli Matching</a><a href="#horoscope">Horoscope</a><a href="#panchang">Panchang & Muhurat</a><a href="#chat">AI Astrologer</a></div>
-<div><b>Company</b><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms</a></div>
+<div><b>Company</b><a href="#support">❤️ Support JyotirAI</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms</a></div>
 <div><b>Language</b><p class="note" style="color:#cfc9ee">23 languages: English + all 22 Eighth-Schedule languages. Pick your language at the top — the full page translates.</p><div id="google_translate_element"></div></div>
 </div>
-<p style="text-align:center;color:#9d97c4">© 2026 JyotirAI • Free for everyone • Ads only</p></footer>
+<p style="text-align:center;color:#9d97c4">© 2026 JyotirAI • Free for everyone • Ads + optional support</p></footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const $=id=>document.getElementById(id), D2R=Math.PI/180, norm=x=>((x%360)+360)%360;
@@ -560,7 +611,7 @@ $('kresult').innerHTML=`<div class="card" style="margin-top:18px" id="report">
 <p>${Object.keys(c.sid).map(p=>{const d9=Math.floor(norm(c.sid[p]*9)/30);return `<span class="pill">${p}: ${SIGNS[d9]}</span>`}).join('')}</p>
 <h3>Life Guidance Summary</h3><p><b>Personality:</b> ${SIGNS[c.lagnaSign]} Lagna. <b>Mind:</b> Moon in ${SIGNS[Math.floor(moon/30)]}, ${nk.name} Nakshatra. <b>Career:</b> 10th house ${SIGNS[(c.lagnaSign+9)%12]}, Saturn in house ${planetHouse(c,'Saturn')}. <b>Marriage:</b> 7th house ${SIGNS[(c.lagnaSign+6)%12]}, Venus in house ${planetHouse(c,'Venus')}. <b>Current period:</b> ${curDasha.planet} Mahadasha until ${curDasha.end.toDateString()}.</p>
 <h3>Simple Remedies</h3><p>Respect parents and teachers, keep one weekly fast or simple food day if health permits, donate food on your running-dasha planet's day, and chant Om Namah Shivaya 108 times on Mondays. Remedies are traditional guidance, not a guarantee.</p>
-<p class="actionbar noprint"><button class="btn" onclick="kundliPDF()">⬇ Download Free PDF Report</button><button class="btn btn2" onclick="saveKundli()">✓ Auto-saved in My Kundlis</button><a class="btn btn3" href="#chat">Ask AI Astrologer</a><button class="btn btn3" onclick="printOnly('kresult')">Print Report</button></p>
+<p class="actionbar noprint"><button class="btn" onclick="kundliPDF()">⬇ Download Free PDF Report</button><button class="btn btn2" onclick="saveKundli()">✓ Auto-saved in My Kundlis</button><a class="btn btn3" href="#chat">Ask AI Astrologer</a><a class="btn btn3" href="#support">❤️ Support JyotirAI</a><button class="btn btn3" onclick="printOnly('kresult')">Print Report</button></p>
 <p class="note">PDF downloads directly as a file — no print window needed. Report generated free by JyotirAI.</p></div>`;
 $('kresult').scrollIntoView({behavior:'smooth'});renderSaved()}
 window.setChart=(style,btn)=>{document.querySelectorAll('#kresult .tab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');$('chartBox').innerHTML=chartSVG(current,style)};
@@ -656,7 +707,7 @@ const mang=c=>dosha(c)[0].txt;lastMatch={p1,p2,c1,c2,m,verdict};const mmem=remem
 $('mresult').innerHTML=`<div id="matchReport"><h3 style="text-align:center">${esc(p1.name)} (${esc(p1.gender)}) ♥ ${esc(p2.name)} (${esc(p2.gender)})</h3>
 <p style="text-align:center"><span class="pill">${esc(p1.name)}: ${esc(p1.dob)} ${esc(p1.tob)}, ${esc(p1.place)} (${esc(p1.tzLabel||'')})</span><span class="pill">${esc(p2.name)}: ${esc(p2.dob)} ${esc(p2.tob)}, ${esc(p2.place)} (${esc(p2.tzLabel||'')})</span></p>
 <p style="text-align:center"><span class="mem-badge">${mmemBadge}</span></p><p class="score" id="matchScoreNum" style="text-align:center">${m.total} / 36</p>${scoreGauge(m.total)}<p style="text-align:center"><b>${verdict}</b></p>
-<p class="actionbar noprint"><button class="btn" onclick="matchPDF()">⬇ Download Matching PDF</button><button class="btn btn2" onclick="shareText('JyotirAI Kundli Matching: ${m.total}/36 - ${verdict}')">Share Result</button><button class="btn btn3" onclick="printOnly('mresult')">Print</button></p>
+<p class="actionbar noprint"><button class="btn" onclick="matchPDF()">⬇ Download Matching PDF</button><button class="btn btn2" onclick="shareText('JyotirAI Kundli Matching: ${m.total}/36 - ${verdict}')">Share Result</button><a class="btn btn3" href="#support">❤️ Support JyotirAI</a><button class="btn btn3" onclick="printOnly('mresult')">Print</button></p>
 <table><tr><th>Koota</th><th>Score</th><th>Drawing</th><th>Meaning</th></tr>${m.parts.map(p=>`<tr><td>${p.name}</td><td>${p.got}/${p.max}</td><td style="min-width:110px"><div class="bar" style="margin:0"><i style="width:${p.max?Math.round(p.got/p.max*100):0}%"></i></div></td><td>${p.note}</td></tr>`).join('')}</table>
 <p><b>${esc(p1.name)}:</b> Lagna ${SIGNS[c1.lagnaSign]}, Moon ${SIGNS[Math.floor(c1.sid.Moon/30)]}, Nakshatra ${nakOf(c1.sid.Moon).name}.<br><b>${esc(p2.name)}:</b> Lagna ${SIGNS[c2.lagnaSign]}, Moon ${SIGNS[Math.floor(c2.sid.Moon/30)]}, Nakshatra ${nakOf(c2.sid.Moon).name}.</p>
 <h3>Manglik Check (both)</h3><p><b>${esc(p1.name)}:</b> ${mang(c1)}<br><b>${esc(p2.name)}:</b> ${mang(c2)}</p>
@@ -903,6 +954,164 @@ window.GROWTH_CONFIG={ga4MeasurementId:"G-N7T7FJ9ZJ7",searchConsoleVerified:fals
   var p=document.createElement('p');p.id='todayRashifalDate';p.className='sub';
   p.textContent='Today\'s Rashifal — '+new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'. Tap your sign below. New horoscope every day, weekly and monthly also free.';
   h.after(p);}
+})();
+</script>
+
+<script>
+/* JyotirAI voluntary support donation.
+   The server creates and locks the Razorpay order amount, then verifies
+   the Razorpay signature. No payment secret is present in this page. */
+(function(){
+  var SERVER='https://god-ai-server.onrender.com';
+  var busy=false;
+  function el(id){return document.getElementById(id)}
+  function status(msg){var box=el('supportStatus');if(box)box.textContent=msg}
+  function setBusy(value){
+    busy=value;
+    var btn=el('supportDonateBtn');
+    if(btn){btn.disabled=value;btn.textContent=value?'Please wait…':'❤️ Donate Securely'}
+  }
+  function selectedAmount(){
+    var input=el('supportAmount');
+    return Number(input?input.value:'');
+  }
+  function markAmount(amount){
+    document.querySelectorAll('[data-support-amount]').forEach(function(btn){
+      btn.classList.toggle('on',Number(btn.getAttribute('data-support-amount'))===amount);
+    });
+  }
+  document.querySelectorAll('[data-support-amount]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var amount=Number(btn.getAttribute('data-support-amount'));
+      el('supportAmount').value=amount;markAmount(amount);
+      status('You selected ₹'+amount.toLocaleString('en-IN')+'. Press Donate Securely when you are ready.');
+    });
+  });
+  var custom=document.querySelector('[data-support-custom]');
+  if(custom)custom.addEventListener('click',function(){
+    markAmount(0);el('supportAmount').focus();el('supportAmount').select();
+    status('Write your own support amount between ₹10 and ₹100,000.');
+  });
+  var amountInput=el('supportAmount');
+  if(amountInput)amountInput.addEventListener('input',function(){markAmount(selectedAmount())});
+
+  function loadCheckout(callback){
+    if(window.Razorpay){callback();return}
+    var script=document.createElement('script');
+    script.src='https://checkout.razorpay.com/v1/checkout.js';
+    script.onload=callback;
+    script.onerror=function(){
+      setBusy(false);
+      status('The secure payment page did not load. Check your internet and try again. No money was charged.');
+    };
+    document.head.appendChild(script);
+  }
+
+  window.donateJyotirAI=function(){
+    if(busy)return;
+    var amount=selectedAmount();
+    if(!Number.isInteger(amount)||amount<10||amount>100000){
+      status('Please choose a whole-rupee support amount between ₹10 and ₹100,000. No money was charged.');
+      if(amountInput){amountInput.focus();amountInput.select()}
+      return;
+    }
+    var email=String((el('supportEmail')||{}).value||'').trim().toLowerCase();
+    if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      status('Please enter a valid email, or leave the email box empty. No money was charged.');
+      el('supportEmail').focus();return;
+    }
+    var donorName=String((el('supportName')||{}).value||'').trim().slice(0,60);
+    var message=String((el('supportMessage')||{}).value||'').trim().slice(0,200);
+    setBusy(true);
+    status('Creating your secure ₹'+amount.toLocaleString('en-IN')+' support order…');
+    fetch(SERVER+'/api/payments/create-order',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({product:'jyotir_donation',amountRupees:amount,
+        donorName:donorName||undefined,email:email||undefined,
+        message:message||undefined})
+    }).then(function(response){
+      return response.json().catch(function(){return{}}).then(function(data){
+        return{status:response.status,data:data};
+      });
+    }).then(function(result){
+      var order=result.data||{};
+      if(result.status!==200||!order.orderId||!order.keyId){
+        setBusy(false);
+        status(order.message||'The donation order did not start. No money was charged. Please try again in a little while.');
+        return;
+      }
+      loadCheckout(function(){
+        var checkout=new Razorpay({
+          key:order.keyId,
+          order_id:order.orderId,
+          amount:order.amount,
+          currency:order.currency||'INR',
+          name:'JyotirAI',
+          description:'Voluntary support donation — keep JyotirAI free',
+          prefill:{name:donorName||undefined,email:email||undefined},
+          notes:{product:'jyotir_donation',source:'jyotirai'},
+          theme:{color:'#38245F'},
+          handler:function(payment){
+            status('Payment received. Verifying it securely on the server…');
+            fetch(SERVER+'/api/payments/verify',{
+              method:'POST',headers:{'Content-Type':'application/json'},
+              body:JSON.stringify({
+                razorpay_order_id:payment.razorpay_order_id||order.orderId,
+                razorpay_payment_id:payment.razorpay_payment_id,
+                razorpay_signature:payment.razorpay_signature
+              })
+            }).then(function(response){
+              return response.json().catch(function(){return{}}).then(function(data){
+                return{status:response.status,data:data};
+              });
+            }).then(function(result){
+              setBusy(false);
+              if(result.status===200&&result.data&&result.data.verified){
+                status('✅ '+(result.data.message||'Thank you for supporting JyotirAI.')+
+                  ' Payment ID: '+(payment.razorpay_payment_id||''));
+              }else{
+                status('Payment was received, but verification did not complete. Please keep this Payment ID and contact us: '+
+                  (payment.razorpay_payment_id||''));
+              }
+            }).catch(function(){
+              setBusy(false);
+              status('Payment was received, but the server could not be reached for verification. Please keep this Payment ID and contact us: '+
+                (payment.razorpay_payment_id||''));
+            });
+          },
+          modal:{ondismiss:function(){
+            setBusy(false);
+            status('Payment window closed. No donation was completed.');
+          }}
+        });
+        checkout.on('payment.failed',function(){
+          setBusy(false);
+          status('Payment failed or was cancelled. No successful donation was recorded. You can try again.');
+        });
+        checkout.open();
+      });
+    }).catch(function(){
+      setBusy(false);
+      status('The payment server is waking up. Wait a minute and press Donate Securely again. No money was charged.');
+    });
+  };
+
+  window.shareJyotirAI=function(){
+    var data={title:'JyotirAI — Free Vedic Kundli',
+      text:'Make your free Vedic Kundli, matching, horoscope and Panchang on JyotirAI.',
+      url:'https://desihasidaily.github.io/jyotirai/'};
+    if(navigator.share){
+      navigator.share(data).catch(function(){});
+      return;
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(data.url).then(function(){
+        status('JyotirAI link copied. Share it with family and friends — thank you for your support. 🙏');
+      }).catch(function(){status('Copy this link to share JyotirAI: '+data.url)});
+    }else{
+      status('Copy this link to share JyotirAI: '+data.url);
+    }
+  };
 })();
 </script>
 </body></html>
