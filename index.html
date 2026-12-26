@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JyotirAI — Free Vedic Kundli, Kundli Matching, Horoscope, Panchang & AI Astrologer</title>
-<meta name="description" content="JyotirAI: Ancient Wisdom. Powered by AI. Free Vedic Kundli with North, South and East Indian charts, Kundli matching out of 36, daily horoscope, Panchang, Dasha, Dosha, Muhurat, AI astrologer and free PDF reports in 23 languages.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23101329'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='%23D6AD55' stroke-width='4' stroke-dasharray='5 6'/%3E%3Cpath d='M50 24 L56 44 L76 50 L56 56 L50 76 L44 56 L24 50 L44 44Z' fill='%23D6AD55'/%3E%3C/svg%3E">
+<meta name="description" content="JyotirAI: Ancient Wisdom. Powered by AI. Free Vedic Kundli with North, South and East Indian charts, Kundli matching out of 36, daily horoscope, Panchang, Dasha, Dosha, Muhurat, AI astrologer, tarot, numerology, vastu, bhakti and free PDF reports in 23 languages.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#101329"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23101329'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='%23D6AD55' stroke-width='4' stroke-dasharray='5 6'/%3E%3Cpath d='M50 24 L56 44 L76 50 L56 56 L50 76 L44 56 L24 50 L44 44Z' fill='%23D6AD55'/%3E%3C/svg%3E">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6674108051456605" crossorigin="anonymous"></script>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -101,6 +101,8 @@ html{scroll-behavior:smooth}section{scroll-margin-top:96px}
 .mem-badge{display:inline-block;background:#e9f7ee;color:#17663a;border:1px solid #9fd3ae;padding:7px 14px;border-radius:99px;font-weight:800;font-size:13px;margin:4px}
 .welcome-card{background:linear-gradient(135deg,#fff8e6,#efeaff);border:1px solid var(--gold);border-radius:18px;padding:18px 20px;margin:14px 0;box-shadow:0 10px 26px #D6AD5533;animation:resultIn .5s ease both}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-stars i,.hero-ring,#kresult>.card,#mresult>#matchReport,#hresult>.card,#chartBox svg,.welcome-card{animation:none!important}.reveal{opacity:1;transform:none}.btn,.sign,.sign .sym{transition:none}.btn:hover,.sign:hover{transform:none}.btn::after{display:none}}
+.plusgrid{align-items:start}.plusgrid .card h3{margin-top:0}.plusgrid label{display:block;margin:10px 0}
+@media(max-width:560px){.plusgrid{grid-template-columns:1fr}}
 </style><!-- GROWTH-SEO-v1 head -->
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="keywords" content="free kundli online, janam kundli, kundli matching, guna milan, daily horoscope, rashifal today, panchang today, muhurat, JyotirAI">
@@ -109,21 +111,21 @@ html{scroll-behavior:smooth}section{scroll-margin-top:96px}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JyotirAI">
 <meta property="og:title" content="JyotirAI — Free Vedic Kundli, Kundli Matching, Horoscope, Panchang & AI Astrologer">
-<meta property="og:description" content="JyotirAI: Ancient Wisdom. Powered by AI. Free Vedic Kundli with North, South and East Indian charts, Kundli matching out of 36, daily horoscope, Panchang, Dasha, Dosha, Muhurat, AI astrologer and free PDF reports in 23 languages.">
+<meta property="og:description" content="JyotirAI: Ancient Wisdom. Powered by AI. Free Vedic Kundli with North, South and East Indian charts, Kundli matching out of 36, daily horoscope, Panchang, Dasha, Dosha, Muhurat, AI astrologer, tarot, numerology, vastu, bhakti and free PDF reports in 23 languages.">
 <meta property="og:url" content="https://desihasidaily.github.io/jyotirai/">
 <meta property="og:image" content="https://desihasidaily.github.io/jyotirai/og-jyotirai.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="JyotirAI — Free Vedic Kundli, Kundli Matching, Horoscope, Panchang & AI Astrologer">
-<meta name="twitter:description" content="JyotirAI: Ancient Wisdom. Powered by AI. Free Vedic Kundli with North, South and East Indian charts, Kundli matching out of 36, daily horoscope, Panchang, Dasha, Dosha, Muhurat, AI astrologer and free PDF reports in 23 languages.">
+<meta name="twitter:description" content="JyotirAI: Ancient Wisdom. Powered by AI. Free Vedic Kundli with North, South and East Indian charts, Kundli matching out of 36, daily horoscope, Panchang, Dasha, Dosha, Muhurat, AI astrologer, tarot, numerology, vastu, bhakti and free PDF reports in 23 languages.">
 <meta name="twitter:image" content="https://desihasidaily.github.io/jyotirai/og-jyotirai.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "JyotirAI", "url": "https://desihasidaily.github.io/jyotirai/", "inLanguage": "en"}, {"@type": "WebApplication", "name": "JyotirAI", "url": "https://desihasidaily.github.io/jyotirai/", "applicationCategory": "LifestyleApplication", "operatingSystem": "Web browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "description": "JyotirAI: Ancient Wisdom. Powered by AI. Free Vedic Kundli with North, South and East Indian charts, Kundli matching out of 36, daily horoscope, Panchang, Dasha, Dosha, Muhurat, AI astrologer and free PDF reports in 23 languages."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is JyotirAI Kundli really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kundli, matching, horoscope, Panchang, Muhurat, AI astrologer and PDF reports are all free with ads. No registration or payment is required. Voluntary donations are optional and do not unlock any extra feature."}}, {"@type": "Question", "name": "Which chart styles does JyotirAI give?", "acceptedAnswer": {"@type": "Answer", "text": "North Indian, South Indian and East Indian charts, plus Navamsa D9 and Chandra Kundli."}}, {"@type": "Question", "name": "How many languages does JyotirAI support?", "acceptedAnswer": {"@type": "Answer", "text": "English plus all 22 languages of the Eighth Schedule of the Indian Constitution, 23 languages in total."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "JyotirAI", "url": "https://desihasidaily.github.io/jyotirai/", "inLanguage": "en"}, {"@type": "WebApplication", "name": "JyotirAI", "url": "https://desihasidaily.github.io/jyotirai/", "applicationCategory": "LifestyleApplication", "operatingSystem": "Web browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "description": "JyotirAI: Ancient Wisdom. Powered by AI. Free Vedic Kundli with North, South and East Indian charts, Kundli matching out of 36, daily horoscope, Panchang, Dasha, Dosha, Muhurat, AI astrologer, tarot, numerology, vastu, bhakti and free PDF reports in 23 languages."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is JyotirAI Kundli really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kundli, matching, horoscope, Panchang, Muhurat, AI astrologer and PDF reports are all free with ads. No registration or payment is required. Voluntary donations are optional and do not unlock any extra feature."}}, {"@type": "Question", "name": "Which chart styles does JyotirAI give?", "acceptedAnswer": {"@type": "Answer", "text": "North Indian, South Indian and East Indian charts, plus Navamsa D9 and Chandra Kundli."}}, {"@type": "Question", "name": "How many languages does JyotirAI support?", "acceptedAnswer": {"@type": "Answer", "text": "English plus all 22 languages of the Eighth Schedule of the Indian Constitution, 23 languages in total."}}]}]}</script>
 <!-- /GROWTH-SEO-v1 head -->
 </head><body>
 <header><div class="nav">
 <a class="logo" href="#top"><svg width="48" height="48" viewBox="0 0 120 120"><circle cx="60" cy="60" r="34" fill="none" stroke="#D6AD55" stroke-width="3" stroke-dasharray="4 5"/><circle cx="60" cy="60" r="17" fill="none" stroke="#D6AD55" stroke-width="3"/><path d="M60 34 L66 54 L86 60 L66 66 L60 86 L54 66 L34 60 L54 54Z" fill="#8067C7"/><circle cx="60" cy="60" r="6" fill="#D6AD55"/></svg><span>Jyotir<b>AI</b><small>ANCIENT WISDOM • POWERED BY AI</small></span></a>
-<nav><a href="#guide" data-g="nav">How to Use</a><a href="#kundli" data-i="kundli">Free Kundli</a><a href="#matching" data-i="matching">Matching</a><a href="#horoscope" data-i="horo">Horoscope</a><a href="#panchang" data-i="panchang">Panchang</a><a href="#chat" data-i="chat">AI Astrologer</a><a href="#dashboard">My Kundlis</a><a href="#articles" data-i="articles">Learn</a><a href="#support">❤️ Support</a></nav>
+<nav><a href="#guide" data-g="nav">How to Use</a><a href="#kundli" data-i="kundli">Free Kundli</a><a href="#matching" data-i="matching">Matching</a><a href="#horoscope" data-i="horo">Horoscope</a><a href="#panchang" data-i="panchang">Panchang</a><a href="#chat" data-i="chat">AI Astrologer</a><a href="#plus">✦ More Tools</a><a href="#bhakti">🛕 Bhakti</a><a href="#dashboard">My Kundlis</a><a href="#articles" data-i="articles">Learn</a><a href="#support">❤️ Support</a></nav>
 <select class="lang notranslate" id="lang" aria-label="Language"></select>
 </div></header>
 
@@ -246,6 +248,71 @@ html{scroll-behavior:smooth}section{scroll-margin-top:96px}
 <div class="ad" aria-label="Advertisement">Advertisement</div>
 
 <section id="dashboard"><h2>My Kundlis</h2><p class="sub">🧠 <b>JyotirAI remembers on this device:</b> every Kundli and matching result is auto-saved only in this browser (localStorage) — no server, no login, birth details are never uploaded. The same person / same pair always shows the same result, so there is no confusion. Delete any record below, or clear browser data to remove everything. Free forever.</p><div id="welcomeBack"></div><div id="saved" class="grid"></div><h3 style="margin-top:26px">♥ Saved Matching Results</h3><div id="savedMatches" class="grid"></div></section>
+
+<section id="plus"><h2>✦ JyotirAI Plus — More Free Tools</h2><p class="sub">Grah transit, Dasha graph, daily upay, Muhurat calendar, naam se Rashi, baby names, sapna matlab, hast rekha, vrat, Chandra, grahan, lucky, ratna, numerology, tarot, vastu, face & mole reading, prashna, varshphal, Sade Sati, reports and yearly Rashifal — all free, calculated on your device. Traditional guidance only, not a guarantee.</p>
+<div class="grid plusgrid">
+<div class="card"><h3>🪐 Grah — Live Planet Positions</h3><p class="sub">Where all 9 planets are right now (sidereal, Lahiri), with retrograde and strength.</p><p><button class="btn" onclick="plusGrah()">Show Live Grah</button></p><div id="plusGrahOut"></div></div>
+<div class="card"><h3>📊 Dasha Graph + Antardasha</h3><p class="sub">Make your Kundli above first. Full Mahadasha graph and the running Antardasha inside it.</p><p><button class="btn" onclick="plusDasha()">Show Dasha Graph</button></p><div id="plusDashaOut"></div></div>
+<div class="card"><h3>🪔 Daily Upay (Remedy)</h3><label>Your Rashi<select id="upaySign"></select></label><p><button class="btn" onclick="plusUpay()">Today's Upay</button> <button class="btn btn2" onclick="plusSpeak('plusUpayOut')">🔊 Listen</button></p><div id="plusUpayOut"></div></div>
+<div class="card"><h3>📅 Muhurat Calendar</h3><label>Activity<select id="calAct"><option>Marriage</option><option>Griha Pravesh (new home)</option><option>Business / Shop opening</option><option>Vehicle purchase</option><option>Naamkaran</option><option>Travel</option></select></label><label>Month<input type="month" id="calMonth"></label><p><button class="btn" onclick="plusCal()">Show Calendar</button></p><div id="plusCalOut"></div></div>
+<div class="card"><h3>🔤 Naam Se Rashi</h3><label>First name<input id="naamIn" placeholder="e.g. Aarav / आरव"></label><p><button class="btn" onclick="plusNaam()">Find Rashi</button></p><div id="plusNaamOut"></div></div>
+<div class="card"><h3>👶 Baby Names by Rashi</h3><label>Rashi<select id="babySign"></select></label><label>Boy / Girl<select id="babyGender"><option>Boy</option><option>Girl</option><option>Both</option></select></label><p><button class="btn" onclick="plusBaby()">Show Names</button></p><div id="plusBabyOut"></div></div>
+<div class="card"><h3>🌙 Sapna Matlab (Dream Meaning)</h3><label>What did you see?<input id="sapnaIn" placeholder="e.g. snake, water, wedding, teeth"></label><p><button class="btn" onclick="plusSapna()">Dream Meaning</button></p><div id="plusSapnaOut"></div></div>
+<div class="card"><h3>✋ Hast Rekha (Palm Reading)</h3><p class="sub">Add your palm photo — it stays on your device, never uploaded. Then answer 4 simple questions.</p><label>Palm photo<input type="file" id="palmFile" accept="image/*"></label><div id="palmPreview"></div>
+<label>Life line (thumb side curve)<select id="palmLife"><option>Long and deep</option><option>Medium</option><option>Short or broken</option></select></label>
+<label>Head line (middle line)<select id="palmHead"><option>Long and straight</option><option>Sloping down</option><option>Short</option></select></label>
+<label>Heart line (top line)<select id="palmHeart"><option>Long and curved</option><option>Straight</option><option>Broken / chained</option></select></label>
+<label>Fate line (vertical centre)<select id="palmFate"><option>Clear and long</option><option>Faint</option><option>Not seen</option></select></label>
+<p><button class="btn" onclick="plusPalm()">Read My Palm</button></p><div id="plusPalmOut"></div></div>
+<div class="card"><h3>🕉️ Vrat Calendar</h3><label>Month<input type="month" id="vratMonth"></label><p><button class="btn" onclick="plusVrat()">Show Vrat Days</button></p><div id="plusVratOut"></div></div>
+<div class="card"><h3>🌕 Chandra — Moon Today</h3><p><button class="btn" onclick="plusChandra()">Show Moon</button></p><div id="plusChandraOut"></div></div>
+<div class="card"><h3>🌑 Grahan — Eclipse Dates</h3><p><button class="btn" onclick="plusGrahan()">Show Grahan</button></p><div id="plusGrahanOut"></div></div>
+<div class="card"><h3>🍀 Lucky Number, Colour & Day</h3><label>Your name<input id="luckyName" placeholder="Your name"></label><label>Date of birth<input type="date" id="luckyDob"></label><p><button class="btn" onclick="plusLucky()">My Lucky</button></p><div id="plusLuckyOut"></div></div>
+<div class="card"><h3>💎 Ratna (Gemstone) Guide</h3><label>Rashi / Lagna<select id="ratnaSign"></select></label><p><button class="btn" onclick="plusRatna()">Show Ratna</button></p><div id="plusRatnaOut"></div></div>
+<div class="card"><h3>🔢 Numerology</h3><label>Full name<input id="numName" placeholder="Full name"></label><label>Date of birth<input type="date" id="numDob"></label><p><button class="btn" onclick="plusNum()">Numerology Report</button></p><div id="plusNumOut"></div></div>
+<div class="card"><h3>🃏 Tarot — Free Card Reading</h3><label>Your question<input id="tarotQ" placeholder="e.g. How is my career?"></label><p><button class="btn" onclick="plusTarot(1)">Draw 1 Card</button> <button class="btn btn2" onclick="plusTarot(3)">Draw 3 Cards</button></p><div id="plusTarotOut"></div></div>
+<div class="card"><h3>🏠 Vastu Guide</h3><label>Room / place<select id="vastuRoom"><option>Main door</option><option>Kitchen</option><option>Bedroom</option><option>Pooja room</option><option>Bathroom / Toilet</option><option>Study / Office desk</option><option>Money locker / Cash</option><option>Water tank / Borewell</option></select></label><label>Direction it faces / is in<select id="vastuDir"><option>North</option><option>North-East</option><option>East</option><option>South-East</option><option>South</option><option>South-West</option><option>West</option><option>North-West</option></select></label><p><button class="btn" onclick="plusVastu()">Vastu Check</button></p><div id="plusVastuOut"></div></div>
+<div class="card"><h3>😊 Face Reading</h3><p class="sub">Photo stays on your device. Answer from your face in a mirror.</p><label>Face photo (optional)<input type="file" id="faceFile" accept="image/*"></label><div id="facePreview"></div>
+<label>Forehead<select id="faceFore"><option>Broad and high</option><option>Medium</option><option>Narrow / low</option></select></label>
+<label>Eyes<select id="faceEyes"><option>Big and bright</option><option>Medium</option><option>Small / deep</option></select></label>
+<label>Nose<select id="faceNose"><option>Straight and medium</option><option>Long</option><option>Short / broad</option></select></label>
+<label>Lips<select id="faceLips"><option>Full</option><option>Medium</option><option>Thin</option></select></label>
+<label>Chin / Jaw<select id="faceChin"><option>Strong jaw</option><option>Round chin</option><option>Pointed chin</option></select></label>
+<p><button class="btn" onclick="plusFace()">Face Reading</button></p><div id="plusFaceOut"></div></div>
+<div class="card"><h3>• Mole (Til) Meaning</h3><label>Mole place<select id="molePlace"><option>Forehead</option><option>Between eyebrows</option><option>Cheek</option><option>Nose</option><option>Near lips / chin</option><option>Neck</option><option>Shoulder / arm</option><option>Palm</option><option>Chest</option><option>Back</option><option>Foot / sole</option></select></label><label>Side<select id="moleSide"><option>Right</option><option>Left</option><option>Centre</option></select></label><p><button class="btn" onclick="plusMole()">Mole Meaning</button></p><div id="plusMoleOut"></div></div>
+<div class="card"><h3>❓ Prashna — Ask & Get Answer</h3><label>Your question<input id="prashnaQ" placeholder="e.g. Will I get this job?"></label><label>Pick a number 1–108<input type="number" id="prashnaNum" min="1" max="108" placeholder="Any number that comes to mind"></label><p><button class="btn" onclick="plusPrashna()">Get Answer</button></p><div id="plusPrashnaOut"></div></div>
+<div class="card"><h3>🎂 Varshphal — Your Year Ahead</h3><label>Date of birth<input type="date" id="varshDob"></label><label>Birth time<input type="time" id="varshTob" value="10:00"></label><label>Year<input type="number" id="varshYear" min="2024" max="2040"></label><p class="sub">Make your Kundli above first for Lagna-based Muntha. Without it, a general year reading is given.</p><p><button class="btn" onclick="plusVarsh()">Year Reading</button></p><div id="plusVarshOut"></div></div>
+<div class="card"><h3>♄ Sade Sati Check</h3><label>Your Rashi (Moon sign)<select id="sadeSign"></select></label><p><button class="btn" onclick="plusSade()">Check Sade Sati</button></p><div id="plusSadeOut"></div></div>
+<div class="card"><h3>💼 Career / Money / Love / Health Report</h3><p class="sub">Make your Kundli above first — report uses your houses, planets, Dasha and today's transit.</p><p><button class="btn" onclick="plusReport('Career')">Career</button> <button class="btn btn2" onclick="plusReport('Money')">Money</button> <button class="btn btn2" onclick="plusReport('Love')">Love</button> <button class="btn btn2" onclick="plusReport('Health')">Health</button></p><div id="plusReportOut"></div></div>
+<div class="card"><h3>🗓️ Yearly Rashifal</h3><label>Rashi<select id="yearSign"></select></label><label>Year<input type="number" id="yearNum" min="2024" max="2040"></label><p><button class="btn" onclick="plusYearly()">Yearly Rashifal</button> <button class="btn btn2" onclick="plusSpeak('plusYearlyOut')">🔊 Listen</button></p><div id="plusYearlyOut"></div></div>
+<div class="card"><h3>💬 Live Chat with JyotirAI</h3><p class="sub"><span id="liveDot">🟢</span> <b>AI astrologer is online now</b> — answers instantly, free. A human astrologer is not sitting live here; you can leave a question request below and keep it saved on this device.</p>
+<div class="chatlog" id="liveLog" style="height:220px"><div class="msg bot">🙏 Namaste! Main JyotirAI hu. Career, paisa, love, health — kuch bhi puchho.</div></div>
+<form id="liveForm" style="display:flex;gap:8px;margin-top:10px"><input id="liveIn" placeholder="Type or speak your question…" style="flex:1"><button type="button" class="btn btn2" onclick="plusVoiceIn('liveIn','liveForm')">🎤</button><button class="btn">Send</button></form>
+<label style="display:block;margin-top:14px">Leave a question for a human astrologer (saved on this device)<input id="humanQ" placeholder="Your question + your name"></label>
+<p><button class="btn btn3" onclick="plusHumanQ()">Save Question Request</button></p><div id="plusHumanOut"></div></div>
+<div class="card"><h3>🔔 Daily Reminder, Share Card & Offline</h3>
+<label>Daily Rashifal reminder time<input type="time" id="remindTime" value="07:00"></label>
+<p><button class="btn" onclick="plusNotify()">🔔 Turn On Reminder</button> <button class="btn btn2" onclick="plusNotifyTest()">Test Notification</button></p><div id="plusNotifyOut"></div>
+<label>Share card text<input id="shareCardText" placeholder="e.g. My Rashi is Mesha — check yours free!"></label>
+<p><button class="btn" onclick="plusShareCard()">🖼️ Make Share Image</button> <button class="btn btn2" onclick="plusCopyLink()">🔗 Copy JyotirAI Link</button></p>
+<div id="shareCardOut"></div>
+<p><button class="btn btn3" onclick="plusOffline()">⬇ Save Offline Copy</button> <button class="btn btn3" onclick="plusSpeakStop()">⏹ Stop Voice</button></p>
+<p class="note" id="offlineNote">Offline: after opening JyotirAI once, your saved Kundlis stay on this device. Use “Save Offline Copy” or Add to Home Screen to open JyotirAI without internet. Voice reading uses your device voice — free.</p></div>
+</div></section>
+
+<section id="bhakti"><h2>🛕 Bhakti — Mantra, Chalisa, Aarti, Katha, Bhajan, Puja</h2><p class="sub">Simple daily bhakti guide in our own words. Ancient mantras are given as traditionally recited; long chalisa/aarti texts are summarised here, not copied — recite from your own book or temple copy.</p>
+<div class="grid plusgrid">
+<div class="card"><h3>🕉️ Mantra, Chalisa & Aarti Guide</h3><label>Devta<select id="bhaktiDevta"><option>Shiv</option><option>Hanuman</option><option>Durga / Devi</option><option>Krishna</option><option>Ram</option><option>Ganesh</option><option>Lakshmi</option><option>Surya</option><option>Shani</option><option>Saraswati</option></select></label>
+<p><button class="btn" onclick="plusBhakti()">Show Mantra & Guide</button> <button class="btn btn2" onclick="plusSpeak('plusBhaktiOut')">🔊 Listen</button></p><div id="plusBhaktiOut"></div></div>
+<div class="card"><h3>📖 Katha (Short Story)</h3><label>Katha<select id="kathaSel"><option>Satyanarayan Katha</option><option>Shiv Katha — Samudra Manthan</option><option>Hanuman Katha — Sanjeevani</option><option>Krishna Katha — Govardhan</option><option>Ram Katha — Vanvas</option><option>Ganesh Katha — First Worship</option></select></label>
+<p><button class="btn" onclick="plusKatha()">Read Katha</button> <button class="btn btn2" onclick="plusSpeak('plusKathaOut')">🔊 Listen</button></p><div id="plusKathaOut"></div></div>
+<div class="card"><h3>🎵 Bhajan (JyotirAI Original)</h3><label>Theme<select id="bhajanSel"><option>Morning Bhajan</option><option>Shiv Bhajan</option><option>Krishna Bhajan</option><option>Devi Bhajan</option><option>Hanuman Bhajan</option></select></label>
+<p><button class="btn" onclick="plusBhajan()">Show Bhajan</button> <button class="btn btn2" onclick="plusSpeak('plusBhajanOut')">🔊 Listen</button></p><div id="plusBhajanOut"></div></div>
+<div class="card"><h3>🛕 Famous Mandir & Prasad</h3><label>Devta<select id="mandirDevta"><option>Shiv</option><option>Hanuman</option><option>Durga / Devi</option><option>Krishna</option><option>Ram</option><option>Ganesh</option><option>Lakshmi</option><option>Surya</option></select></label>
+<p><button class="btn" onclick="plusMandir()">Mandir & Prasad</button></p><div id="plusMandirOut"></div></div>
+<div class="card"><h3>🪔 Ghar Puja — Step by Step</h3><label>Puja<select id="pujaSel"><option>Daily Morning Puja</option><option>Shiv Puja (Monday)</option><option>Hanuman Puja (Tuesday)</option><option>Lakshmi Puja (Friday)</option><option>Satyanarayan Puja</option><option>Griha Pravesh Puja</option></select></label>
+<p><button class="btn" onclick="plusPuja()">Puja Steps & Samagri</button></p><div id="plusPujaOut"></div></div>
+</div></section>
 
 <section id="articles"><h2>Learn Astrology</h2><div class="grid" id="arts"></div></section>
 
@@ -476,11 +543,15 @@ function downloadPDF(title,lines,filename){
  const boldId=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>');
  const pageIds=[];
  pages.forEach((pg,pi)=>{
-   let stream='BT /F2 20 Tf 50 790 Td ('+pdfSafe('JyotirAI')+') Tj ET\n';
-   stream+='BT /F1 10 Tf 50 772 Td ('+pdfSafe('Ancient Wisdom. Powered by AI. | Free report - desihasidaily.github.io/jyotirai')+') Tj ET\n';
-   stream+='BT /F2 15 Tf 50 742 Td ('+pdfSafe(title)+') Tj ET\n';
-   let y=716;pg.forEach(l=>{const bold=/^[A-Z][A-Za-z ]+:$/.test(l)||l.startsWith('==');stream+='BT /'+(bold?'F2':'F1')+' 11 Tf 50 '+y+' Td ('+pdfSafe(l)+') Tj ET\n';y-=16});
-   stream+='BT /F1 9 Tf 50 36 Td ('+pdfSafe('Page '+(pi+1)+' of '+pages.length+' | JyotirAI free report. Astrology is guidance only.')+') Tj ET\n';
+   let stream='0.06 0.07 0.16 rg 0 758 595 84 re f\n0.84 0.68 0.33 rg 0 754 595 4 re f\n';
+   stream+='1 1 1 rg BT /F2 22 Tf 50 800 Td ('+pdfSafe('JyotirAI')+') Tj ET\n';
+   stream+='0.93 0.85 0.62 rg BT /F1 10 Tf 50 778 Td ('+pdfSafe('Ancient Wisdom. Powered by AI. | Free report - desihasidaily.github.io/jyotirai')+') Tj ET\n';
+   stream+='0.22 0.14 0.37 rg BT /F2 16 Tf 50 730 Td ('+pdfSafe(title)+') Tj ET\n';
+   stream+='0.84 0.68 0.33 rg 50 720 495 2 re f\n';
+   let y=700;pg.forEach(l=>{const bold=/^[A-Z][A-Za-z /&()0-9-]+:$/.test(l)||l.startsWith('==');
+     if(bold&&l)stream+='0.96 0.92 0.99 rg 44 '+(y-4)+' 507 18 re f\n';
+     stream+=(bold?'0.22 0.14 0.37 rg ':'0.14 0.13 0.20 rg ')+'BT /'+(bold?'F2':'F1')+' 11 Tf 50 '+y+' Td ('+pdfSafe(l)+') Tj ET\n';y-=16});
+   stream+='0.06 0.07 0.16 rg 0 0 595 52 re f\n1 1 1 rg BT /F1 9 Tf 50 30 Td ('+pdfSafe('Page '+(pi+1)+' of '+pages.length+' | JyotirAI free report. Astrology is guidance only.')+') Tj ET\n';
    const cid=add('<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream');
    const pid=add('<< /Type /Page /Parent PAGES /MediaBox [0 0 595 842] /Contents '+cid+' 0 R /Resources << /Font << /F1 '+fontId+' 0 R /F2 '+boldId+' 0 R >> >> >>');
    pageIds.push(pid)});
@@ -623,7 +694,7 @@ $('kresult').innerHTML=`<div class="card" style="margin-top:18px" id="report">
 <div class="drawbox"><h3>Chandra Kundli (Moon Chart)</h3>${chartSVG({...c,lagnaSign:Math.floor(moon/30)},'North')}<p class="note">Same planets, counted from your Moon sign ${SIGNS[Math.floor(moon/30)]}. Used for Dasha, Sade Sati and daily transit.</p></div></div>
 <p>${Object.keys(c.sid).map(p=>{const d9=Math.floor(norm(c.sid[p]*9)/30);return `<span class="pill">${p}: ${SIGNS[d9]}</span>`}).join('')}</p>
 <h3>Life Guidance Summary</h3><p><b>Personality:</b> ${SIGNS[c.lagnaSign]} Lagna. <b>Mind:</b> Moon in ${SIGNS[Math.floor(moon/30)]}, ${nk.name} Nakshatra. <b>Career:</b> 10th house ${SIGNS[(c.lagnaSign+9)%12]}, Saturn in house ${planetHouse(c,'Saturn')}. <b>Marriage:</b> 7th house ${SIGNS[(c.lagnaSign+6)%12]}, Venus in house ${planetHouse(c,'Venus')}. <b>Current period:</b> ${curDasha.planet} Mahadasha until ${curDasha.end.toDateString()}.</p>
-<h3>Simple Remedies</h3><p>Respect parents and teachers, keep one weekly fast or simple food day if health permits, donate food on your running-dasha planet's day, and chant Om Namah Shivaya 108 times on Mondays. Remedies are traditional guidance, not a guarantee.</p>
+<h3>Simple Remedies</h3><p>Respect parents and teachers, keep one weekly fast or simple food day if health permits, donate food on your running-dasha planet's day, and chant Om Namah Shivaya 108 times on Mondays. Remedies are traditional guidance, not a guarantee.</p><p class="actionbar noprint"><a class="btn btn2" href="#plus">🪔 Daily Upay, Dasha Graph, Sade Sati & Reports →</a></p>
 <p class="actionbar noprint"><button class="btn" onclick="kundliPDF()">⬇ Download Free PDF Report</button><button class="btn btn2" onclick="saveKundli()">✓ Auto-saved in My Kundlis</button><a class="btn btn3" href="#chat">Ask AI Astrologer</a><a class="btn btn3" href="#support">❤️ Support JyotirAI</a><button class="btn btn3" onclick="printOnly('kresult')">Print Report</button></p>
 <p class="note">PDF downloads directly as a file — no print window needed. Report generated free by JyotirAI.</p></div>`;
 $('kresult').scrollIntoView({behavior:'smooth'});renderSaved()}
@@ -740,6 +811,10 @@ $('mresult').innerHTML=`<div id="matchReport"><h3 style="text-align:center">${es
 <table><tr><th>Koota</th><th>Score</th><th>Drawing</th><th>Meaning</th></tr>${m.parts.map(p=>`<tr><td>${p.name}</td><td>${p.got}/${p.max}</td><td style="min-width:110px"><div class="bar" style="margin:0"><i style="width:${p.max?Math.round(p.got/p.max*100):0}%"></i></div></td><td>${p.note}</td></tr>`).join('')}</table>
 <p><b>${esc(p1.name)}:</b> Lagna ${SIGNS[c1.lagnaSign]}, Moon ${SIGNS[Math.floor(c1.sid.Moon/30)]}, Nakshatra ${nakOf(c1.sid.Moon).name}.<br><b>${esc(p2.name)}:</b> Lagna ${SIGNS[c2.lagnaSign]}, Moon ${SIGNS[Math.floor(c2.sid.Moon/30)]}, Nakshatra ${nakOf(c2.sid.Moon).name}.</p>
 <h3>Manglik Check (both)</h3><p><b>${esc(p1.name)}:</b> ${mang(c1)}<br><b>${esc(p2.name)}:</b> ${mang(c2)}</p>
+<h3>Detailed Matching Report</h3><p><b>Strong points:</b> ${m.parts.filter(x=>x.max&&x.got/x.max>=0.75).map(x=>x.name+' ('+x.got+'/'+x.max+')').join(', ')||'—'}<br>
+<b>Weak points:</b> ${m.parts.filter(x=>x.max&&x.got/x.max<0.5).map(x=>x.name+' ('+x.got+'/'+x.max+')').join(', ')||'None major'}<br>
+<b>Nakshatra:</b> ${esc(p1.name)} ${nakOf(c1.sid.Moon).name} (lord ${nakOf(c1.sid.Moon).lord}) ♥ ${esc(p2.name)} ${nakOf(c2.sid.Moon).name} (lord ${nakOf(c2.sid.Moon).lord})<br>
+<b>Advice:</b> ${m.total>=28?'Bahut achha milan hai. Vivaah se pehle parivar, sehat aur aapas ki sahmati zaroor dekhein.':m.total>=21?'Milan paramparik roop se theek hai. Manglik aur Nadi/Bhakoot cancellation ek baar astrologer se confirm karein.':m.total>=18?'Score beech ka hai — upay aur vistrit milan ke baad hi faisla lein.':'Score kam hai — jaldi faisla na lein, vistrit kundli milan aur parivar salah zaroor lein.'}</p>
 <p class="note">Ashtakoota score uses simplified traditional tables from Moon sign and Nakshatra. For marriage, also check Manglik, health, family values and mutual consent.</p><h3>Remedies & Advice</h3><p>${m.total>=21?'Score is traditionally acceptable. Still check Manglik, health, family values and mutual consent before marriage.':'Do not decide only from this score. Traditional remedies include Vishnu/Hanuman worship, matching detailed charts with a trusted astrologer, and checking Nadi/Bhakoot cancellation rules.'}</p></div>`;
 countUp($('matchScoreNum'),m.total);renderMatches();$('mresult').scrollIntoView({behavior:'smooth'})}
 window.matchPDF=()=>{if(!lastMatch){alert('First match the Kundlis, then download the PDF.');return}const{p1,p2,c1,c2,m,verdict}=lastMatch;
@@ -835,6 +910,346 @@ window.jyotirTickLiveClock=tickLiveClock;
 (()=>{const yn=$('yearNow');if(yn)yn.textContent=new Date().getFullYear()})();
 const ARTS=[['What is a Kundli?','A Kundli is a map of the sky at your birth moment — Lagna, Moon sign, Nakshatra and planetary houses together describe tendencies, timing and remedies.'],['Vimshottari Dasha explained','Life is divided into planetary periods totalling 120 years. Your Moon Nakshatra decides the starting dasha; the running dasha colours current events.'],['Manglik Dosha: truth & remedies','Mars in houses 1,2,4,7,8,12 creates Manglik influence. It is common, often cancels, and is checked during matching — not a reason to fear.'],['Sade Sati without fear','Saturn passing around your Moon sign for ~7.5 years teaches discipline. It is a period of maturity, not punishment.'],['How Kundli Matching works','Ashtakoota compares 8 factors out of 36 — Varna, Vashya, Tara, Yoni, Maitri, Gana, Bhakoot and Nadi. 18+ is traditionally acceptable, 28+ excellent.'],['Panchang: the five limbs','Tithi, Vara, Nakshatra, Yoga and Karana together make the daily Panchang used for festivals and Muhurat.']];
 $('arts').innerHTML=ARTS.map(a=>`<details class="card"><summary>${a[0]}</summary><p class="sub">${a[1]}</p><p class="sub">Use JyotirAI free tools above to see this in your own chart: make your Kundli, check Dasha and Dosha, read today's Panchang, and ask the AI Astrologer. Always cross-check important decisions with qualified professionals and family elders.</p></details>`).join('');
+// ===== JyotirAI Plus tools (all free, on-device) =====
+const PLUS_SIGNS_SHORT=['Mesha','Vrishabha','Mithuna','Karka','Simha','Kanya','Tula','Vrishchika','Dhanu','Makara','Kumbha','Meena'];
+['upaySign','babySign','ratnaSign','sadeSign','yearSign'].forEach(id=>{const e=$(id);if(e)e.innerHTML=SIGNS.map((s,i)=>`<option value="${i}">${SYM[i]} ${s}</option>`).join('')});
+if($('calMonth'))$('calMonth').value=localMonthStr();
+if($('vratMonth'))$('vratMonth').value=localMonthStr();
+if($('varshYear'))$('varshYear').value=new Date().getFullYear();
+if($('yearNum'))$('yearNum').value=new Date().getFullYear()+ (new Date().getMonth()>=10?1:0);
+const plusOut=(id,html)=>{const e=$(id);if(e)e.innerHTML=html};
+const plusCard=t=>`<div style="background:#fbfaff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;line-height:1.65">${t}</div>`;
+const PLANET_HI={Sun:'Surya',Moon:'Chandra',Mars:'Mangal',Mercury:'Budh',Jupiter:'Guru',Venus:'Shukra',Saturn:'Shani',Rahu:'Rahu',Ketu:'Ketu'};
+const EXALT={Sun:0,Moon:1,Mars:9,Mercury:5,Jupiter:3,Venus:11,Saturn:6};
+const OWN={Sun:[4],Moon:[3],Mars:[0,7],Mercury:[2,5],Jupiter:[8,11],Venus:[1,6],Saturn:[9,10]};
+function dignity(p,sign){if(EXALT[p]===sign)return['Uccha (exalted) — very strong',95];if(EXALT[p]!==undefined&&(EXALT[p]+6)%12===sign)return['Neecha (debilitated) — weak, needs care',25];if((OWN[p]||[]).includes(sign))return['Swakshetra (own sign) — strong',85];return['Normal strength',55]}
+window.plusGrah=()=>{const now=new Date(),c=chart(now,28.6139,77.209),tom=chart(new Date(now.getTime()+864e5),28.6139,77.209);
+const rows=Object.keys(c.sid).map(p=>{const l=c.sid[p],sign=Math.floor(l/30);let diff=norm(tom.sid[p]-l);if(diff>180)diff-=360;const retro=(p!=='Sun'&&p!=='Moon'&&p!=='Rahu'&&p!=='Ketu'&&diff<0);const dg=dignity(p,sign);
+return`<tr><td><b>${p}</b> (${PLANET_HI[p]})${retro?' <span class="pill">Vakri ↩ retrograde</span>':''}</td><td>${SYM[sign]} ${SIGNS[sign]}</td><td>${fmtDeg(l)}</td><td>${nakOf(l).name}</td><td>${dg[0]}<div class="bar"><i style="width:${dg[1]}%"></i></div></td></tr>`}).join('');
+plusOut('plusGrahOut',plusCard(`<b>🪐 Live Grah — ${now.toLocaleString('en-IN')}</b><table><tr><th>Planet</th><th>Sign</th><th>Degree</th><th>Nakshatra</th><th>Strength</th></tr>${rows}</table><p class="note">Sidereal (Lahiri ayanamsa), calculated in your browser from planetary positions — approximate to a few arc-minutes. Vakri = planet appears to move backward; its results become deeper and delayed in tradition.</p>`))};
+function antardashas(maha){const totalYrs=DASHA.find(d=>d[0]===maha.planet)[1];const span=maha.end-maha.start;let idx=DASHA.findIndex(d=>d[0]===maha.planet);let t=maha.start.getTime();const out=[];
+for(let i=0;i<9;i++){const d=DASHA[(idx+i)%9];const dur=span*(d[1]/120)*(120/totalYrs)*(totalYrs/120);const realDur=(maha.end-maha.start)*d[1]/120;out.push({planet:d[0],start:new Date(t),end:new Date(t+realDur)});t+=realDur}return out}
+window.plusDasha=()=>{if(!current){plusOut('plusDashaOut',plusCard('Pehle upar apni <b>Free Kundli</b> banao, phir Dasha Graph yaha dikhega.'));return}
+const ds=dashas(current),now=new Date(),cur=ds.find(d=>now>=d.start&&now<d.end)||ds[ds.length-1];
+const maxY=Math.max(...ds.map(d=>(d.end-d.start)/315576e5));
+const bars=ds.map(d=>{const yrs=(d.end-d.start)/315576e5;return`<div style="display:flex;align-items:center;gap:8px;margin:4px 0"><span style="width:74px;font-weight:800">${d.planet}</span><div class="bar" style="flex:1;margin:0"><i style="width:${Math.round(yrs/maxY*100)}%;background:${DASHA_COL[d.planet]}"></i></div><span>${yrs.toFixed(1)} yrs</span></div>`}).join('');
+const prog=Math.max(0,Math.min(100,(now-cur.start)/(cur.end-cur.start)*100));
+const antar=antardashas(cur),curA=antar.find(a=>now>=a.start&&now<a.end);
+plusOut('plusDashaOut',plusCard(`<b>📊 ${esc(currentName||'Your')} Dasha Graph</b>${bars}
+<p><b>Running Mahadasha:</b> ${cur.planet} (${cur.start.toDateString()} → ${cur.end.toDateString()}) — ${prog.toFixed(0)}% complete</p><div class="bar"><i style="width:${prog}%"></i></div>
+<h4>Antardasha inside ${cur.planet} Mahadasha</h4><table><tr><th>Antardasha</th><th>From</th><th>To</th></tr>${antar.map(a=>`<tr${a===curA?' style="background:#fff3d6;font-weight:bold"':''}><td>${cur.planet}–${a.planet}${a===curA?' ← running':''}</td><td>${a.start.toDateString()}</td><td>${a.end.toDateString()}</td></tr>`).join('')}</table>`))};
+const UPAY_DAY=[['Surya (Sun)','Offer water to the rising Sun, respect father/elders, wear light orange or cream.','Wheat, jaggery'],['Chandra (Moon)','Chant Om Namah Shivaya 108 times, offer milk/water on Shivling, respect mother.','Rice, milk, white cloth'],['Mangal (Mars)','Read Hanuman Chalisa from your book, help a brother/friend, avoid anger and rash driving.','Red lentils (masoor), sweets'],['Budh (Mercury)','Feed green fodder to a cow, speak truth softly, keep accounts clean.','Green moong, green cloth'],['Guru (Jupiter)','Respect teachers, read a good book, apply haldi tilak, avoid non-veg/alcohol if possible.','Chana dal, turmeric, yellow cloth'],['Shukra (Venus)','Keep home and clothes clean and fragrant, respect women, donate white sweets.','Rice, sugar, white cloth'],['Shani (Saturn)','Help poor/workers, feed crows/dogs, light a mustard-oil diya under Peepal in evening.','Black til, mustard oil, iron']];
+const UPAY_SIGN=['Control anger — count to 10 before replying.','Save a little daily; avoid lending today.','Finish one pending message/call.','Drink enough water; call your mother.','Respect seniors; avoid ego in work.','Clean your desk/room; health improves.','Balance give and take in relationships.','Keep secrets safe; avoid revenge thoughts.','Read/learn something dharmic for 10 minutes.','Work patiently; delay is not denial.','Help a friend; avoid useless online fights.','Rest mind; donate food or old clothes.'];
+window.plusUpay=()=>{const d=new Date(),sign=Number($('upaySign').value||0),u=UPAY_DAY[d.getDay()];
+const dashaTxt=current?` Your running Mahadasha is <b>${(dashas(current).find(x=>d>=x.start&&d<x.end)||{}).planet||''}</b> — donate on that planet's day also.`:'';
+plusOut('plusUpayOut',plusCard(`<b>🪔 Aaj ka Upay — ${WEEKDAYS[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}</b>
+<p><b>Day lord:</b> ${u[0]}<br><b>Do:</b> ${u[1]}<br><b>Donate:</b> ${u[2]}<br><b>For ${SIGNS[sign]}:</b> ${UPAY_SIGN[sign]}${dashaTxt}</p>
+<p class="note">Simple traditional remedies. Health/money problems also need doctor/expert advice — upay is support, not a substitute.</p>`))};
+const GOOD_NAK={Marriage:['Rohini','Mrigashira','Magha','Uttara Phalguni','Hasta','Swati','Anuradha','Mula','Uttara Ashadha','Uttara Bhadrapada','Revati'],'Griha Pravesh (new home)':['Rohini','Mrigashira','Uttara Phalguni','Hasta','Chitra','Swati','Anuradha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Uttara Bhadrapada','Revati'],'Business / Shop opening':['Ashwini','Rohini','Mrigashira','Pushya','Uttara Phalguni','Hasta','Chitra','Swati','Anuradha','Uttara Ashadha','Shravana','Revati'],'Vehicle purchase':['Ashwini','Mrigashira','Punarvasu','Pushya','Hasta','Chitra','Swati','Anuradha','Shravana','Dhanishta','Revati'],Naamkaran:['Ashwini','Rohini','Mrigashira','Punarvasu','Pushya','Hasta','Swati','Anuradha','Shravana','Revati'],Travel:['Ashwini','Mrigashira','Punarvasu','Pushya','Hasta','Anuradha','Shravana','Dhanishta','Revati']};
+window.plusCal=()=>{const mv=$('calMonth').value||localMonthStr();const[y,m]=mv.split('-').map(Number);const act=$('calAct').value,list=GOOD_NAK[act]||[];
+const first=new Date(y,m-1,1),days=new Date(y,m,0).getDate();let cells='';for(let i=0;i<first.getDay();i++)cells+='<div></div>';const good=[];
+for(let day=1;day<=days;day++){const ds=y+'-'+String(m).padStart(2,'0')+'-'+String(day).padStart(2,'0');const wd=new Date(ds+'T12:00:00Z').getUTCDay();const p=panchang(localToUTC(ds,'12:00',330),wd);
+const isGood=list.includes(p.nak)&&!['Chaturthi','Navami','Chaturdashi','Amavasya'].includes(p.tithi);const isToday=ds===localDateStr();
+if(isGood)good.push(day);
+cells+=`<div title="${p.nak}, ${p.paksha} ${p.tithi}" style="text-align:center;padding:8px 2px;border-radius:10px;font-weight:800;${isGood?'background:#e9f7ee;border:2px solid #27ae60;color:#17663a':'background:#fbfaff;border:1px solid var(--line)'}${isToday?';outline:3px solid var(--gold)':''}">${day}${isGood?'<br>✓':''}</div>`}
+plusOut('plusCalOut',plusCard(`<b>📅 ${act} — ${MONTHS[m-1]} ${y}</b><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px">${['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>`<div style="text-align:center;font-weight:800;color:var(--purple)">${d}</div>`).join('')}${cells}</div>
+<p><b>✓ Green = auspicious days:</b> ${good.length?good.join(', '):'none strong this month — try next month'}</p><p class="note">Nakshatra + Tithi check (IST noon). Avoid Rahu Kaal that day; for marriage confirm final time with a trusted astrologer.</p>`))};
+const NAK_SYL=[['Chu','Che','Cho','La'],['Li','Lu','Le','Lo'],['A','Ee','U','Ea'],['O','Va','Vi','Vu'],['Ve','Vo','Ka','Ki'],['Ku','Gha','Ng','Chha'],['Ke','Ko','Ha','Hi'],['Hu','He','Ho','Da'],['Di','Du','De','Do'],['Ma','Mi','Mu','Me'],['Mo','Ta','Ti','Tu'],['Te','To','Pa','Pi'],['Pu','Sha','Na','Tha'],['Pe','Po','Ra','Ri'],['Ru','Re','Ro','Ta'],['Ti','Tu','Te','To'],['Na','Ni','Nu','Ne'],['No','Ya','Yi','Yu'],['Ye','Yo','Bha','Bhi'],['Bhu','Dha','Pha','Dha'],['Bhe','Bho','Ja','Ji'],['Ju','Je','Jo','Gha'],['Ga','Gi','Gu','Ge'],['Go','Sa','Si','Su'],['Se','So','Da','Di'],['Du','Tha','Jha','Na'],['De','Do','Cha','Chi']];
+const DEV_START={'अ':'A','आ':'A','इ':'Ee','ई':'Ee','उ':'U','ऊ':'U','ए':'Ea','ऐ':'Ea','ओ':'O','औ':'O','क':'Ka','ख':'Kha','ग':'Ga','घ':'Gha','च':'Cha','छ':'Chha','ज':'Ja','झ':'Jha','ट':'Ta','ठ':'Tha','ड':'Da','ढ':'Dha','त':'Ta','थ':'Tha','द':'Da','ध':'Dha','न':'Na','प':'Pa','फ':'Pha','ब':'Ba','भ':'Bha','म':'Ma','य':'Ya','र':'Ra','ल':'La','व':'Va','श':'Sha','ष':'Sha','स':'Sa','ह':'Ha'};
+function naamRashi(name){let n=String(name||'').trim();if(!n)return null;let start=DEV_START[n[0]]||null;
+if(!start){const low=n.toLowerCase();let best=null;NAK_SYL.flat().forEach(s=>{if(low.startsWith(s.toLowerCase())&&(!best||s.length>best.length))best=s});start=best||n[0].toUpperCase()}
+for(let i=0;i<27;i++)for(let p=0;p<4;p++)if(NAK_SYL[i][p].toLowerCase()===String(start).toLowerCase()){const lon=i*(360/27)+p*(360/108);return{start:NAK_SYL[i][p],nak:NAK[i],pada:p+1,sign:Math.floor(lon/30)}}
+return{start,nak:null,pada:null,sign:null}}
+window.plusNaam=()=>{const name=$('naamIn').value.trim();const r=naamRashi(name);
+if(!name||!r){plusOut('plusNaamOut',plusCard('Apna pehla naam likho.'));return}
+if(r.sign===null){plusOut('plusNaamOut',plusCard(`<b>${esc(name)}</b> — “${esc(r.start)}” akshar traditional list me exact nahi mila. Naam ke pehle akshar ki awaaz check karo (jaise Ka, Ki, Ma, Ra).`));return}
+plusOut('plusNaamOut',plusCard(`<b>🔤 ${esc(name)}</b><p>Naam akshar: <b>${r.start}</b><br>Nakshatra: <b>${r.nak}</b> Pada ${r.pada}<br>Naam Rashi: <b>${SYM[r.sign]} ${SIGNS[r.sign]}</b> (Lord: ${LORD[r.sign]})</p>
+<p>${UPAY_SIGN[r.sign]}</p><p class="note">Naam Rashi is from the first sound of the name. Janam Rashi (Moon sign from birth time) can be different — that one is used for Kundli matching.</p>
+<p><button class="btn btn2" onclick="selectSign(${r.sign});document.getElementById('horoscope').scrollIntoView({behavior:'smooth'})">See ${PLUS_SIGNS_SHORT[r.sign]} Horoscope</button></p>`))};
+const BABY_NAMES=[[['Aarav','Arjun','Ayaan','Chirag','Laksh','Eshaan'],['Ananya','Avni','Aisha','Charvi','Lavanya','Esha']],
+[['Vihaan','Uday','Vivaan','Bhavya','Ishaan'],['Vaishnavi','Uma','Vanya','Bhoomi','Ira']],
+[['Kiaan','Kartik','Gaurav','Keshav'],['Kavya','Kiara','Gauri','Kritika']],
+[['Daksh','Dev','Harsh','Hriday'],['Diya','Divya','Heer','Hansa']],
+[['Moksh','Mayank','Tushar','Tejas'],['Meera','Mahika','Tanvi','Tara']],
+[['Parth','Pranav','Pushkar','Shaurya'],['Pari','Prisha','Shreya','Shanaya']],
+[['Reyansh','Rudra','Rohan','Tirth'],['Riya','Riddhi','Roshni','Trisha']],
+[['Nakul','Naman','Yash','Yuvraj'],['Naina','Navya','Yashvi','Yamini']],
+[['Bhavesh','Dhruv','Falguni Kumar','Bhanu'],['Bhavna','Dhara','Falak','Bhumi']],
+[['Jai','Jatin','Kunal','Bhargav'],['Jhanvi','Jiya','Khushi','Bhairavi']],
+[['Gagan','Girish','Shivansh','Samar'],['Garima','Gitika','Shivanya','Saanvi']],
+[['Devansh','Chirag','Jeevan','Deven'],['Devika','Chhavi','Jahnvi','Divisha']]];
+window.plusBaby=()=>{const sign=Number($('babySign').value||0),g=$('babyGender').value;
+const letters=[];NAK_SYL.forEach((syl,i)=>syl.forEach((s,p)=>{const lon=i*(360/27)+p*(360/108);if(Math.floor(lon/30)===sign)letters.push(s)}));
+const boy=BABY_NAMES[sign][0],girl=BABY_NAMES[sign][1];
+plusOut('plusBabyOut',plusCard(`<b>👶 ${SYM[sign]} ${SIGNS[sign]} baby names</b><p>Lucky starting letters: <b>${[...new Set(letters)].join(', ')}</b></p>
+${g!=='Girl'?`<p><b>Boy:</b> ${boy.join(' • ')}</p>`:''}${g!=='Boy'?`<p><b>Girl:</b> ${girl.join(' • ')}</p>`:''}
+<p class="note">Naam Rashi letters are traditional. Final name family ki pasand se rakho — Naamkaran Muhurat upar calendar me dekho.</p>`))};
+const SAPNA=[['snake','saanp','Traditional meaning: hidden fear or enemy alert; also Kundalini/energy awakening. Stay alert, do not panic.'],['water','paani','Clean water = peace and money flow. Dirty/flood water = emotional stress; rest and clear pending work.'],['wedding','shaadi','New beginning, commitment or family news. If you felt happy, it is considered shubh.'],['teeth','daant','Teeth falling = worry about health, age or losing something. Dental check is wise; do not fear.'],['death','maut','Usually means end of an old phase, not literal death. A new chapter is starting.'],['baby','bachcha','New idea, new responsibility or good news in family.'],['money','paisa','Desire for security; small gain possible if you work planned. Avoid greed/lending.'],['gold','sona','Prosperity and respect indication; protect valuables and documents.'],['house','ghar','Home/family matters in focus. New house dream = stability wish.'],['fire','aag','Anger, passion or purification. Control words; fire safety at home check karo.'],['rain','baarish','Relief, fertility, emotional cleansing. Good for farmers/students in tradition.'],['river','nadi','Life flow. Crossing river = difficulty will pass.'],['mountain','pahad','Big goal. Climbing = progress with effort; falling = take rest, re-plan.'],['flying','udna','Freedom and ambition. You want to rise above a problem.'],['falling','girna','Insecurity or loss of control feeling. Sleep, health and workload check karo.'],['exam','pariksha','Performance anxiety. Preparation and revision will calm the mind.'],['train','train','Life journey and timing. Missing train = fear of missed chance; act early.'],['car','gaadi','Control of life direction. Accident dream = slow down, drive carefully.'],['dog','kutta','Loyalty and friendship. Barking dog = warning from a close person.'],['cat','billi','Independence; in some traditions, secret enemy — verify before trusting.'],['cow','gaay','Peace, mother, prosperity. Very shubh in Indian tradition.'],['elephant','haathi','Strength, wisdom, royal respect. Shubh sign.'],['bird','pakshi','Freedom, message/news. White bird = peace.'],['fish','machhli','Matsya = prosperity and fertility. Catching fish = gain.'],['fruit','phal','Result of effort. Ripe fruit = success soon; raw = wait.'],['flower','phool','Love, beauty, good news. Lotus = purity and Lakshmi blessing.'],['temple','mandir','Blessing, protection, spiritual call. Visit temple if मन kare.'],['god','bhagwan','Divine protection and guidance. Keep faith, do good karma.'],['ghost','bhoot','Old fear/memory troubling mind. Light, prayer and talking to family helps.'],['blood','khoon','Energy/health alert in tradition. If repeated, health checkup karo.'],['hair','baal','Cutting hair = change/loss feeling; long hair = strength.'],['clothes','kapde','New clothes = new image/opportunity; torn = embarrassment worry.'],['school','school','Old lessons, childhood memory, or learning phase now.'],['mother','maa','Care, protection, emotional need. Call/serve mother.'],['father','papa','Authority, guidance, responsibility. Respect elders.'],['friend','dost','Support or pending talk. Reach out to that friend.'],['enemy','dushman','Conflict in mind. Avoid fight; solve with calm words.'],['jewellery','gehne','Value, marriage/family function news, protect assets.'],['milk','doodh','Purity, nourishment, Chandra peace. Shubh.'],['rice','chawal','Annapurna blessing, food security, family happiness.']];
+window.plusSapna=()=>{const q=$('sapnaIn').value.trim().toLowerCase();if(!q){plusOut('plusSapnaOut',plusCard('Sapne me kya dekha, wo likho.'));return}
+const hits=SAPNA.filter(s=>q.includes(s[0])||q.includes(s[1]));
+plusOut('plusSapnaOut',plusCard(hits.length?hits.map(h=>`<p><b>🌙 ${h[0]} / ${h[1]}:</b> ${h[2]}</p>`).join('')+`<p class="note">Swapna Shastra traditional meaning — sapna mann ki halat bhi dikhata hai. Darne ki baat nahi.</p>`
+:`<p><b>🌙 “${esc(q)}”</b> — iska exact matlab hamari list me nahi hai. General rule: sapne me <b>khushi/shanti</b> mili toh shubh sanket, <b>dar/rona</b> tha toh mann ka stress — aaram, paani aur subah ki dhoop lo. Try words: snake, water, wedding, teeth, money, temple, baby, train…</p>`))};
+function previewPhoto(inputId,outId,overlay){const inp=$(inputId);if(!inp)return;inp.onchange=()=>{const f=inp.files&&inp.files[0];if(!f)return;const url=URL.createObjectURL(f);
+plusOut(outId,`<div style="position:relative;max-width:320px;margin:10px auto"><img src="${url}" alt="Your photo preview" style="width:100%;border-radius:16px;border:2px solid var(--gold)">${overlay||''}</div><p class="note" style="text-align:center">Photo only on your device — not uploaded anywhere.</p>`)}};
+previewPhoto('palmFile','palmPreview','<svg viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><path d="M25 85 Q20 45 38 28" fill="none" stroke="#27ae60" stroke-width="1.6" stroke-dasharray="3 2"/><path d="M28 48 Q55 40 82 46" fill="none" stroke="#2980b9" stroke-width="1.6" stroke-dasharray="3 2"/><path d="M30 32 Q58 24 84 30" fill="none" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="3 2"/><path d="M52 92 L54 42" fill="none" stroke="#d6ad55" stroke-width="1.6" stroke-dasharray="3 2"/></svg><p class="note" style="text-align:center">Green = Life line • Blue = Head line • Red = Heart line • Gold = Fate line (guide only)</p>');
+previewPhoto('faceFile','facePreview','');
+window.plusPalm=()=>{const life=$('palmLife').value,head=$('palmHead').value,heart=$('palmHeart').value,fate=$('palmFate').value;
+const L={'Long and deep':'Strong vitality and stamina; you recover fast from problems.','Medium':'Balanced energy; regular routine keeps health steady.','Short or broken':'Tradition says take health seriously — sleep, food and checkup matter more than fear. Line length does not decide lifespan.'}[life];
+const H={'Long and straight':'Practical, logical mind; good for business, law, engineering type work.','Sloping down':'Creative, imaginative mind; art, writing, design suit you.','Short':'Fast decisions, action-first nature; verify facts before big steps.'}[head];
+const He={'Long and curved':'Warm, expressive heart; you love deeply and openly.','Straight':'Controlled emotions; loyalty through actions, not words.','Broken / chained':'Sensitive heart; past hurt heals slowly — choose partner with patience.'}[heart];
+const F={'Clear and long':'Clear career direction; steady rise with own effort.','Faint':'Career changes a few times before settling — normal in modern life.','Not seen':'Self-made path; no fixed line means freedom, not failure.'}[fate];
+plusOut('plusPalmOut',plusCard(`<b>✋ Hast Rekha Reading</b><p><b>Life line:</b> ${L}</p><p><b>Head line:</b> ${H}</p><p><b>Heart line:</b> ${He}</p><p><b>Fate line:</b> ${F}</p><p class="note">Traditional samudrik reading from your answers. Palm lines change with time and work — mehnat hi asli bhagya hai.</p>`))};
+window.plusVrat=()=>{const mv=$('vratMonth').value||localMonthStr();const[y,m]=mv.split('-').map(Number);const days=new Date(y,m,0).getDate();const out=[];
+for(let day=1;day<=days;day++){const ds=y+'-'+String(m).padStart(2,'0')+'-'+String(day).padStart(2,'0');const wd=new Date(ds+'T12:00:00Z').getUTCDay();const p=panchang(localToUTC(ds,'12:00',330),wd);
+const label=`${WEEKDAYS[wd]}, ${day} ${MONTHS[m-1]} ${y}`;
+if(p.tithi==='Ekadashi')out.push(`🕉️ <b>${label}</b> — Ekadashi Vrat (${p.paksha})`);
+if(p.tithi==='Purnima')out.push(`🌕 <b>${label}</b> — Purnima / Satyanarayan Vrat`);
+if(p.tithi==='Amavasya')out.push(`🌑 <b>${label}</b> — Amavasya (pitru tarpan, daan)`);
+if(p.tithi==='Trayodashi')out.push(`🔱 <b>${label}</b> — Pradosh Vrat (${p.paksha})`);
+if(p.tithi==='Chaturthi'&&p.paksha==='Krishna Paksha')out.push(`🐘 <b>${label}</b> — Sankashti Chaturthi (Ganesh)`);
+if(p.tithi==='Chaturdashi'&&p.paksha==='Krishna Paksha')out.push(`🔱 <b>${label}</b> — Masik Shivratri`)}
+plusOut('plusVratOut',plusCard(`<b>🕉️ Vrat — ${MONTHS[m-1]} ${y}</b>${out.length?out.map(o=>`<p>${o}</p>`).join(''):'<p>Is month me main vrat nahi mila.</p>'}<p class="note">Tithi at IST noon, approximate — vrat date can shift by sunrise tithi in printed Panchang. Bimari/pregnancy me vrat doctor se puchh kar rakho.</p>`))};
+window.plusChandra=()=>{const now=new Date();const ay=ayanamsa(now);const sun=norm(sunLon(now)-ay),moon=norm(moonLon(now)-ay);const diff=norm(moon-sun);
+const illum=Math.round((1-Math.cos(diff*D2R))/2*100);const age=(diff/360*29.53).toFixed(1);
+const phase=diff<12?'Amavasya (New Moon)':diff<90?'Shukla Paksha — badhta Chandra':diff<168?'Shukla Paksha — Gibbous':diff<192?'Purnima (Full Moon)':diff<270?'Krishna Paksha — ghatta Chandra':'Krishna Paksha — last phase';
+let nextP=null,nextA=null;for(let i=1;i<40;i++){const d=new Date(now.getTime()+i*864e5);const a2=ayanamsa(d);const df=norm(norm(moonLon(d)-a2)-norm(sunLon(d)-a2));
+if(!nextP&&Math.abs(df-180)<7)nextP=d;if(!nextA&&(df<7||df>353))nextA=d;if(nextP&&nextA)break}
+const p=panchang(now,now.getDay());
+plusOut('plusChandraOut',plusCard(`<div style="text-align:center;font-size:64px">${illum>92?'🌕':illum>60?'🌔':illum>35?'🌓':illum>8?'🌒':'🌑'}</div>
+<p style="text-align:center"><b>${phase}</b> • Roshni (illumination) ~${illum}% • Chandra age ~${age} din</p>
+<p><b>Tithi:</b> ${p.paksha}, ${p.tithi}<br><b>Chandra Rashi:</b> ${p.moonSign} • <b>Nakshatra:</b> ${p.nak}<br>
+<b>Next Purnima:</b> ${nextP?nextP.toDateString():'—'}<br><b>Next Amavasya:</b> ${nextA?nextA.toDateString():'—'}</p>
+<p class="note">Purnima par Satyanarayan katha, Amavasya par pitru daan parampara hai. Dates approximate (noon calculation).</p>`))};
+const GRAHAN=[['2027-02-06','Surya Grahan (annular solar)','India me nahi dikhega'],['2027-02-20','Chandra Grahan (penumbral lunar)','Halki chhaya, mushkil se dikhega'],['2027-07-18','Chandra Grahan (penumbral lunar)','Halki chhaya'],['2027-08-02','Surya Grahan (total solar)','India me partial dikhega (Delhi approx 3:53–5:02 PM IST)'],['2027-08-17','Chandra Grahan (penumbral lunar)','India me nahi'],['2028-01-12','Chandra Grahan (partial lunar)','India me nahi'],['2028-01-26','Surya Grahan (annular solar)','India me nahi'],['2028-07-06','Chandra Grahan (partial lunar)','India me dikhega (raat)'],['2028-07-22','Surya Grahan (total solar)','India ke kuch hisso me'],['2028-12-31','Chandra Grahan (total lunar)','India me dikhega (raat)']];
+window.plusGrahan=()=>{const today=localDateStr();const upcoming=GRAHAN.filter(g=>g[0]>=today);
+const next=upcoming[0];const days=next?Math.ceil((new Date(next[0])-new Date(today))/864e5):null;
+plusOut('plusGrahanOut',plusCard(`<b>🌑 Grahan Dates</b>${next?`<p><b>Next:</b> ${next[1]} — ${next[0]} (${days} din baaki). ${next[2]}.</p>`:''}
+<table><tr><th>Date</th><th>Grahan</th><th>India</th></tr>${upcoming.map(g=>`<tr><td>${g[0]}</td><td>${g[1]}</td><td>${g[2]}</td></tr>`).join('')}</table>
+<p class="note">Sutak parampara: dikhne wale Surya grahan se ~12 ghante, Chandra grahan se ~9 ghante pehle. <b>Surya grahan kabhi bina suraksha chashme ke mat dekho.</b> Final time apne sheher ke Panchang se confirm karo.</p>`))};
+
+const NUM_MEAN={1:'Leader, independent, Surya energy — nayi shuruaat me aage.',2:'Sensitive, diplomatic, Chandra energy — partnership me shakti.',3:'Expressive, creative, Guru energy — bolna/sikhana suit karta hai.',4:'Practical, hardworking, Rahu energy — system banane wala.',5:'Versatile, fast, Budh energy — business/communication me tez.',6:'Loving, responsible, Shukra energy — family aur sundarta priya.',7:'Thinkers, spiritual, Ketu energy — research/ekant pasand.',8:'Ambitious, disciplined, Shani energy — mehnat se bada result.',9:'Brave, helpful, Mangal energy — ladne aur seva dono me aage.',11:'Master number — intuition aur inspiration strong.',22:'Master builder — bade sapne ko system me badalta hai.',33:'Master teacher — seva aur prem se margdarshan.'};
+function digitRoot(n,keepMaster){let x=Math.abs(Math.round(n));while(x>9){if(keepMaster&&(x===11||x===22||x===33))break;x=String(x).split('').reduce((a,c)=>a+Number(c),0)}return x}
+const PYTH={a:1,b:2,c:3,d:4,e:5,f:6,g:7,h:8,i:9,j:1,k:2,l:3,m:4,n:5,o:6,p:7,q:8,r:9,s:1,t:2,u:3,v:4,w:5,x:6,y:7,z:8};
+function nameNum(name,filter){let sum=0;for(const ch of String(name).toLowerCase()){if(PYTH[ch]&&(!filter||filter(ch)))sum+=PYTH[ch]}return sum}
+window.plusNum=()=>{const name=$('numName').value.trim(),dob=$('numDob').value;
+if(!name||!dob){plusOut('plusNumOut',plusCard('Naam aur date of birth dono bharo.'));return}
+const[y,m,d]=dob.split('-').map(Number);
+const life=digitRoot(String(y)+String(m)+String(d),true),destiny=digitRoot(nameNum(name),true);
+const soul=digitRoot(nameNum(name,c=>'aeiou'.includes(c)),true),person=digitRoot(nameNum(name,c=>!'aeiou'.includes(c)),true);
+const birth=digitRoot(d,false),py=digitRoot(d+m+digitRoot(new Date().getFullYear(),false),false);
+plusOut('plusNumOut',plusCard(`<b>🔢 Numerology — ${esc(name)}</b>
+<p><b>Life Path ${life}:</b> ${NUM_MEAN[life]||''}</p><p><b>Destiny (name) ${destiny}:</b> ${NUM_MEAN[destiny]||''}</p>
+<p><b>Soul Urge ${soul}:</b> andar ki ichha — ${NUM_MEAN[soul]||''}</p><p><b>Personality ${person}:</b> bahar ki image — ${NUM_MEAN[person]||''}</p>
+<p><b>Birth Number ${birth}</b> • <b>Personal Year ${py}</b> (${new Date().getFullYear()}): ${{1:'nayi shuruaat',2:'dhairya/partnership',3:'expression/creativity',4:'mehnat/system',5:'change/travel',6:'family/responsibility',7:'study/spiritual',8:'money/career push',9:'completion/seva'}[py]||''} ka saal.</p>`))};
+const LUCKY_BY_NUM={1:['Gold/Orange','Sunday','Ruby (Manik)','East'],2:['White/Cream','Monday','Pearl (Moti)','North-West'],3:['Yellow','Thursday','Yellow Sapphire (Pukhraj)','North-East'],4:['Blue/Grey','Saturday','Hessonite (Gomed)','South-West'],5:['Green','Wednesday','Emerald (Panna)','North'],6:['Pink/White','Friday','Diamond/Opal','South-East'],7:['Light Green/Cream','Monday','Cat\u2019s Eye (Lehsunia)','South'],8:['Dark Blue/Black','Saturday','Blue Sapphire (Neelam) — trial first','West'],9:['Red','Tuesday','Red Coral (Moonga)','South']};
+window.plusLucky=()=>{const name=$('luckyName').value.trim(),dob=$('luckyDob').value;
+if(!dob){plusOut('plusLuckyOut',plusCard('Date of birth bharo.'));return}
+const[y,m,d]=dob.split('-').map(Number);const num=digitRoot(d,false),life=digitRoot(String(y)+String(m)+String(d),false);
+const L=LUCKY_BY_NUM[num];const r=seedRand(name+'|'+dob+'|'+localDateStr());
+plusOut('plusLuckyOut',plusCard(`<b>🍀 ${esc(name||'Your')} Lucky</b><p><span class="pill">Lucky number: ${num}</span><span class="pill">Life number: ${life}</span><span class="pill">Colour: ${L[0]}</span><span class="pill">Day: ${L[1]}</span><span class="pill">Direction: ${L[3]}</span></p>
+<p><b>Gem (parampara):</b> ${L[2]} — pehenne se pehle astrologer se confirm karo.<br><b>Aaj ka lucky number:</b> ${1+Math.floor(r()*9)} • <b>Aaj ka lucky time:</b> ${['6–8 AM','8–10 AM','10 AM–12 PM','12–2 PM','2–4 PM','4–6 PM','6–8 PM'][Math.floor(r()*7)]}</p>`))};
+const RATNA=[['Ruby (Manik)','Gold','Ring finger','Sunday','Sunstone / Garnet'],['Pearl (Moti)','Silver','Little finger','Monday','Moonstone'],['Red Coral (Moonga)','Gold/Copper','Ring finger','Tuesday','Carnelian'],['Emerald (Panna)','Gold','Little finger','Wednesday','Green Tourmaline / Peridot'],['Yellow Sapphire (Pukhraj)','Gold','Index finger','Thursday','Citrine / Yellow Topaz'],['Diamond / Opal (Heera)','Gold/Platinum','Middle/Ring finger','Friday','White Sapphire / Zircon'],['Diamond / Opal (Heera)','Gold/Platinum','Middle/Ring finger','Friday','White Sapphire / Zircon'],['Red Coral (Moonga)','Gold/Copper','Ring finger','Tuesday','Carnelian'],['Yellow Sapphire (Pukhraj)','Gold','Index finger','Thursday','Citrine / Yellow Topaz'],['Blue Sapphire (Neelam)','Silver/Panchdhatu','Middle finger','Saturday','Amethyst / Iolite'],['Blue Sapphire (Neelam)','Silver/Panchdhatu','Middle finger','Saturday','Amethyst / Iolite'],['Yellow Sapphire (Pukhraj)','Gold','Index finger','Thursday','Citrine / Yellow Topaz']];
+window.plusRatna=()=>{const sign=Number($('ratnaSign').value||0),r=RATNA[sign];
+plusOut('plusRatnaOut',plusCard(`<b>💎 ${SYM[sign]} ${SIGNS[sign]} Ratna</b><p><b>Main gem:</b> ${r[0]} (Lord ${LORD[sign]})<br><b>Metal:</b> ${r[1]} • <b>Finger:</b> ${r[2]} • <b>Wear day:</b> ${r[3]} subah, shudh karke<br><b>Substitute (upratna):</b> ${r[4]}</p>
+<p class="note">⚠️ Neelam, Gomed, Lehsunia jaise ratna bina trial/astrologer salah ke mat pehno. Ratna sahayata hai, guarantee nahi. Asli ratna certified jagah se lo.</p>`))};
+const TAROT=[['The Fool','Nayi shuruaat, bharosa, adventure'],['The Magician','Skill, focus, ichha shakti se result'],['The High Priestess','Intuition, rahasya, dhairya'],['The Empress','Samriddhi, prem, creativity'],['The Emperor','Discipline, authority, structure'],['The Hierophant','Parampara, guru, seekhna'],['The Lovers','Prem, sahi chunav, partnership'],['The Chariot','Jeet, control, aage badhna'],['Strength','Dhairya, naram shakti, self-control'],['The Hermit','Ekant, khoj, andar ki roshni'],['Wheel of Fortune','Bhagya ka pahiya, badlav, mauka'],['Justice','Sach, nyay, karm ka hisaab'],['The Hanged Man','Rukna, naya nazariya, tyag'],['Death','Ant aur nayi shuruaat, purana chhodna'],['Temperance','Santulna, dhairya, healing'],['The Devil','Bandhan, lalach, buri aadat se savdhan'],['The Tower','Achanak badlav, sach saamne aana'],['The Star','Asha, healing, shanti'],['The Moon','Confusion, sapne, intuition par bharosa'],['The Sun','Safalta, khushi, spashtata'],['Judgement','Jagran, dusra mauka, faisla'],['The World','Purnata, safalta, yatra puri']];
+window.plusTarot=n=>{const q=$('tarotQ').value.trim();const deck=[...TAROT.keys()];for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+const labels=n===3?['Past / Root','Present','Future / Guidance']:['Your Card'];
+const cards=deck.slice(0,n).map((ci,i)=>{const rev=Math.random()<0.25;return`<div style="flex:1;min-width:140px;text-align:center;background:linear-gradient(160deg,var(--navy),var(--purple));color:#fff;border:2px solid var(--gold);border-radius:16px;padding:18px 10px"><div style="font-size:34px">✦</div><b>${TAROT[ci][0]}</b>${rev?' <span class="pill">Reversed</span>':''}<p style="font-size:13px;color:#efeaff">${labels[i]}</p><p>${rev?'Ulta arth: '+TAROT[ci][1]+' — is energy me rukavat hai, dhairya rakho.':TAROT[ci][1]}</p></div>`}).join('');
+plusOut('plusTarotOut',plusCard(`${q?`<p><b>Question:</b> ${esc(q)}</p>`:''}<div style="display:flex;gap:12px;flex-wrap:wrap">${cards}</div><p class="note">Tarot margdarshan hai, faisla aapka. Bade paisa/health faisle expert se lo.</p>`))};
+const VASTU={ 'Main door':{good:['North','North-East','East','West'],tip:'Darwaza saaf, roshan rakho; toota taala/kabza turant theek karo. Swastik/toran shubh mana jata hai.'},
+'Kitchen':{good:['South-East'],tip:'Agni kona (South-East) best. Khana banate samay munh East ki taraf rakho. Paani (sink) aur aag (stove) alag rakho.'},
+'Bedroom':{good:['South-West'],tip:'Master bedroom South-West best. Sote samay sir South ya East ki taraf. Bed ke saamne mirror na ho.'},
+'Pooja room':{good:['North-East'],tip:'Ishaan kona (North-East) sabse pavitra. Murti ka munh West/East, aapka munh East/North. Bhaari samaan yaha na rakho.'},
+'Bathroom / Toilet':{good:['North-West','West'],tip:'North-West/West theek. North-East me bathroom vastu dosh mana jata hai. Darwaza band rakho, saaf-suthra rakho.'},
+'Study / Office desk':{good:['North','East','North-East'],tip:'Padhte/kaam karte samay munh North ya East. Desk ke peeche solid deewar support deti hai.'},
+'Money locker / Cash':{good:['North','South-West'],tip:'Locker South-West deewar se, khulta North ki taraf — Kuber disha. Cash box me laal kapda parampara hai.'},
+'Water tank / Borewell':{good:['North-East','North','East'],tip:'Paani North-East/North me shubh. South-West me bhaari tank theek, underground paani waha avoid karo.'}};
+window.plusVastu=()=>{const room=$('vastuRoom').value,dir=$('vastuDir').value,v=VASTU[room];const ok=v.good.includes(dir);
+plusOut('plusVastuOut',plusCard(`<b>🏠 Vastu — ${room} (${dir})</b><p>${ok?'✅ <b>Ye disha vastu anusar achhi hai.</b>':'⚠️ <b>Best disha:</b> '+v.good.join(' / ')+' — abhi '+dir+' me hai, neeche ke upay karo.'}</p><p>${v.tip}</p>
+<p><b>Simple upay:</b> Ghar me roshni-hawa rakho, tooti cheezein hatao, North-East halka aur saaf rakho, roz subah main door par paani chhidko.</p>
+<p class="note">Vastu margdarshan hai — kiraye ke ghar me tod-phod ki zaroorat nahi, chhote badlav kaafi hain.</p>`))};
+window.plusFace=()=>{const f=$('faceFore').value,e=$('faceEyes').value,n=$('faceNose').value,l=$('faceLips').value,c=$('faceChin').value;
+const F={'Broad and high':'Buddhi aur yojana shakti strong; leadership yog.','Medium':'Santulit soch, practical faisle.','Narrow / low':'Action-first swabhav; jaldi seekhne wale.'}[f];
+const E={'Big and bright':'Bhavuk, kala-prem, logon ko jodne wale.','Medium':'Santulit bhavna, bharosemand.','Small / deep':'Gehri soch, rahasya rakhne wale, focus strong.'}[e];
+const N={'Straight and medium':'Santulit dhan aur swabhiman.','Long':'Mahatvakanksha, naam ki ichha.','Short / broad':'Mehnati, zameen se jude, paisa jodne wale.'}[n];
+const L2={'Full':'Premi, udar, bolne me mithaas.','Medium':'Santulit vaani.','Thin':'Soch kar bolne wale, hisaab me pakke.'}[l];
+const C={'Strong jaw':'Zid aur sahanshakti — kaam pura karke chhodte hain.','Round chin':'Naram dil, family-prem.','Pointed chin':'Tez buddhi, kala/ruchi wala swabhav.'}[c];
+plusOut('plusFaceOut',plusCard(`<b>😊 Face Reading</b><p><b>Forehead:</b> ${F}</p><p><b>Eyes:</b> ${E}</p><p><b>Nose:</b> ${N}</p><p><b>Lips:</b> ${L2}</p><p><b>Chin/Jaw:</b> ${C}</p><p class="note">Samudrik shastra parampara — chehra swabhav ka sanket hai, kismat ka faisla nahi.</p>`))};
+const MOLE={'Forehead':'Buddhi aur naam ka sanket; beech me til netritva dikhata hai.','Between eyebrows':'Agya chakra sthan — intuition aur dhyaan shakti.','Cheek':'Prem aur lokpriyata; daahine gaal dhan, baayein gaal bhavna.','Nose':'Dhan aur yatra yog; naak ki nok par til kharcha bhi dikhata hai.','Near lips / chin':'Mithaas bhari vaani, khaan-paan ka shauk, prem me safalta.','Neck':'Sukh-suvidha aur awaaz se labh (gaayan/bhashan).','Shoulder / arm':'Zimmedari uthane wale; mehnat se unchai.','Palm':'Hatheli ka til dhan yog mana jata hai, khaaskar anguthe ke paas.','Chest':'Dil ke paas til — premi, dayaalu; dhan sthirta ka sanket.','Back':'Chhupa sahayog; parivar ka saath milta hai.','Foot / sole':'Yatra yog; talwe ka til door yatra/videsh sanket.'};
+window.plusMole=()=>{const p=$('molePlace').value,side=$('moleSide').value;
+plusOut('plusMoleOut',plusCard(`<b>• Til — ${p} (${side})</b><p>${MOLE[p]}</p><p>${side==='Right'?'Daahina til parampara me zyada shubh mana jata hai.':side==='Left'?'Baaya til bhavna aur kala se jodkar dekha jata hai.':'Beech ka til santulan dikhata hai.'}</p>
+<p class="note">⚠️ Til ka rang/aakar tezi se badle, khujli/khoon ho toh <b>doctor ko dikhao</b> — ye medical baat hai, jyotish nahi.</p>`))};
+window.plusPrashna=()=>{const q=$('prashnaQ').value.trim();let num=Number($('prashnaNum').value);
+if(!q){plusOut('plusPrashnaOut',plusCard('Apna sawal likho.'));return}
+if(!num||num<1||num>108)num=1+Math.floor(Math.random()*108);
+const now=new Date(),c=chart(now,28.6139,77.209);const moonSign=Math.floor(c.sid.Moon/30);
+const r=seedRand(q.toLowerCase()+'|'+num+'|'+localDateStr(now));const score=r();
+const ans=score>0.62?['✅ HAAN — sanket sakaratmak hai','Kaam banne ki sambhavna achhi hai. Sahi samay par kadam uthao, kagaz/saboot pakka rakho.']
+:score>0.38?['🟡 SAMBHAV HAI — mehnat lagegi','Result der se ya badlav ke saath mil sakta hai. Dusra rasta bhi taiyaar rakho.']
+:['⏳ ABHI NAHI — rukna behtar','Abhi samay anukool nahi dikhta. Kuch din baad phir prayas karo; jaldbaazi me nuksan ho sakta hai.'];
+plusOut('plusPrashnaOut',plusCard(`<b>❓ Prashna:</b> ${esc(q)}<p style="font-size:19px"><b>${ans[0]}</b></p><p>${ans[1]}</p>
+<p class="note">Prashna lagna abhi: ${SIGNS[c.lagnaSign]} • Chandra: ${SIGNS[moonSign]} (${nakOf(c.sid.Moon).name}) • Aapka number: ${num}. Ye paramparik sanket hai — bade faisle soch-samajh aur expert salah se lo.</p>`))};
+window.plusVarsh=()=>{const dob=$('varshDob').value,tob=$('varshTob').value||'10:00',year=Number($('varshYear').value||new Date().getFullYear());
+if(!dob){plusOut('plusVarshOut',plusCard('Date of birth bharo.'));return}
+const[by,bm,bd]=dob.split('-').map(Number);const age=year-by;
+const birthday=new Date(year,bm-1,bd);const yearLord=UPAY_DAY[birthday.getDay()][0];
+let muntha='';if(current){const ms=(current.lagnaSign+age)%12;muntha=`<br><b>Muntha:</b> ${SYM[ms]} ${SIGNS[ms]} (House ${((ms-current.lagnaSign+12)%12)+1}) — saal ka focus ${HOUSE_MEAN[((ms-current.lagnaSign+12)%12)]}.`}
+const themes=['Nayi shuruaat, pehchan','Paisa aur parivar par dhyaan','Safar, bhai-behen, skill','Ghar, maa, sukh','Santaan, padhai, prem','Sehat, karz, pratiyogita','Partnership, vivaah, vyapar','Badlav, gupt labh, savdhani','Bhagya, guru, dharm','Career unchai, naam','Labh, dost, ichha purti','Kharcha, videsh, adhyatm'];
+const r=seedRand(dob+'|varsh|'+year);
+plusOut('plusVarshOut',plusCard(`<b>🎂 Varshphal ${year} — umar ${age} saal</b>
+<p><b>Varshesh (year lord):</b> ${yearLord} (janamdin ${WEEKDAYS[birthday.getDay()]})${muntha}</p>
+<p><b>Saal ka theme:</b> ${themes[age%12]}.<br><b>Career:</b> ${['Mehnat rang layegi, senior ka saath milega.','Badlav ka saal hai — nayi skill seekho.','Sthir pragati, jaldbaazi avoid karo.'][Math.floor(r()*3)]}
+<br><b>Paisa:</b> ${['Bachat par dhyaan do, bada kharcha soch kar.','Atka paisa mil sakta hai.','Nivesh lambe samay ke liye theek.'][Math.floor(r()*3)]}
+<br><b>Sehat:</b> Neend, paani aur roz ki sair — yahi is saal ka sabse bada upay hai.<br><b>Lucky:</b> Number ${1+Math.floor(r()*9)}, colour ${['Gold','White','Green','Blue','Pink','Yellow'][Math.floor(r()*6)]}.</p>
+<p class="note">Varshphal sanket hai; asal result aapke karma aur faislo se banta hai.</p>`))};
+window.plusSade=()=>{const sign=Number($('sadeSign').value||0);const now=new Date();
+const satSign=()=>Math.floor(chart(now,28.6139,77.209).sid.Saturn/30);
+const ss=satSign();const rel=(ss-sign+12)%12; // 11,0,1 = sade sati phases
+let phase,txt;
+if(rel===11){phase='Pehla charan (12th from Moon) — shuruaat';txt='Kharcha aur mansik dabav badh sakta hai. Budget aur neend par dhyaan do.'}
+else if(rel===0){phase='Dusra charan (Moon par Shani) — sabse gehra';txt='Zimmedari aur pariksha ka samay. Dhairya, seva aur discipline hi upay hai.'}
+else if(rel===1){phase='Teesra charan (2nd from Moon) — antim';txt='Paisa/parivar me sudhaar shuru hota hai. Vaani me mithaas rakho.'}
+else if(rel===3||rel===7){phase='Dhaiya (Shani ki dhaiya) chal rahi hai';txt='Chhoti rukavatein aati hain; mehnat dugni, result der se.'}
+else{phase='Sade Sati nahi chal rahi';txt='Shani abhi aapki Rashi se door hai. Samanya Shani upay shanivaar ko kar sakte hain.'}
+// approx end: scan months until rel changes out of sade set
+let endTxt='';if([11,0,1].includes(rel)){for(let i=1;i<140;i++){const d=new Date(now.getFullYear(),now.getMonth()+i,15);const s2=Math.floor(chart(d,28.6139,77.209).sid.Saturn/30);if(![11,0,1].includes((s2-sign+12)%12)){endTxt=`<br><b>Approx samapti:</b> ${MONTHS[d.getMonth()]} ${d.getFullYear()} ke aas-paas (Shani rashi badalne par).`;break}}}
+plusOut('plusSadeOut',plusCard(`<b>♄ Sade Sati — ${SYM[sign]} ${SIGNS[sign]}</b>
+<p>Shani abhi <b>${SIGNS[ss]}</b> me hai.<br><b>Status:</b> ${phase}<br>${txt}${endTxt}</p>
+<p><b>Upay:</b> Shanivaar ko garib/mazdoor ki seva, Hanuman ji ki bhakti, kaale til/mustard oil daan, jhooth aur nasha se doori, budho ka samman.</p>
+<p class="note">Sade Sati saza nahi, paripakvata ka samay hai. Dates approximate (Shani vakri se aage-peeche ho sakta hai).</p>`))};
+const REPORT_HOUSE={Career:[10,'Career, status, karma'],Money:[2,'Wealth, speech, family'],Love:[7,'Marriage, partnerships'],Health:[6,'Health, debts, daily work']};
+window.plusReport=kind=>{if(!current){plusOut('plusReportOut',plusCard('Pehle upar apni <b>Free Kundli</b> banao, phir report yaha banegi.'));return}
+const c=current,[house]=REPORT_HOUSE[kind];const sign=(c.lagnaSign+house-1)%12;const lord=LORD[sign];
+const planetsHere=Object.keys(c.sid).filter(p=>planetHouse(c,p)===house);
+const lordHouse=planetHouse(c,lord);const now=new Date();const curD=(dashas(c).find(d=>now>=d.start&&now<d.end)||{}).planet;
+const transit=chart(now,28.6139,77.209);const jupHouse=((Math.floor(transit.sid.Jupiter/30)-Math.floor(c.sid.Moon/30)+12)%12)+1;
+const satHouse=((Math.floor(transit.sid.Saturn/30)-Math.floor(c.sid.Moon/30)+12)%12)+1;
+const extra={Career:`10th lord ${lord} House ${lordHouse} me hai — career ka rasta wahi se khulta hai. ${planetsHere.length?'House 10 me '+planetsHere.join(', ')+' — kaam me in graho ki chhap dikhegi.':'House 10 khaali hai — career apni mehnat se banta hai, koi shortcut nahi.'} Guru transit Chandra se House ${jupHouse} me hai.`,
+Money:`2nd house ${SIGNS[sign]}, lord ${lord} House ${lordHouse} me. 11th house (labh) ${SIGNS[(c.lagnaSign+10)%12]} hai. ${planetsHere.length?'Dhan sthan me '+planetsHere.join(', ')+'.':'Dhan sthan khaali — bachat ki aadat hi dhan hai.'} Shani transit Chandra se House ${satHouse} me — kharcha discipline maangta hai.`,
+Love:`7th house ${SIGNS[sign]}, lord ${lord} House ${lordHouse} me. Shukra House ${planetHouse(c,'Venus')} me hai — prem ka andaaz wahi se samjho. ${planetsHere.length?'7th me '+planetsHere.join(', ')+' — sambandh me inka prabhav rahega.':'7th khaali — sambandh santulan se chalta hai.'}`,
+Health:`6th house ${SIGNS[sign]}, lord ${lord} House ${lordHouse} me. Lagna lord ${LORD[c.lagnaSign]} House ${planetHouse(c,LORD[c.lagnaSign])} me — shareer ki shakti wahi se. Chandra ${SIGNS[Math.floor(c.sid.Moon/30)]} me — mann ki shanti sehat ki kunji hai.`}[kind];
+const advice={Career:'Ek skill me mastery, samay par kaam, senior se samman — yahi upay hai.',Money:'Pehle bachat, phir kharcha. Udhaar dene se bacho, kagaz pakka rakho.',Love:'Suno pehle, bolo baad me. Chhoti care bade vaado se zyada kaam karti hai.',Health:'Neend, paani, roz sair. Lakshan dohraaye toh doctor — jyotish ilaaj nahi hai.'}[kind];
+plusOut('plusReportOut',plusCard(`<b>${kind==='Career'?'💼':kind==='Money'?'💰':kind==='Love'?'❤️':'🩺'} ${kind} Report — ${esc(currentName||'')}</b>
+<p>${extra}</p><p><b>Running Dasha:</b> ${curD} Mahadasha — is samay ke result is grah ke swabhav se rangte hain.</p>
+<p><b>Salah:</b> ${advice}</p>
+<p><button class="btn btn2" onclick="plusReportPDF('${kind}')">⬇ ${kind} Report PDF</button></p>`));
+window._lastReport={kind,text:extra+' Running Dasha: '+curD+'. Salah: '+advice}};
+window.plusReportPDF=kind=>{const r=window._lastReport;if(!r)return;downloadPDF(kind+' Report - '+(currentName||'JyotirAI'),['Name: '+(currentName||'-'),'Lagna: '+SIGNS[current.lagnaSign],'Rashi: '+SIGNS[Math.floor(current.sid.Moon/30)],'',r.text,'','JyotirAI free report. Astrology is guidance only.'],'JyotirAI-'+kind+'-Report.pdf')};
+window.plusYearly=()=>{const sign=Number($('yearSign').value||0),year=Number($('yearNum').value||new Date().getFullYear());
+const mid=new Date(year,6,1);const tr=chart(mid,28.6139,77.209);
+const jup=((Math.floor(tr.sid.Jupiter/30)-sign+12)%12)+1,sat=((Math.floor(tr.sid.Saturn/30)-sign+12)%12)+1,rahu=((Math.floor(tr.sid.Rahu/30)-sign+12)%12)+1;
+const r=seedRand(sign+'|year|'+year);const pick=a=>a[Math.floor(r()*a.length)];
+const rating=3+Math.floor(r()*3);
+plusOut('plusYearlyOut',plusCard(`<b>🗓️ ${SYM[sign]} ${SIGNS[sign]} — Yearly Rashifal ${year}</b> <span class="pill">${'★'.repeat(rating)}</span>
+<p><b>Career:</b> ${pick(['Unchai ka saal hai — zimmedari badhegi, naam bhi.','Badlav se daro mat, nayi skill paisa layegi.','Sthir mehnat, saal ke dusre hisse me result.'])}</p>
+<p><b>Paisa:</b> ${pick(['Bachat badhegi agar kharcha plan se ho.','Atka paisa milne ke yog hain.','Bada nivesh soch-samajh kar, udhaar avoid karo.'])}</p>
+<p><b>Prem/Parivar:</b> ${pick(['Sambandh me mithaas, parivar me shubh kaam.','Galatfehmi door hogi, samay do.','Naya sambandh ya purane me gehrai.'])}</p>
+<p><b>Sehat:</b> ${pick(['Urja achhi, bas neend puri rakho.','Pet/peeth ka dhyaan, roz sair karo.','Mann shant rakhna hi sehat hai is saal.'])}</p>
+<p class="note">Grah gochar (mid-${year}): Guru aapki Rashi se House ${jup}, Shani House ${sat}, Rahu House ${rahu} me. ${[11,0,1].includes((Math.floor(tr.sid.Saturn/30)-sign+12)%12)?'Sade Sati ka charan chal raha hai — dhairya aur seva upay hai.':''} Yearly Rashifal sanket hai, guarantee nahi.</p>`))};
+
+const BHAKTI={
+'Shiv':{mantra:'Om Namah Shivaya',day:'Monday',chalisa:'Shiv Chalisa — Bhagwan Shiv ki mahima ka 40 chaupaiyon wala stotra. Somvaar subah snan karke, Shivling par jal/belpatra chadhakar apni pustak se paath karein.',aarti:'Shiv Aarti — "Om Jai Shiv Omkara" parampara se gaayi jati hai. Ghee/kapoor ki aarti, ghanti ke saath, shaam ko karein.',offer:'Jal, belpatra, dhatura (savdhani se), safed phool, bhasm.',temples:['Kashi Vishwanath — Varanasi, UP','Somnath — Gujarat','Mahakaleshwar — Ujjain, MP','Kedarnath — Uttarakhand','Kamakhya ke paas Umananda — Guwahati, Assam'],prasad:'Panchamrit (doodh, dahi, ghee, shahad, chini) aur bel ka sharbat. Ghar par: doodh me shahad milakar prasad banayein.'},
+'Hanuman':{mantra:'Om Hanumate Namah',day:'Tuesday & Saturday',chalisa:'Hanuman Chalisa — Goswami Tulsidas rachit 40 chaupaiyan, sankat mochan ke liye sabse prasiddh paath. Mangalvaar/Shanivaar ko apni pustak se paath karein; yaha hum poora text copy nahi karte.',aarti:'Hanuman Aarti — "Aarti Keeje Hanuman Lala Ki" parampara. Sindoor-chola aur boondi prasad ke saath.',offer:'Sindoor, chameli tel, boondi ke laddoo, laal phool, tulsi mala.',temples:['Sankat Mochan — Varanasi, UP','Hanuman Garhi — Ayodhya, UP','Salasar Balaji — Rajasthan','Mehandipur Balaji — Rajasthan'],prasad:'Boondi laddoo — besan boondi ko chini ki chashni me milakar laddoo banayein.'},
+'Durga / Devi':{mantra:'Om Dum Durgayei Namah',day:'Friday / Navratri',chalisa:'Durga Chalisa — Maa Durga ke nau roopon ki mahima. Navratri aur Shukravaar ko paath parampara hai, apni pustak se karein.',aarti:'Devi Aarti — "Jai Ambe Gauri" parampara se gaayi jati hai. Laal chunni, kumkum aur deepak ke saath.',offer:'Laal chunni, kumkum, laal phool (gudhal), narial, halwa-chana.',temples:['Kamakhya — Guwahati, Assam','Vaishno Devi — Jammu','Kali Ghat — Kolkata','Jwala Devi — Himachal Pradesh'],prasad:'Halwa-chana — suji halwa aur kaale chane, Ashtami/Navami kanya pujan me.'},
+'Krishna':{mantra:'Om Namo Bhagavate Vasudevaya',day:'Wednesday / Janmashtami',chalisa:'Krishna Chalisa — Bal Krishna se Dwarkadhish tak ki leelaon ka stotra paath parampara.',aarti:'Krishna Aarti — "Aarti Kunj Bihari Ki" parampara. Makhan-mishri bhog ke saath.',offer:'Makhan-mishri, tulsi patra, mor pankh, bansuri, peele phool.',temples:['Banke Bihari — Vrindavan, UP','Dwarkadhish — Dwarka, Gujarat','Jagannath — Puri, Odisha','Guruvayur — Kerala'],prasad:'Makhan-mishri aur panjiri (dhaniya powder, ghee, chini) Janmashtami par.'},
+'Ram':{mantra:'Om Shri Ramaya Namah (Shri Ram Jai Ram Jai Jai Ram)',day:'Sunday / Ram Navami',chalisa:'Ram Chalisa — Maryada Purushottam Shri Ram ki mahima ka paath. Ram Navami aur Ravivaar ko karein.',aarti:'Ram Aarti — "Shri Ramchandra Kripalu Bhajaman" Tulsidas rachit stuti parampara se gaayi jati hai.',offer:'Tulsi, peele phool, panjiri, kheer.',temples:['Ram Mandir — Ayodhya, UP','Bhadrachalam — Telangana','Rameshwaram — Tamil Nadu'],prasad:'Panjiri aur charnamrit; Ram Navami par kheer-pudi.'},
+'Ganesh':{mantra:'Om Gam Ganapataye Namah',day:'Wednesday',chalisa:'Ganesh Chalisa — Vighnaharta ki mahima, har shubh kaam se pehle paath parampara.',aarti:'Ganesh Aarti — "Jai Ganesh Jai Ganesh Deva" parampara. Modak bhog ke saath.',offer:'Modak, durva ghaas, laal phool, supari, narial.',temples:['Siddhivinayak — Mumbai','Dagdusheth Halwai — Pune','Ganesh Tok — Gangtok, Sikkim'],prasad:'Modak — chawal aate ki parat me narial-gud bhar kar bhaap me pakayein.'},
+'Lakshmi':{mantra:'Om Shreem Mahalakshmyei Namah',day:'Friday / Diwali',chalisa:'Lakshmi Chalisa — Dhan-samriddhi ki devi ki mahima, Shukravaar aur Diwali paath parampara.',aarti:'Lakshmi Aarti — "Om Jai Lakshmi Mata" parampara. Kamal phool aur deepak ke saath.',offer:'Kamal/genda phool, kumkum, sikke, kheer, laal chunni.',temples:['Mahalakshmi — Mumbai','Mahalakshmi — Kolhapur','Ashtalakshmi — Chennai'],prasad:'Kheer — chawal-doodh-chini, elaichi ke saath; Shukravaar bhog.'},
+'Surya':{mantra:'Om Suryaya Namah (Gayatri Mantra subah jap parampara)',day:'Sunday',chalisa:'Surya Chalisa — Surya dev ki mahima; subah arghya ke baad paath karein.',aarti:'Surya Aarti — ugte suraj ko jal arghya hi sabse badi aarti hai.',offer:'Jal arghya (taambe ke lote se), laal phool, gud, gehu.',temples:['Konark Sun Temple — Odisha','Modhera Sun Temple — Gujarat','Martand — Kashmir'],prasad:'Gud aur gehu ka bhog; Chhath par thekua.'},
+'Shani':{mantra:'Om Sham Shanicharaya Namah',day:'Saturday',chalisa:'Shani Chalisa — Shani dev ki mahima; Shanivaar ko tel deepak ke saath paath parampara.',aarti:'Shani Aarti — sarso tel ke deepak aur kaale til ke saath shaam ko.',offer:'Sarso tel, kaale til, lohe ki keel, kaala kapda daan.',temples:['Shani Shingnapur — Maharashtra','Shani Dham — Delhi'],prasad:'Kaale til ke laddoo aur khichdi daan.'},
+'Saraswati':{mantra:'Om Aim Saraswatyai Namah',day:'Thursday / Basant Panchami',chalisa:'Saraswati Chalisa — Vidya devi ki mahima; padhai se pehle paath parampara.',aarti:'Saraswati Aarti — safed phool, pustak/kalam ke saath Basant Panchami par.',offer:'Safed phool, peeli mithaas, pustak, kalam.',temples:['Sharada Peeth parampara — Kashmir','Saraswati Mandir — Basar, Telangana'],prasad:'Peeli boondi / kesariya bhat.'}};
+window.plusBhakti=()=>{const d=$('bhaktiDevta').value,b=BHAKTI[d];
+plusOut('plusBhaktiOut',plusCard(`<b>🕉️ ${d} Bhakti</b><p><b>Mantra:</b> <span style="font-size:18px;font-weight:800">${b.mantra}</span><br>Jap: 108 baar, subah snan ke baad, ${b.day} vishesh.</p>
+<p><b>Chalisa:</b> ${b.chalisa}</p><p><b>Aarti:</b> ${b.aarti}</p><p><b>Offerings:</b> ${b.offer}</p>`))};
+const KATHA={
+'Satyanarayan Katha':'Ek garib Brahman ne dukh me Bhagwan Vishnu ka smaran kiya. Narad ji ke kehne par usne Satyanarayan vrat-katha ki aur uska dukh door hua. Ek vyapari ne mannat maani par katha taal di, to uski naav aur dhan sankat me pad gaya; jab usne sachche man se katha ki, sab wapas mil gaya. Seekh: mannat aur satya ka paalan karo, katha ka prasad sab me baanto.',
+'Shiv Katha — Samudra Manthan':'Devtaon aur asuron ne amrit ke liye samudra manthan kiya. Pehle vish nikla jo poori srishti ko jala sakta tha. Bhagwan Shiv ne lok-kalyan ke liye vish apne kanth me rok liya aur Neelkanth kahlaye. Seekh: dusron ke bhale ke liye kasht sahna hi sacchi mahanta hai.',
+'Hanuman Katha — Sanjeevani':'Lanka yuddh me Lakshman murcchit ho gaye. Hanuman ji Himalaya se Sanjeevani booti lene gaye; booti pehchan na paane par poora parvat utha laye. Lakshman swasth ho gaye. Seekh: seva me sankalp ho to asambhav bhi sambhav hota hai.',
+'Krishna Katha — Govardhan':'Indra ke ahankar par Braj me bhayankar varsha hui. Bal Krishna ne Govardhan parvat ungli par utha kar sab Brajvasiyon aur pashuon ko sharan di. Seekh: ahankar toot-ta hai, bhakti aur raksha jeet-ti hai.',
+'Ram Katha — Vanvas':'Pita ke vachan ki raksha ke liye Shri Ram ne rajya chhod 14 varsh ka vanvas sweekar kiya. Sita aur Lakshman saath gaye. Kathinaiyon me bhi maryada aur dharm nahi chhoda. Seekh: vachan aur kartavya sabse upar hai.',
+'Ganesh Katha — First Worship':'Devtaon me pratham puja ka adhikar paane ki shart thi: jo pehle teenon lokon ki parikrama kare. Ganesh ji ne mata-pita ki parikrama karke kaha — mere liye aap hi teenon lok hain. Tab se har shubh kaam me Ganesh ji ki puja pehle hoti hai. Seekh: buddhi aur mata-pita ka samman hi safalta hai.'};
+window.plusKatha=()=>{const k=$('kathaSel').value;
+plusOut('plusKathaOut',plusCard(`<b>📖 ${k}</b><p>${KATHA[k]}</p><p class="note">Katha hamare shabdon me saransh hai. Poori katha ke liye apni dharmik pustak/pandit ji se sunein.</p>`))};
+const BHAJAN={
+'Morning Bhajan':'Subah ki kirne aayi, mann me ujala chhaya,\nTera naam liya Prabhu, har dukh door bhagaya.\nHaath jod kar khada hu, kripa barsa do,\nAaj ka din mera, seva me laga do.',
+'Shiv Bhajan':'Neelkanth Mahadev, karuna ke sagar,\nBelpatra chadhau, jal ki dhaar nirantar.\nOm Namah Shivaya, mann ye pukare,\nDukh-harta Shiv shankar, sabke sahare.',
+'Krishna Bhajan':'Bansuri ki dhun sun, mann mera kho gaya,\nMakhan chor Kanhaiya, dil me sama gaya.\nRadhe Radhe japu, prem ki ye reet,\nShyam bina adhoori, jeevan ki har geet.',
+'Devi Bhajan':'Maa ke charno me, jag ka sukh saara,\nLaal chunni odhe, karti uddhaar hamara.\nJai Maa Durga, shakti ka swaroop,\nAndhere me tu hi, roshni ki dhoop.',
+'Hanuman Bhajan':'Sankat mochan Hanuman, bal buddhi ke daata,\nRam naam ke sevak, bhakton ke vidhata.\nMangal ko jo dhyaave, kasht sab mit jaaye,\nBajrang bali ki kripa, har ghar me aaye.'};
+window.plusBhajan=()=>{const b=$('bhajanSel').value;
+plusOut('plusBhajanOut',plusCard(`<b>🎵 ${b}</b><p style="white-space:pre-line;font-size:17px;line-height:1.8">${BHAJAN[b]}</p><p class="note">Ye JyotirAI ka original bhajan hai — aap ise ga sakte hain, share kar sakte hain, video me bhi use kar sakte hain.</p>`))};
+window.plusMandir=()=>{const d=$('mandirDevta').value,b=BHAKTI[d]||BHAKTI.Shiv;
+plusOut('plusMandirOut',plusCard(`<b>🛕 ${d} — Famous Mandir</b>${b.temples.map(t=>`<p>🛕 ${t}</p>`).join('')}
+<p><b>Prasad:</b> ${b.prasad}</p><p class="note">Darshan timing tyohar par badal sakta hai — jaane se pehle mandir ki official jaankari check karo.</p>`))};
+const PUJA={
+'Daily Morning Puja':{samagri:'Deepak, agarbatti/dhoop, phool, jal, kumkum, prasad (mithaas/phal)',steps:['Snana karke saaf kapde pehno, puja sthan saaf karo.','Deepak jalao, Ganesh ji ka smaran karo.','Isht dev ko phool-jal chadhao, mantra jap 11/108 baar.','Aarti karo, prasad baanto, bado ke pair chhuo.','Din bhar ek achha kaam karne ka sankalp lo.']},
+'Shiv Puja (Monday)':{samagri:'Jal, doodh, belpatra, safed phool, bhasm, deepak',steps:['Subah Shivling par jal ki dhaar chadhao.','Belpatra ulta karke arpan karo, Om Namah Shivaya jap.','Doodh/panchamrit se abhishek (ghar par jal hi kaafi).','Aarti aur prasad baanto.']},
+'Hanuman Puja (Tuesday)':{samagri:'Sindoor, chameli tel, boondi laddoo, laal phool, deepak',steps:['Hanuman ji ko sindoor-chola arpan karo.','Boondi bhog lagao, Hanuman Chalisa apni pustak se paath karo.','Aarti karo, prasad baanto.','Shanivaar ko bhi yehi vidhi dohra sakte hain.']},
+'Lakshmi Puja (Friday)':{samagri:'Kamal/genda phool, kumkum, sikke, kheer, deepak, laal chunni',steps:['Ghar saaf karo, main door par rangoli/deepak rakho.','Maa Lakshmi ko phool-kumkum arpan, mantra jap.','Kheer bhog, aarti, prasad baanto.','Paisa rakhe sthan par deepak ki roshni dikhao.']},
+'Satyanarayan Puja':{samagri:'Kela patta, panjiri, phal, paan-supari, deepak, kalash, katha pustak',steps:['Kalash sthapna, Ganesh pujan se shuruaat.','Vishnu bhagwan ka dhyaan, Satyanarayan katha sunein (pustak/pandit se).','Aarti, panjiri prasad sab me baantein.','Mannat ho to use samay par poora karein.']},
+'Griha Pravesh Puja':{samagri:'Kalash, narial, aam patta, haldi-kumkum, deepak, mithaas, havan samagri (pandit salah se)',steps:['Shubh Muhurat me main door par kalash rakho.','Dahine pair se pravesh, Ganesh-Vastu pujan.','Har kamre me deepak/agarbatti ghumao.','Doodh ubalo, mithaas baanto, bado ka aashirvad lo.']}};
+window.plusPuja=()=>{const p=$('pujaSel').value,v=PUJA[p];
+plusOut('plusPujaOut',plusCard(`<b>🪔 ${p}</b><p><b>Samagri:</b> ${v.samagri}</p><ol>${v.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+<p class="note">Saral ghar-vidhi hai. Badi puja/havan ke liye yogya pandit ji ko bulayein.</p>`))};
+// Voice (device speech, free)
+window.plusSpeak=id=>{const e=$(id);if(!e||!e.textContent.trim()){alert('Pehle result banao, phir Listen dabao.');return}
+if(!('speechSynthesis' in window)){alert('Is device/browser me voice reading nahi hai.');return}
+speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(e.textContent.slice(0,900));u.lang='hi-IN';u.rate=0.95;speechSynthesis.speak(u)};
+window.plusSpeakStop=()=>{if('speechSynthesis' in window)speechSynthesis.cancel()};
+window.plusVoiceIn=(inputId,formId)=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){alert('Is browser me voice typing nahi hai. Type karke bhejo.');return}
+const rec=new SR();rec.lang='hi-IN';rec.interimResults=false;
+rec.onresult=e=>{const t=e.results[0][0].transcript;$(inputId).value=t;if(formId&&$(formId))$(formId).requestSubmit()};
+rec.onerror=()=>alert('Voice samajh nahi aaya, phir try karo ya type karo.');
+rec.start()};
+// Live chat (AI, instant) + human question request saved on device
+const liveForm=$('liveForm');
+if(liveForm)liveForm.onsubmit=e=>{e.preventDefault();const q=$('liveIn').value.trim();if(!q)return;
+$('liveLog').innerHTML+=`<div class="msg me">${esc(q)}</div>`;$('liveIn').value='';
+setTimeout(()=>{$('liveLog').innerHTML+=`<div class="msg bot">✦ ${aiReply(q)}</div>`;$('liveLog').scrollTop=1e6},400);$('liveLog').scrollTop=1e6};
+window.plusHumanQ=()=>{const q=$('humanQ').value.trim();if(!q){plusOut('plusHumanOut',plusCard('Apna sawal likho.'));return}
+const arr=memStore.get('jyotirai_human_q',[]);arr.push({q,when:new Date().toISOString()});memStore.set('jyotirai_human_q',arr);$('humanQ').value='';
+plusOut('plusHumanOut',plusCard(`✅ Sawal save ho gaya is device par (${arr.length} request). <b>Sach baat:</b> abhi live human astrologer yaha nahi baitha hai — jab human chat shuru hoga, ye sawal kaam aayega. Tab tak AI chat upar turant jawab deta hai.`))};
+// Notification reminder
+window.plusNotify=async()=>{if(!('Notification' in window)){plusOut('plusNotifyOut',plusCard('Is browser me notification support nahi hai.'));return}
+const t=$('remindTime').value||'07:00';memStore.set('jyotirai_remind',{time:t,on:true});
+let perm=Notification.permission;if(perm==='default')perm=await Notification.requestPermission();
+plusOut('plusNotifyOut',plusCard(perm==='granted'?`🔔 Reminder ON — roz <b>${t}</b> par Rashifal yaad dilayenge (browser permission mil gayi). Note: phone band/browser band ho to notification ruk sakta hai; JyotirAI ko home screen par add karne se behtar chalega.`
+:'Notification permission nahi mili. Browser settings me JyotirAI ke liye notification Allow karo.'))};
+window.plusNotifyTest=async()=>{if(!('Notification' in window)){alert('Notification support nahi hai.');return}
+let perm=Notification.permission;if(perm==='default')perm=await Notification.requestPermission();
+if(perm==='granted')new Notification('JyotirAI 🙏',{body:'Aaj ka Rashifal ready hai — apni Rashi tap karo!',icon:'og-jyotirai.png'});
+else alert('Pehle notification Allow karo.')};
+setInterval(()=>{try{const r=memStore.get('jyotirai_remind',null);if(!r||!r.on||!('Notification' in window)||Notification.permission!=='granted')return;
+const now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+const key='jyotirai_reminded_'+localDateStr(now);
+if(hm===r.time&&!localStorage.getItem(key)){localStorage.setItem(key,'1');new Notification('JyotirAI — Daily Rashifal 🙏',{body:'Naya Rashifal aa gaya hai. Apni Rashi dekho!',icon:'og-jyotirai.png'})}}catch(e){}},60000);
+// Share card image + link + offline
+window.plusShareCard=()=>{const text=($('shareCardText').value||'').trim()||'Free Kundli, Rashifal, Panchang — JyotirAI';
+const cv=document.createElement('canvas');cv.width=1080;cv.height=1080;const x=cv.getContext('2d');
+const g=x.createLinearGradient(0,0,1080,1080);g.addColorStop(0,'#101329');g.addColorStop(1,'#38245F');x.fillStyle=g;x.fillRect(0,0,1080,1080);
+x.strokeStyle='#D6AD55';x.lineWidth=6;x.strokeRect(36,36,1008,1008);
+x.fillStyle='#D6AD55';x.font='bold 92px Georgia';x.textAlign='center';x.fillText('JyotirAI',540,220);
+x.fillStyle='#efeaff';x.font='34px Arial';x.fillText('Ancient Wisdom. Powered by AI.',540,285);
+x.fillStyle='#ffffff';x.font='bold 58px Arial';
+const words=text.split(' ');let line='',yy=470;words.forEach(w=>{if((line+' '+w).length>26){x.fillText(line.trim(),540,yy);yy+=78;line=''}line+=' '+w});x.fillText(line.trim(),540,yy);
+x.fillStyle='#ffe9b8';x.font='36px Arial';x.fillText('desihasidaily.github.io/jyotirai',540,950);
+cv.toBlob(async blob=>{const url=URL.createObjectURL(blob);
+plusOut('shareCardOut',`<div style="text-align:center;margin-top:12px"><img src="${url}" alt="JyotirAI share card" style="max-width:320px;width:100%;border-radius:16px;border:2px solid var(--gold)"><p><a class="btn" href="${url}" download="JyotirAI-share-card.png">⬇ Download Image</a></p></div>`);
+try{if(navigator.canShare&&navigator.canShare({files:[new File([blob],'JyotirAI-share-card.png',{type:'image/png'})]}))
+await navigator.share({files:[new File([blob],'JyotirAI-share-card.png',{type:'image/png'})],title:'JyotirAI',text})}
+catch(e){}},'image/png')};
+window.plusCopyLink=async()=>{const link='https://desihasidaily.github.io/jyotirai/';
+try{await navigator.clipboard.writeText(link);alert('Link copy ho gaya: '+link)}catch(e){prompt('Ye link copy karo:',link)}};
+window.plusOffline=()=>{const html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='JyotirAI-offline.html';a.click();
+setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+plusOut('plusNotifyOut',plusCard('⬇ Offline copy download ho gayi. Is file ko phone me kholkar bina internet Kundli/Rashifal chala sakte ho (maps, ads aur translation ke liye internet lagega).'))};
+window.addEventListener('offline',()=>{const n=$('offlineNote');if(n)n.innerHTML='📴 <b>Offline ho</b> — saved Kundlis aur tools is device par chalte rahenge.'});
+window.addEventListener('online',()=>{const n=$('offlineNote');if(n)n.innerHTML='🌐 Online — sab features available hain.'});
+if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+
 renderSaved();initAnimations();
 try{localStorage.removeItem('jyotirai_ads_off')}catch(e){}document.querySelectorAll('.ad').forEach(a=>a.style.display='');
 // Languages: 23 (English + 22 Eighth Schedule).
