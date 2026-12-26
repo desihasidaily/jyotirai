@@ -132,6 +132,7 @@ html{scroll-behavior:smooth}section{scroll-margin-top:96px}
 <h1 id="heroH">Discover Your Destiny with <span>JyotirAI</span></h1>
 <p id="heroP">Generate your free Vedic Kundli, explore your horoscope and receive AI-powered astrological insights in your language.</p>
 <div class="hi">प्राचीन ज्योतिष, आधुनिक तकनीक।</div>
+<div id="liveClock" role="timer" aria-label="Live date and time" style="display:inline-block;margin:14px auto 4px;padding:10px 20px;border:1.5px solid var(--gold);border-radius:999px;background:rgba(16,19,41,.55);color:#fff;font-weight:800;font-size:17px">🕐 Live: <span id="liveClockText">Loading date &amp; time…</span></div>
 <div class="badges"><span class="badge">✓ 100% Free — support is optional</span><span class="badge">✓ No registration needed</span><span class="badge">✓ Free PDF report</span><span class="badge">✓ 23 languages</span></div>
 <p style="margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" href="#kundli" data-i="make">Make My Free Kundli →</a><a class="btn btn3" href="#guide" data-g="nav">📖 How to Use</a><a class="btn btn3" href="#support">❤️ Support JyotirAI</a></p>
 </div>
@@ -825,6 +826,12 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDateR
 window.addEventListener('focus',()=>checkDateRollover(false));
 window.addEventListener('pageshow',()=>checkDateRollover(false));
 window.jyotirCheckDateRollover=checkDateRollover;
+// Live date & time clock (updates every second, device local time)
+function tickLiveClock(){const el=$('liveClockText');if(!el)return;const now=new Date();
+ el.textContent=now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' • '+now.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true,timeZoneName:'short'});}
+tickLiveClock();setInterval(tickLiveClock,1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tickLiveClock()});
+window.jyotirTickLiveClock=tickLiveClock;
 (()=>{const yn=$('yearNow');if(yn)yn.textContent=new Date().getFullYear()})();
 const ARTS=[['What is a Kundli?','A Kundli is a map of the sky at your birth moment — Lagna, Moon sign, Nakshatra and planetary houses together describe tendencies, timing and remedies.'],['Vimshottari Dasha explained','Life is divided into planetary periods totalling 120 years. Your Moon Nakshatra decides the starting dasha; the running dasha colours current events.'],['Manglik Dosha: truth & remedies','Mars in houses 1,2,4,7,8,12 creates Manglik influence. It is common, often cancels, and is checked during matching — not a reason to fear.'],['Sade Sati without fear','Saturn passing around your Moon sign for ~7.5 years teaches discipline. It is a period of maturity, not punishment.'],['How Kundli Matching works','Ashtakoota compares 8 factors out of 36 — Varna, Vashya, Tara, Yoni, Maitri, Gana, Bhakoot and Nadi. 18+ is traditionally acceptable, 28+ excellent.'],['Panchang: the five limbs','Tithi, Vara, Nakshatra, Yoga and Karana together make the daily Panchang used for festivals and Muhurat.']];
 $('arts').innerHTML=ARTS.map(a=>`<details class="card"><summary>${a[0]}</summary><p class="sub">${a[1]}</p><p class="sub">Use JyotirAI free tools above to see this in your own chart: make your Kundli, check Dasha and Dosha, read today's Panchang, and ask the AI Astrologer. Always cross-check important decisions with qualified professionals and family elders.</p></details>`).join('');
